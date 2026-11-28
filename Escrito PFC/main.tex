@@ -1450,11 +1450,11 @@ Las sesiones, los pacientes y la configuración de la interfaz se almacenan en u
 \paragraph{Modelo de datos.} La Figura~\ref{fig:der} presenta el diagrama entidad-relación de la base. Sus entidades son:
 \begin{itemize}
     \item \texttt{patients}: cada paciente se identifica con un código anónimo correlativo (P-001, P-002, \dots). El nombre y el apellido se guardan solo para que el operador pueda reconocerlo al seleccionarlo, y no se incluyen en los datos exportados ni en la web pública.
-    \item \texttt{sessions}: una fila por sesión de medición, asociada al paciente y al operador que la realizó. Guarda el número de sesión del paciente, la duración, las impedancias inicial y final (medianas del primer y del último minuto de medición), las notas y la calibración con la que se midió.
-    \item \texttt{measurements}: las muestras de la sesión, con el instante según el reloj del equipo, la impedancia, la tasa de cambio y la tensión leída por el microcontrolador. Es la tabla de mayor volumen: una hora de medición genera alrededor de 14\,000 filas.
-    \item \texttt{session\_events}: los eventos registrados durante la sesión (marcas, ingestas, micciones, microcortes, desconexiones y reconexiones), con su tipo, instante, impedancia y, cuando corresponde, el volumen en mililitros.
-    \item \texttt{profiles}: el rol y el estado de aprobación de cada cuenta de operador. Se crea automáticamente cuando un usuario se registra en el sistema de autenticación (\texttt{auth.users}).
-    \item \texttt{field\_definitions} y \texttt{calibrations}: catálogos que describen, respectivamente, las variables clínicas que se registran y las calibraciones del equipo.
+    \item \texttt{sessions}: es una fila por sesión de medición, asociada al paciente y al operador que la realizó. Guarda el número de sesión del paciente, la duración, las impedancias inicial y final (medianas del primer y del último minuto de medición), las notas y la calibración con la que se midió.
+    \item \texttt{measurements}: son las muestras de la sesión, con el instante según el reloj del equipo, la impedancia, la tasa de cambio y la tensión leída por el microcontrolador. Es la tabla de mayor volumen: una hora de medición genera alrededor de 14\,000 filas.
+    \item \texttt{session\_events}: son los eventos registrados durante la sesión (marcas, ingestas, micciones, microcortes, desconexiones y reconexiones), con su tipo, instante, impedancia y, cuando corresponde, el volumen en mililitros.
+    \item \texttt{profiles}: es el rol y el estado de aprobación de cada cuenta de operador. Se crea automáticamente cuando un usuario se registra en el sistema de autenticación (\texttt{auth.users}).
+    \item \texttt{field\_definitions} y \texttt{calibrations}: son catálogos que describen, respectivamente, las variables clínicas que se registran y las calibraciones del equipo.
 \end{itemize}
 Las muestras y los eventos dependen de su sesión, por lo que al eliminarse una sesión se eliminan con ella (borrado en cascada). En cambio, la eliminación de un paciente o de una cuenta no borra las sesiones asociadas, que se conservan sin esa referencia.
 
@@ -1585,11 +1585,12 @@ variabilidad entre sesiones de un mismo participante de la variabilidad entre pa
 Como se indicó en la metodología, la corriente de 322~$\mu$A pico a pico es un valor teórico obtenido
 de la relación tensión--corriente esperada para la fuente de Howland. Para determinar el valor que
 efectivamente entrega el equipo, se conectaron a la salida de la fuente resistencias de carga
-conocidas y se registró con osciloscopio la tensión sobre cada una con la excitación de 50~kHz.
+conocidas y se registró con un osciloscopio de marca RIGOOL modelo DS4014
+la tensión sobre cada una con la excitación de 50~kHz.
 Conociendo la resistencia y la caída de tensión, se obtiene la corriente que la atraviesa.
 
-Se ensayaron cinco cargas de 97, 98, 99, 118 y 149~$\Omega$, cuyos valores se midieron previamente
-con multímetro. Las tres primeras, de valores muy
+Se ensayaron cinco cargas cuyos valores medidos con un multimetro FNIRSI 2C23T fueron de
+97, 98, 99, 118 y 149~$\Omega$ respectivamente. Las tres primeras, de valores muy
 próximos entre sí, permiten evaluar el comportamiento de la corriente ante variaciones pequeñas de
 la carga. Las dos restantes amplían el intervalo ensayado hacia valores mayores, en torno al rango
 de impedancias esperado en las mediciones. La Figura~\ref{fig:tension_cargas} muestra las capturas
@@ -1655,7 +1656,9 @@ La corriente se calculó para cada carga con la ley de Ohm,
 \begin{equation}
     I_{\mathrm{pp}}=\frac{V_{\mathrm{pp}}}{R_{\mathrm{carga}}},
 \end{equation}
-y los resultados se resumen en la Tabla~\ref{tab:corriente_cargas}. El valor eficaz se obtuvo
+donde $I_{pp}$ es la corriente inyectada por la fuente de howland, $V_{pp}$ es la tension medida sobre 
+las resistencias de prueba y $R_{carga}$ es la resistencia conocida. 
+Los resultados se resumen en la Tabla~\ref{tab:corriente_cargas}. El valor eficaz se obtuvo
 dividiendo el valor pico a pico por $2\sqrt{2}$, lo que supone una forma de onda senoidal.
 
 \begin{table}[htbp]
@@ -1764,8 +1767,8 @@ efectiva del INA a 50~kHz y no a la señal aplicada. Para evitar que esta difere
 al análisis de la cadena de acondicionamiento, las etapas siguientes se evalúan a partir de la
 salida medida del INA.
 
-Las amplitudes calculadas de la Tabla~\ref{tab:amplitudes_medidas} se obtienen aplicando a los
-227~mV medidos a la salida del INA las ganancias ideales de la
+Las amplitudes calculadas de la Tabla~\ref{tab:amplitudes_medidas} se obtienen aplicando los
+227~mV medidos a la salida del INA, las ganancias ideales de la
 Tabla~\ref{tab:cadena_acondicionamiento}. La salida del seguidor U5A no se registró en esta
 serie de mediciones, por lo que el seguidor y el amplificador inversor U5B se evalúan en
 conjunto.
@@ -1885,7 +1888,7 @@ en el diseño resulta adecuada para la amplitud de señal presente en las medici
 
 Para evaluar la respuesta del equipo completo en un intervalo amplio de impedancias, se
 reemplazó el cuerpo por resistencias de carga entre 20 y 270~$\Omega$ nominales, cuyo valor
-real se midió previamente con multímetro. Para cada carga se registró la amplitud a la salida
+real se midió previamente con un multímetro FNIRSI 2C23T. Para cada carga se registró la amplitud a la salida
 del INA, la amplitud a la salida del amplificador final, antes del detector, y la tensión
 continua a la salida del detector, que es la magnitud digitalizada por el microcontrolador.
 Los resultados se presentan en la Tabla~\ref{tab:respuesta_cargas} y en la
@@ -1968,7 +1971,7 @@ regulador requiere al menos 7~V a su entrada para regular correctamente, y en la
 reportadas una batería nueva descendía de 9 a 7~V en aproximadamente 10 horas de uso, con un
 consumo total del orden de 0,1~A. Esta descarga se asoció a inconsistencias en las mediciones
 y a posibles interrupciones en el envío de datos, y el propio informe propuso como trabajo futuro
-reemplazar las baterías por otras recargables y reducir la dependencia del regulador
+reemplazar las baterías por otras recargables.
 \cite{informe_grupo2_2025}.
 
 La placa actual se alimenta con dos baterías recargables de 3,7~V en serie, también con
@@ -2032,9 +2035,8 @@ principalmente al uso de componentes de montaje superficial en la cara inferior,
 utilizado y a la eliminación del regulador L7805, y contribuye al objetivo de portabilidad.
 
 Otros cambios están orientados a reducir el ruido de la medición. Se incorporaron capacitores de
-desacople de 22~nF junto a los integrados, entre cada rama de alimentación y masa, que derivan a masa
-las componentes de alta frecuencia presentes en la alimentación; el prototipo anterior no contaba con
-ellos. Además, la cara inferior incluye un plano de masa, que reduce la impedancia del retorno común y
+desacople de 22~nF cercanos a los pines de alimentación de los circuitos integrados, que derivan a masa
+las componentes de alta frecuencia presentes en la alimentación. Además, la cara inferior incluye un plano de masa, que reduce la impedancia del retorno común y
 el acoplamiento de interferencias. El efecto de estos cambios sobre el ruido no se cuantificó por
 separado, ya que la cadena de acondicionamiento también se modificó entre ambas placas.
 
