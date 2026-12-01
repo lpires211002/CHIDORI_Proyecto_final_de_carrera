@@ -10,3 +10,6 @@ demo/datos/
 demo/salidas/
 demo/etiquetas_manuales.csv
 __pycache__/
+
+# Entorno local de Python (lo crea instalar_entorno.command)
+.venv/

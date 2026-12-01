@@ -120,6 +120,36 @@ lo baja (si la base tiene `sql/edicion_sesiones.sql` corrido) y `etiquetar.py`:
 
 Todos los umbrales están en `config.py`.
 
+## Pipeline completo: `pipeline_etapa3.ipynb`
+
+El notebook corre todo de punta a punta sobre la caché de `extraer.py`:
+
+1. etiquetado (llama a `etiquetar.py`);
+2. preprocesamiento: grilla de 10 s, ΔZ %, escalones y segmentos;
+3. análisis de las señales: curva típica, asentamiento, tramos, respuesta a las tomas contra el azar, reacomodos y micciones;
+4. tabla de features;
+5. correlaciones;
+6. regresiones: OLS con bootstrap por sujeto, modelos mixtos, validación dejando un sujeto afuera, modelo de rezago del agua y sensibilidad;
+7. conclusiones.
+
+Tarda ~20 s.
+
+**Instalación en la Mac:** doble clic en `instalar_entorno.command`.
+- Crea `.venv/` en esta carpeta e instala `requirements.txt`.
+- Registra el kernel "Python (Chidori)".
+- Corre el notebook una vez para verificar.
+- No toca el Python del sistema.
+
+Después, `abrir_notebook.command` lo abre en JupyterLab. En VS Code, elegí el
+kernel "Python (Chidori)" o el intérprete `.venv`. A mano:
+`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
+
+- Los parámetros están en la primera celda de código.
+- Las tablas por sesión quedan en `salidas/pipeline/`, que no se sube.
+- Las figuras quedan en `salidas/figuras/pipeline/`, que sí se sube.
+- Si existe `alimentos_por_sesion.csv` (una fila por `session_id`), sus columnas
+  entran solas a la tabla de features.
+
 ## Salidas
 
 - `salidas/resumen.md`: inventario, tabla de sesiones aptas, prueba de signos
