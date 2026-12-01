@@ -472,6 +472,8 @@ def etiquetar(row, r):
         m.append("cal_no_confirmada")
     if r.get("duracion_min", 0) < C.DURACION_MINIMA_MIN and "sin_mediciones" not in m:
         m.append("muy_corta")
+    elif r.get("duracion_min", 0) < C.DURACION_MINIMA_ESTRICTA_MIN and "sin_mediciones" not in m:
+        m.append("muy_corta_estricta")
     if r.get("n_muestras_bajadas", 0) < C.MUESTRAS_MINIMAS and "sin_mediciones" not in m:
         m.append("pocas_muestras")
     fr = r.pop("frac_recorte_tmp", np.nan)
@@ -489,6 +491,7 @@ def etiquetar(row, r):
     r["auto_protocolo"] = C.PROTOCOLO_POR_DEFECTO
     r["auto_motivos"] = ";".join(dict.fromkeys(m))
     r["auto_apta"] = "no" if set(m) & C.MOTIVOS_EXCLUYENTES else "si"
+    r["auto_apta_estricta"] = "no" if set(m) & C.MOTIVOS_EXCLUYENTES_ESTRICTO else "si"
     return r
 
 
@@ -733,8 +736,8 @@ def marcar_duplicados(filas):
             r["duplicada_de"] = queda["_etiqueta"]
             r["motivos"] = ";".join([m for m in r["motivos"].split(";") if m] + ["duplicada"])
             r["auto_motivos"] = ";".join([m for m in r["auto_motivos"].split(";") if m] + ["duplicada"])
-            r["auto_apta"] = "no"
-            r["apta"] = "no"                       # una copia no entra nunca, ni a mano
+            r["auto_apta"] = r["auto_apta_estricta"] = "no"
+            r["apta"] = r["apta_estricta"] = "no"  # una copia no entra nunca, ni a mano
 
 
 # ═══ main ═══════════════════════════════════════════════════════════════
@@ -832,6 +835,8 @@ def main():
             r["apta"] = manual_apta if manual_apta in ("si", "no") else apta
         if r["sitio"] != "abdomen":
             r["apta"] = "no"
+        # sensibilidad: además de lo anterior, exige el criterio automático viejo
+        r["apta_estricta"] = "si" if (r["apta"] == "si" and r.get("auto_apta_estricta") == "si") else "no"
         if mrow.get("motivo_manual"):
             motivos.append(f"manual:{mrow['motivo_manual']}")
         if r["sitio"] != "abdomen":
@@ -871,7 +876,7 @@ def main():
     df["config_hw"] = np.where(df["placa_fisica"] == "placa_3.1", "placa3.1",
                                np.where(df["config_r9"] == "R9_2k2", "placa1_R9_2k2", "placa1_R9_1k2"))
 
-    orden = (["session_id", "paciente", "nro_sesion", "fecha", "apta", "motivos", "editada", "apta_app",
+    orden = (["session_id", "paciente", "nro_sesion", "fecha", "apta", "apta_estricta", "motivos", "editada", "apta_app",
               "nota_app", "protocolo", "sitio",
               "fin_sesion", "fin_por", "etiqueta_manual", "duplicada_de", "caida_pct", "caida_db",
               "caida_pct_desde_inicio", "caida_pct_base", "asentamiento_pct", "z_inicio_ohm",

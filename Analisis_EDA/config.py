@@ -124,7 +124,8 @@ DUP_MUESTRAS = 200
 DUP_CORR_MIN = 0.999
 
 # ── Criterios automáticos de exclusión / aviso ───────────────────────────
-DURACION_MINIMA_MIN = 20
+DURACION_MINIMA_MIN = 10           # 29/11: < 10 min no tiene basal (BASAL_INICIO_S)
+DURACION_MINIMA_ESTRICTA_MIN = 20  # criterio anterior, para el análisis de sensibilidad
 MUESTRAS_MINIMAS = 200
 INTEGRIDAD_MINIMA = 0.90          # 1 − segundos_perdidos / duración
 FRACCION_ARTEFACTO_MAX = 0.20
@@ -135,10 +136,17 @@ FRACCION_RECORTE_MAX = 0.01
 # Notas que sugieren que la sesión no es una medición de protocolo.
 REGEX_PRUEBA = r"\b(prueba|test|banco|resist|simulador|calibr|debug|ensayo)\w*"
 
-# Motivos que EXCLUYEN del EDA (los demás son solo aviso).
+# Regla acordada con Luca (29/11): mandan los "no apta" de la app; de lo
+# automático solo excluye lo objetivo (copias, sin sujeto, sin datos o sin basal
+# para calcular el target). Todo lo demás entra con su motivo como AVISO y queda
+# fuera solo en `apta_estricta`, que es la versión para sensibilidad.
 MOTIVOS_EXCLUYENTES = {
-    "sin_paciente", "posible_prueba", "adc_lineal", "duplicada", "llenado_corto",
-    "muy_corta", "pocas_muestras", "posible_recorte", "sin_mediciones", "sin_basal",
+    "duplicada", "sin_paciente", "sin_mediciones", "pocas_muestras", "muy_corta", "sin_basal",
+}
+# Criterio anterior (hasta el 08/11): define `apta_estricta`.
+MOTIVOS_EXCLUYENTES_ESTRICTO = MOTIVOS_EXCLUYENTES | {
+    "posible_prueba", "adc_lineal", "llenado_corto", "posible_recorte",
+    "muy_corta_estricta", "escalones",
 }
 
 # ── Covariables ──────────────────────────────────────────────────────────
