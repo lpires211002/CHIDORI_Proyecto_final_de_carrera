@@ -1,10 +1,10 @@
 # Chidori · EDA etapa III · inventario
 
-Extracción: 2026-11-29T17:09:44 · 41 sesiones · 10 sujetos · 481608 muestras
+Extracción: 2026-12-01T16:08:41 · 41 sesiones · 10 sujetos · 481608 muestras
 
 **Aptas para el EDA: 32 sesiones de 10 sujetos** (abdomen; los controles en otro sitio van aparte).
 
-**Escala: calibración por cargas** (recta de banco 7,14 mV/Ω, -47 mV; antes del 27/09 × 1,85 por R9). Caída mediana de las aptas: 2,09 % con esta escala, 1,76 % con la Z de la base (cal 6).
+**Escala: calibración por cargas** (recta de banco 7,14 mV/Ω, -47 mV; antes del 27/09 × 1,85 por R9). Caída mediana de las aptas: 2,36 % con esta escala, 2,01 % con la Z de la base (cal 6).
 
 ## Motivos (una sesión puede tener varios)
 
@@ -13,9 +13,9 @@ Extracción: 2026-11-29T17:09:44 · 41 sesiones · 10 sujetos · 481608 muestras
 | cal_no_confirmada | aviso | 10 |
 | sin_tomas_registradas | aviso | 9 |
 | app:no_apta | sí | 7 |
-| llenado_corto | aviso | 4 |
 | escalones | aviso | 3 |
 | fin_con_artefactos | aviso | 3 |
+| llenado_corto | aviso | 3 |
 | adc_lineal | aviso | 2 |
 | basal_con_artefactos | aviso | 2 |
 | duplicada | sí | 2 |
@@ -82,7 +82,7 @@ Caída = (Z0 − Zf) / Z0. Z0 = mediana del minuto que empieza a los 10 min (des
 | P-007 | 6 | 15/11 | si | fin_registro | 25 | — | 120,8 | 0,7 | 1,9 | 2,5 | 0,17 | -7,94 | 0 % |
 | P-008 | 1 | 15/10 | si | fin_registro | 46 | 1150 | 189,3 | -0,6 | 2,6 | 2,1 | 0,23 | -4,03 | 0 % |
 | P-008 | 3 | 24/10 | si | marca_M | 51 | 1250 | 145,7 | 1,6 | 2,7 | 4,3 | 0,24 | -2,83 | 0 % |
-| P-008 | 4 | 28/10 | si | marca_M | 6 | 100 | 148,1 | 0,7 | 0,4 | 1,1 | 0,03 | -4,08 | 1 % |
+| P-008 | 4 | 28/10 | si | fin_registro | 53 | 1350 | 148,1 | 0,7 | 3,6 | 4,3 | 0,32 | -4,43 | 1 % |
 | P-009 | 4 | 21/10 | si | fin_registro | 60 | 750 | 187,9 | 1,2 | 2,2 | 3,4 | 0,19 | -1,76 | 0 % |
 | P-009 | 6 | 13/11 | si | fin_registro | 41 | 600 | 167,4 | 2,2 | 4,5 | 6,6 | 0,40 | -5,99 | 0 % |
 | P-010 | 1 | 26/10 | si | fin_registro | 59 | 450 | 151,8 | 3,6 | 0,3 | 4,0 | 0,03 | -0,01 | 0 % |
@@ -91,8 +91,8 @@ Caída = (Z0 − Zf) / Z0. Z0 = mediana del minuto que empieza a los 10 min (des
 ## Asentamiento de los primeros minutos
 
 - mediana del asentamiento (0 a 10 min): 1,03 % · sesiones con más de 1 %: 18 de 32
-- sesiones donde cayó más en los primeros 10 min que en todo el resto: 12 de 32
-- fracción de la caída «desde el inicio» que es asentamiento (mediana): 34 %
+- sesiones donde cayó más en los primeros 10 min que en todo el resto: 11 de 32
+- fracción de la caída «desde el inicio» que es asentamiento (mediana): 33 %
 
 Con la basal en el primer minuto, el asentamiento se cuenta como llenado. Para que no pase: esperar la estabilización antes de tocar Iniciar (o dejar que el análisis tome la basal más tarde, como acá).
 
@@ -128,20 +128,20 @@ Escala: recta de banco por cargas; la placa 1 con R9 2,2k además × 1,85. Con l
 | P-005 | 3 | 1,0 | 1,2 | 1,22 | 0,14 | 45 | -1,45 |
 | P-006 | 2 | 2,6 | 1,6 | 0,63 | 0,23 | 39 | -7,49 |
 | P-007 | 3 | 2,9 | 1,6 | 0,56 | 0,18 | 32 | -5,27 |
-| P-008 | 3 | 1,9 | 1,3 | 0,70 | 0,23 | 46 | -4,03 |
+| P-008 | 3 | 3,0 | 0,5 | 0,18 | 0,24 | 51 | -4,03 |
 | P-009 | 2 | 3,3 | 1,6 | 0,49 | 0,29 | 50 | -3,87 |
 | P-010 | 2 | 0,3 | 0,1 | 0,30 | 0,02 | 50 | 0,13 |
 
-- DE dentro del sujeto (agrupada): 1,56 pp · DE entre sujetos (de las medias): 1,17 pp
-- ICC(1) de la caída %: 0,20 (cerca de 1 = cada persona tiene su caída típica → umbral personal; cerca de 0 = la caída varía igual dentro que entre personas)
+- DE dentro del sujeto (agrupada): 1,51 pp · DE entre sujetos (de las medias): 1,21 pp
+- ICC(1) de la caída %: 0,23 (cerca de 1 = cada persona tiene su caída típica → umbral personal; cerca de 0 = la caída varía igual dentro que entre personas)
 - Hipótesis de la app (ganas a 1,5 dB): mediana de los sujetos 0,20 dB · sesiones por encima de 1,5 dB: 0 de 32
 
 ## Respuesta a cada toma de agua
 
-- tomas analizables: 66
-- ΔZ a 5 min de la toma (mediana): -0,29 % del basal
+- tomas analizables: 71
+- ΔZ a 5 min de la toma (mediana): -0,30 % del basal
 - lo que explicaría la tendencia de fondo: -0,24 %
-- exceso (mediana): -0,05 % · tomas con caída mayor que la tendencia: 38 de 66
+- exceso (mediana): -0,06 % · tomas con caída mayor que la tendencia: 41 de 71
 
 Si el exceso es claramente negativo, parte de la caída aparece minutos después de tomar, antes de que haya diuresis: no es vejiga (intestino o redistribución).
 
