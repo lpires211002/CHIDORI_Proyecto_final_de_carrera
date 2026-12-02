@@ -130,7 +130,8 @@ El notebook corre todo de punta a punta sobre la caché de `extraer.py`:
 4. tabla de features;
 5. correlaciones;
 6. regresiones: OLS con bootstrap por sujeto, modelos mixtos, validación dejando un sujeto afuera, modelo de rezago del agua y sensibilidad;
-7. conclusiones.
+7. modelos por persona: umbral personal, reloj contra impedancia, predicción en línea del tiempo restante y alarma;
+8. resumen automático y conclusiones.
 
 Tarda ~20 s.
 
