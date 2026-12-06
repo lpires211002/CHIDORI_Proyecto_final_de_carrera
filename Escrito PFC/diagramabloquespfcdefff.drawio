@@ -1,0 +1,205 @@
+<mxfile host="app.diagrams.net" scale="1" border="0">
+  <diagram name="Página-1" id="EEd2x31ZxbkKJr5GC3A7">
+    <mxGraphModel dx="968" dy="564" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;rounded=0;fillColor=#E6E6E6;strokeColor=none;fontSize=12;" value="Interfaz web&lt;br&gt;(GUI)" vertex="1">
+          <mxGeometry height="45" width="170" x="771" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;shape=mxgraph.ios7.icons.wifi;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="22" width="30" x="805" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;text;align=center;verticalAlign=middle;fontSize=10;" value="WiFi" vertex="1">
+          <mxGeometry height="14" width="40" x="800" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" edge="1" parent="1" style="endArrow=classic;startArrow=classic;dashed=1;endSize=5;startSize=5;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="855.5" y="257" as="sourcePoint" />
+            <mxPoint x="855.5" y="317" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" edge="1" parent="1" source="c3" style="endArrow=classic;dashed=1;endSize=5;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="368" y="282" as="sourcePoint" />
+            <mxPoint x="720" y="232.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c9" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="34" width="60" x="646" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="4" width="14" x="669" y="249" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;rounded=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="3" width="34" x="659" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" edge="1" parent="1" source="c4" style="endArrow=classic;endSize=5;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="c14">
+          <mxGeometry relative="1" x="0.8654" as="geometry">
+            <Array as="points">
+              <mxPoint x="235.5" y="340" />
+            </Array>
+            <mxPoint x="235" y="380" as="sourcePoint" />
+            <mxPoint x="280" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c14" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;rounded=0;fillColor=#E6E6E6;strokeColor=none;verticalAlign=top;spacingTop=4;fontSize=12;" value="Generador de señal&lt;br&gt;de excitación&lt;br&gt;&lt;font color=&quot;#1A73E8&quot;&gt;AD9833&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1A73E8&quot;&gt;(50 kHz)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="122" width="147" x="162" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;fillColor=#D9D9D9;strokeColor=none;fontSize=12;" value="Fuente de corriente&lt;br&gt;&lt;font color=&quot;#1A73E8&quot;&gt;(Howland)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="43" width="134" x="168" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" style="curved=1;endArrow=none;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="341" y="440" />
+            </Array>
+            <mxPoint x="353" y="378" as="sourcePoint" />
+            <mxPoint x="354" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" style="curved=1;endArrow=none;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="469" y="440" />
+            </Array>
+            <mxPoint x="458" y="378" as="sourcePoint" />
+            <mxPoint x="456" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;fillColor=#FCE4D6;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="42" width="100" x="357" y="418" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;ellipse;fillColor=#555555;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="364" y="432" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;ellipse;fillColor=#555555;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="389" y="432" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;ellipse;fillColor=#555555;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="414" y="432" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;ellipse;fillColor=#555555;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="14" width="14" x="439" y="432" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;text;align=center;" value="Paciente&lt;br&gt;(región abdominal)" vertex="1">
+          <mxGeometry height="34" width="130" x="345" y="504" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" edge="1" parent="1" style="endArrow=classic;endSize=5;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="309" y="433" as="sourcePoint" />
+            <mxPoint x="357" y="433" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" style="endArrow=classic;endSize=5;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="309" y="448" as="sourcePoint" />
+            <mxPoint x="357" y="448" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" style="endArrow=classic;endSize=5;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="457" y="433" as="sourcePoint" />
+            <mxPoint x="507" y="433" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" style="endArrow=classic;endSize=5;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="457" y="448" as="sourcePoint" />
+            <mxPoint x="507" y="448" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c28" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;rounded=0;fillColor=#E6E6E6;strokeColor=none;verticalAlign=top;spacingTop=6;fontSize=12;" value="Acondicionamiento de la señal" vertex="1">
+          <mxGeometry height="108" width="307" x="498" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=10;" value="Amplificador&lt;br&gt;de instrumentación&lt;br&gt;&lt;b&gt;&lt;font color=&quot;#1A73E8&quot;&gt;INA122U&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="58" width="108" x="507" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=10;" value="Filtrado&lt;br&gt;analógico&lt;br&gt;y ganancia" vertex="1">
+          <mxGeometry height="58" width="77" x="629" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=10;" value="Detector&lt;br&gt;de amplitud&lt;br&gt;&lt;font color=&quot;#1A73E8&quot;&gt;Schottky&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="77" x="719" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" edge="1" parent="1" style="endArrow=classic;endSize=5;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="615" y="444" as="sourcePoint" />
+            <mxPoint x="629" y="444" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c33" edge="1" parent="1" style="endArrow=classic;endSize=5;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="706" y="444" as="sourcePoint" />
+            <mxPoint x="719" y="444" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c34" edge="1" parent="1" style="endArrow=classic;endSize=5;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="805" y="444" as="sourcePoint" />
+            <mxPoint x="816" y="444" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c35" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;rounded=0;fillColor=#E6E6E6;strokeColor=none;fontSize=12;" value="ADC&lt;br&gt;&lt;font color=&quot;#1A73E8&quot;&gt;(ESP32-C3&lt;br&gt;SuperMini)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="80" x="816" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" edge="1" parent="1" style="endArrow=classic;endSize=5;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="896" y="444" as="sourcePoint" />
+            <mxPoint x="910" y="444" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c37" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;rounded=0;fillColor=#E6E6E6;strokeColor=none;" value="Procesamiento digital&lt;br&gt;y estimación&lt;br&gt;de impedancia&lt;br&gt;&lt;font color=&quot;#1A73E8&quot;&gt;ESP32-C3 SuperMini&lt;/font&gt;" vertex="1">
+          <mxGeometry height="84" width="137" x="910" y="399" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;shape=partialRectangle;top=0;bottom=1;left=1;right=1;fillColor=none;strokeColor=#1A73E8;" value="" vertex="1">
+          <mxGeometry height="8" width="143" x="162" y="554" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;ellipse;fillColor=#1A73E8;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;" value="&lt;b&gt;1&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="28" x="219.5" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;text;align=center;verticalAlign=top;" value="Generación de señal&lt;br&gt;de excitación&lt;br&gt;(AD9833 + Howland)" vertex="1">
+          <mxGeometry height="50" width="220" x="123.5" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;shape=partialRectangle;top=0;bottom=1;left=1;right=1;fillColor=none;strokeColor=#1A73E8;" value="" vertex="1">
+          <mxGeometry height="8" width="147" x="333" y="554" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;ellipse;fillColor=#1A73E8;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;" value="&lt;b&gt;2&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="28" x="392.5" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;text;align=center;verticalAlign=top;" value="Tejido y electrodos&lt;br&gt;de inyección&lt;br&gt;(paciente)" vertex="1">
+          <mxGeometry height="50" width="220" x="296.5" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;shape=partialRectangle;top=0;bottom=1;left=1;right=1;fillColor=none;strokeColor=#1A73E8;" value="" vertex="1">
+          <mxGeometry height="8" width="268" x="522" y="554" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;ellipse;fillColor=#1A73E8;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;" value="&lt;b&gt;3&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="28" x="642" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;text;align=center;verticalAlign=top;" value="Acondicionamiento de la señal&lt;br&gt;(amplificación, filtrado&lt;br&gt;y detección)" vertex="1">
+          <mxGeometry height="50" width="220" x="546" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;shape=partialRectangle;top=0;bottom=1;left=1;right=1;fillColor=none;strokeColor=#1A73E8;" value="" vertex="1">
+          <mxGeometry height="8" width="235" x="810" y="554" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;ellipse;fillColor=#1A73E8;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;" value="&lt;b&gt;4&lt;/b&gt;" vertex="1">
+          <mxGeometry height="28" width="28" x="913.5" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;text;align=center;verticalAlign=top;" value="Digitalización y procesamiento&lt;br&gt;de la señal&lt;br&gt;(ESP32-C3 SuperMini)" vertex="1">
+          <mxGeometry height="50" width="220" x="817.5" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="yqAiUaxFSbmRRvudk-xg-2" edge="1" parent="1" style="endArrow=classic;endSize=5;html=1;rounded=0;" target="c4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="338" />
+            </Array>
+            <mxPoint x="980" y="399" as="sourcePoint" />
+            <mxPoint x="450" y="338" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4" parent="1" style="fontFamily=Helvetica;fontSize=12;html=1;rounded=0;fillColor=#E6E6E6;strokeColor=none;fontSize=12;" value="Microcontrolador&lt;br&gt;&lt;font color=&quot;#1A73E8&quot;&gt;ESP32-C3 SuperMini&lt;/font&gt;" vertex="1">
+          <mxGeometry height="45" width="170" x="771" y="317" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
