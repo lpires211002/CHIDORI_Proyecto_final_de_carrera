@@ -2145,7 +2145,7 @@ actual, entre 24,7 y 90,2~kHz, queda así más concentrada alrededor de la frecu
 excitación, y las componentes de ruido de baja y alta frecuencia se atenúan en mayor medida antes
 de llegar al detector.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Comparación entre el prototipo anterior y la placa actual.}
     \label{tab:comparacion_prototipos}
@@ -2223,7 +2223,7 @@ en ellas, la caída entre dos puntos refleja también esos saltos y no solo el l
 la mediana móvil de 60~s atenúa los picos breves asociados a micromovimientos sin alterar de manera
 apreciable la evolución lenta de la señal.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{figuras/EDA/02_ejemplos_preproceso.png}
     \caption{Preprocesamiento de cuatro sesiones representativas: señal cruda (gris), artefactos
@@ -2234,8 +2234,10 @@ apreciable la evolución lenta de la señal.
 \end{figure}
 
 \paragraph{Asentamiento inicial.}
-En 29 de las 32 sesiones, la impedancia ya desciende durante los primeros 10~min, antes de
-cualquier toma de líquido. Este asentamiento alcanzó, por ejemplo, el 3,5~\% en \texttt{P-002}~s3 y
+En 29 de las 32 sesiones, la impedancia desciende a una tasa mayor que la que puede dar a lugar
+los procesos de llenado de vejiga durante los primeros 10~min, luego la señal se estabiliza y 
+la caida en impedancia se vuelve lenta. 
+Este asentamiento alcanzó, por ejemplo, el 3,5~\% en \texttt{P-002}~s3 y
 el 3,4~\% en \texttt{P-003}~s4, y es compatible con la estabilización del contacto electrodo--piel.
 Si el basal se tomara al comienzo del registro, este fenómeno se confundiría con el llenado, lo que
 justifica fijar $Z_0$ a partir del minuto~10. En las 14 sesiones en las que el ajuste exponencial
@@ -2256,7 +2258,7 @@ la de los últimos 15~min previos a las ganas no muestra un frenado ni una acele
 la pendiente final es menor en 17 de las 31 sesiones con datos suficientes en ese tramo
 ($p=0{,}72$).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.98\textwidth]{figuras/EDA/03_curvas_por_sujeto.png}
     \caption{Evolución de la variación porcentual de impedancia respecto del basal ($\Delta Z$) en
@@ -2264,7 +2266,7 @@ la pendiente final es menor en 17 de las 31 sesiones con datos suficientes en es
     \label{fig:eda_curvas_sujeto}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.96\textwidth]{figuras/EDA/04_curva_tipica.png}
     \caption{Mediana y rango intercuartílico de $\Delta Z$ durante el llenado, en función del tiempo
@@ -2307,7 +2309,7 @@ caída porcentual y de $-0{,}04$ (IC~95~\%: $-0{,}30$ a 0,52) para la pendiente.
 participantes, los intervalos son amplios, pero no se detectó que la magnitud ni la velocidad del
 descenso sean características estables de cada persona. Del mismo modo, la impedancia basal de un
 mismo participante se mantuvo en un intervalo acotado entre sesiones, mientras que entre
-participantes varió entre aproximadamente 125 y 190~$\Omega$, posiblemente por diferencias
+participantes varió aproximadamente 65~$\Omega$, posiblemente por diferencias
 anatómicas y de composición corporal.
 
 \begin{figure}[htbp]
