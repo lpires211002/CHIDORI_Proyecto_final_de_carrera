@@ -2538,7 +2538,7 @@ de $N_{\mathrm{prom}} = 192$ muestras, la resolución efectiva teórica alcanza
 $\Delta Z_{\min} \approx 0{,}0081~\Omega$, por debajo del criterio de $0{,}05~\Omega$ fijado para
 resolver caídas fisiológicas del orden de pocos ohms.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Resumen de las métricas de desempeño metrológico evaluadas en banco para el sistema Chidori.}
     \label{tab:metricas_metrologicas}
@@ -2560,6 +2560,127 @@ La Tabla~\ref{tab:metricas_metrologicas} sintetiza los criterios adoptados y los
 obtenidos. Los resultados confirman que la cadena de medición presenta exactitud, linealidad y
 resolución adecuadas para cuantificar variaciones pequeñas de impedancia en el rango esperado sobre
 el cuerpo.
+\subsubsection{Estabilidad}
+\label{sec:estabilidad_sistema}
+
+La estabilidad de un instrumento de medida expresa su capacidad para conservar constantes sus
+características metrológicas a lo largo del tiempo y frente a perturbaciones externas
+\cite{webster2010medical}. En sistemas portátiles de bioimpedancia eléctrica destinados al
+monitoreo continuo, esta propiedad comprende tres aspectos complementarios: la constancia de la
+excitación y de la ganancia analógica frente a cambios de carga, el tiempo de estabilización de la
+interfaz electrodo--piel y la inmunidad del registro frente a artefactos de movimiento o cambios
+posturales \cite{grimnes2015bioimpedance,li2019electrode,dheman2023bladder}.
+
+\paragraph{Constancia de la corriente de excitación frente a variaciones de carga.}
+En mediciones tetrapolares de bioimpedancia, la estabilidad eléctrica de la etapa de inyección se
+define como la invariancia de la amplitud de corriente entregada ante modificaciones en la
+impedancia de carga, propiedad vinculada con la impedancia de salida de la fuente de Howland
+\cite{grimnes2015bioimpedance,alrawi2013howland}. Se cuantificó mediante el coeficiente de
+variación porcentual $\mathrm{CV}_I$:
+\begin{equation}
+    \mathrm{CV}_I = \frac{s_I}{\bar{I}_{\mathrm{med}}} \times 100,
+\end{equation}
+donde $\bar{I}_{\mathrm{med}}$ es el promedio de las corrientes medidas en los $n_I$ ensayos de
+carga y $s_I$ es su desviación estándar muestral. A partir de los $n_I = 5$ ensayos de la
+Tabla~\ref{tab:corriente_cargas} (cargas entre $97$ y $149~\Omega$), se obtiene
+$\bar{I}_{\mathrm{med}} = 334{,}6~\mu\mathrm{A}_{\mathrm{pp}}$ y
+$s_I = 6{,}50~\mu\mathrm{A}_{\mathrm{pp}}$, lo que corresponde a $\mathrm{CV}_I \approx 1{,}9~\%$
+($2{,}1~\%$ al emplear los valores redondeados informados en la
+Sección~\ref{sec:verificacion_corriente}), cumpliendo con el criterio de aceptación
+$\mathrm{CV}_I \le 3~\%$.
+
+\paragraph{Constancia de la ganancia de acondicionamiento.}
+La estabilidad de transferencia de la cadena receptora evalúa la dispersión relativa del factor de
+amplificación $G_i = V_{\mathrm{sal},i}/V_{\mathrm{INA},i}$ al variar la amplitud de entrada dentro
+del intervalo lineal de operación \cite{webster2010medical}, donde $V_{\mathrm{sal},i}$ es la
+tensión pico a pico a la salida final del acondicionamiento y $V_{\mathrm{INA},i}$ es la tensión
+pico a pico a la salida del amplificador de instrumentación en el $i$-ésimo ensayo:
+\begin{equation}
+    \mathrm{CV}_G = \frac{s_G}{\bar{G}} \times 100,
+\end{equation}
+siendo $\mathrm{CV}_G$ el coeficiente de variación porcentual de la ganancia, $\bar{G}$ el
+promedio muestral de los factores $G_i$ y $s_G$ su desviación estándar muestral. Evaluada sobre
+las $n_G = 6$ cargas sin saturación de la Tabla~\ref{tab:respuesta_cargas} ($22{,}8$ a
+$219{,}7~\Omega$), la ganancia presenta $\bar{G} = 9{,}27$ (informado como $9{,}3$ en la
+Sección~\ref{sec:respuesta_cargas}) y $s_G = 0{,}34$, arrojando $\mathrm{CV}_G \approx 3{,}7~\%$,
+dentro del margen objetivo fijado ($\le 5~\%$).
+
+\paragraph{Constante de tiempo de asentamiento electrodo--piel.}
+Se denomina interfaz electrodo--estrato córneo a la región de acoplamiento electroquímico
+formada entre el gel electrolítico del electrodo superficial y la capa más externa de la
+epidermis, constituida por células queratinizadas de baja conductividad y comportamiento
+predominantemente capacitivo \cite{grimnes2015bioimpedance,webster2010medical}. Tras la
+colocación del electrodo, la hidratación progresiva del estrato córneo por el gel reduce la
+impedancia de contacto de forma exponencial hasta alcanzar el equilibrio.
+Tras la colocación de electrodos superficiales con gel conductor, la impedancia de la interfaz
+electrodo--estrato córneo experimenta una relajación exponencial hacia el equilibrio electroquímico
+e hídrico, caracterizada por una constante de tiempo $\tau_{\mathrm{asent}}$
+\cite{grimnes2015bioimpedance,webster2010medical}. En Chidori, este transitorio inicial se
+modeló durante los primeros $15~\mathrm{min}$ de cada registro mediante la expresión de primer orden
+\begin{equation}
+    \Delta Z(t) = c + A\,e^{-t/\tau_{\mathrm{asent}}},
+\end{equation}
+donde $t$ es el tiempo transcurrido desde el inicio de la adquisición (en minutos), $\Delta Z(t)$
+es la variación porcentual de la impedancia respecto del valor inicial en el instante $t$, $A$ es
+la amplitud porcentual del transitorio exponencial y $c$ es el nivel porcentual asintótico. Se
+fijó como criterio $\tau_{\mathrm{asent}} \le 5~\mathrm{min}$, de modo que el intervalo inicial de
+estabilización de $10~\mathrm{min}$ ($\ge 2\tau_{\mathrm{asent}}$) absorba más del $85~\%$ de la
+deriva de contacto antes de fijar la impedancia basal $Z_0$. En las $32$ sesiones experimentales
+aptas, la constante de tiempo mediana resultó $\tau_{\mathrm{asent}} = 4{,}9~\mathrm{min}$ (con
+amplitud mediana $A = 3{,}29~\%$, rango intercuartil $1{,}83\mbox{--}5{,}36~\%$), lo que representa
+una amortiguación del $87{,}0~\%$ del transitorio al cumplirse los primeros $10~\mathrm{min}$.
+
+\paragraph{Inmunidad frente a artefactos impulsivos y perturbaciones posturales.}
+Durante el monitoreo continuo sobre el abdomen, los movimientos corporales y los cambios de
+postura modifican la geometría del volumen conductor y la distribución de carga en los
+electrodos, introduciendo picos breves o desplazamientos sostenidos de la línea de base
+\cite{li2019electrode,noyori2022review,dheman2023bladder}. Para cuantificar la robustez del
+procesamiento digital frente a estas perturbaciones se definieron tres indicadores por sesión:
+\begin{equation}
+    \mathrm{TA} = \frac{N_{\mathrm{art}}}{N_{\mathrm{total}}} \times 100,
+    \qquad
+    |\Delta Z|_{\mathrm{reac}} = \left|\Delta Z_{\mathrm{post}} - \Delta Z_{\mathrm{pre}}\right|,
+\end{equation}
+donde $\mathrm{TA}$ es la tasa porcentual de contaminación por artefactos impulsivos,
+$N_{\mathrm{art}}$ es la cantidad de muestras clasificadas como artefactos impulsivos por
+apartarse de la tendencia móvil más allá del umbral determinado mediante la desviación absoluta
+mediana escalada $\sigma_{\mathrm{MAD}}$, y $N_{\mathrm{total}}$ es el número total de muestras
+de la sesión (criterio $\mathrm{TA} < 20~\%$). Por su parte, $|\Delta Z|_{\mathrm{reac}}$
+cuantifica el salto relativo provocado por un reacomodo postural anotado por el participante,
+calculado entre la mediana de la variación porcentual de impedancia en los $60~\mathrm{s}$ previos
+($\Delta Z_{\mathrm{pre}}$) y los $60~\mathrm{s}$ posteriores ($\Delta Z_{\mathrm{post}}$) al
+evento (criterio $|\Delta Z|_{\mathrm{reac}} < 0{,}5~\%$). Finalmente, $\mathrm{TE}$ contabiliza
+el número de escalones posturales sostenidos, definidos como desplazamientos de la tendencia
+suavizada superiores al $1~\%$ en intervalos de $30~\mathrm{s}$ (criterio $\mathrm{TE} < 3$ por
+sesión). En el conjunto experimental, el $100~\%$ de las sesiones aptas ($32/32$) cumplió
+$\mathrm{TA} < 20~\%$, el $90{,}6~\%$ ($29/32$) presentó $\mathrm{TE} < 3$ y el salto mediano
+ante reacomodos posturales fue $|\Delta Z|_{\mathrm{reac}} = 0{,}12~\%$ (rango intercuartil
+$0{,}04\mbox{--}0{,}34~\%$).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Resumen de las métricas de estabilidad evaluadas en banco y en registros experimentales para el sistema Chidori.}
+    \label{tab:metricas_estabilidad}
+    \small
+    \begin{tabular}{p{4.8cm}p{2.0cm}p{3.4cm}p{4.0cm}}
+        \hline
+        Métrica & Símbolo & Criterio objetivo & Valor obtenido \\
+        \hline
+        Constancia de corriente de excitación & $\mathrm{CV}_I$ & $\le 3~\%$ & $1{,}9~\%$ ($2{,}1~\%$ red.) \\
+        Constancia de ganancia de cadena & $\mathrm{CV}_G$ & $\le 5~\%$ & $3{,}7~\%$ (media $9{,}3$) \\
+        Tiempo de asentamiento electrodo--piel & $\tau_{\mathrm{asent}}$ & $\le 5~\mathrm{min}$ & $4{,}9~\mathrm{min}$ (mediana) \\
+        Tasa de artefactos impulsivos & $\mathrm{TA}$ & $< 20~\%$ & $< 20~\%$ en $32/32$ sesiones \\
+        Perturbación por reacomodo postural & $|\Delta Z|_{\mathrm{reac}}$ & $< 0{,}5~\%$ (mediana) & $0{,}12~\%$ (RIC: $0{,}04\mbox{--}0{,}34~\%$) \\
+        Escalones posturales sostenidos & $\mathrm{TE}$ & $< 3$ por sesión & $< 3$ en $29/32$ sesiones \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:metricas_estabilidad} sintetiza los criterios adoptados y los valores obtenidos.
+Los resultados confirman que el equipo mantiene una respuesta eléctrica estable frente a
+variaciones de carga y que el protocolo de estabilización inicial junto con el filtrado digital
+atenúan adecuadamente tanto la deriva inicial de contacto como las perturbaciones posturales
+acotadas.
 \section{Discusión}
 \label{sec:discusion}
 
