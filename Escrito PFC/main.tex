@@ -2444,7 +2444,123 @@ principales resultados.
         \hline
     \end{tabular}
 \end{table}
+\subsection{ Definición de métricas para la validación del dispositivo}
 
+\subsection{Métricas cuantitativas para la evaluación del sistema}
+\label{sec:metricas_evaluacion}
+
+En la siguiente sección se definen métricas cuantitativas que permitan evaluar la confiabilidad,
+estabilidad y desempeño del sistema. Estos ejes se definen como:
+
+\begin{enumerate}
+    \item \textbf{Desempeño metrológico.} Evalúa la capacidad de la cadena de medición para
+    convertir la impedancia eléctrica en una lectura digital exacta, sensible, lineal y con
+    resolución suficiente dentro del intervalo fisiológico esperado \cite{webster2010medical,jcgm200_vim}.
+    \item \textbf{Estabilidad.} Cuantifica la constancia de la señal frente a variaciones de carga,
+    la duración del transitorio de estabilización en la interfaz electrodo--piel y la inmunidad
+    del registro ante artefactos impulsivos o cambios posturales \cite{grimnes2015bioimpedance,li2019electrode}.
+    \item \textbf{Confiabilidad.} Analiza el cumplimiento de los márgenes normativos de seguridad
+    eléctrica, la continuidad de la adquisición inalámbrica, la reproducibilidad de la señal entre
+    sesiones y la utilidad operativa del modelo predictivo \cite{iec60601,grimnes2015bioimpedance,hastie2009elements}.
+\end{enumerate}
+
+\subsubsection{Desempeño metrológico}
+\label{sec:desempeno_metrologico}
+
+Para caracterizar el desempeño metrológico del equipo se emplearon los parámetros estáticos y de
+transferencia definidos para instrumentación médica por Webster \cite{webster2010medical} y el
+Vocabulario Internacional de Metrología \cite{jcgm200_vim}. En cada caso se presenta la definición
+general del parámetro y su formulación aplicada al proyecto, evaluada a partir de las mediciones
+en banco descriptas en las Secciones~\ref{sec:verificacion_corriente}
+y~\ref{sec:respuesta_cargas}.
+
+\paragraph{Exactitud de la corriente de excitación.}
+Según Webster \cite{webster2010medical} y el Vocabulario Internacional de Metrología
+\cite{jcgm200_vim}, la exactitud expresa la proximidad entre un valor medido y un valor de
+referencia adoptado como verdadero, y se cuantifica mediante el error relativo porcentual. En
+este proyecto, dado que la estimación de impedancia supone una corriente inyectada fija y conocida, se
+definió el error relativo $\varepsilon_I$ entre el promedio de las corrientes medidas en banco
+($\bar{I}_{\mathrm{med}}$) y el valor nominal de diseño de la fuente de Howland
+($I_{\mathrm{nom}} = 322~\mu\mathrm{A}_{\mathrm{pp}}$):
+\begin{equation}
+    \varepsilon_I = \frac{|\bar{I}_{\mathrm{med}} - I_{\mathrm{nom}}|}{I_{\mathrm{nom}}} \times 100.
+\end{equation}
+A partir de los cinco ensayos de la Tabla~\ref{tab:corriente_cargas}, donde
+$\bar{I}_{\mathrm{med}} = 335~\mu\mathrm{A}_{\mathrm{pp}}$, resulta $\varepsilon_I \approx 4{,}0~\%$,
+valor inferior al criterio de aceptación del $5~\%$ fijado para la etapa de inyección.
+
+\paragraph{Sensibilidad estática y no linealidad.}
+Webster \cite{webster2010medical} define la sensibilidad estática $S$ como el cociente entre el
+incremento de la salida de un instrumento y el incremento correspondiente de la entrada en régimen
+estacionario, mientras que la no linealidad ($\mathrm{NL}_{\%}$) expresa la máxima desviación
+entre la curva de calibración experimental y una recta de ajuste ideal, referida al fondo de
+escala de salida $\Delta y_{\mathrm{FSO}}$. En este sistema, la sensibilidad global de la cadena
+analógica corresponde a la pendiente de la tensión continua del detector $V_{\mathrm{det}}$ en
+función de la resistencia de carga $R_{\mathrm{carga}}$, y su apartamiento respecto del modelo
+lineal $V_{\mathrm{lin}}$ se calcula como
+\begin{equation}
+    S_{\mathrm{det}} = \frac{\Delta V_{\mathrm{det}}}{\Delta R_{\mathrm{carga}}},
+    \qquad
+    \mathrm{NL}_{\%} = \frac{\max |V_{\mathrm{det}} - V_{\mathrm{lin}}|}{V_{\mathrm{det},\max} - V_{\mathrm{det},\min}} \times 100.
+\end{equation}
+Evaluada sobre las seis cargas sin saturación de la Tabla~\ref{tab:respuesta_cargas} ($22{,}8$ a
+$219{,}7~\Omega$, con $\Delta V_{\mathrm{FSO}} = 1398~\mathrm{mV}$), la sensibilidad estática es
+$S_{\mathrm{det}} = 7{,}14~\mathrm{mV}/\Omega$ con un coeficiente de determinación
+$R^2 = 0{,}9988$. El residuo máximo respecto de la recta de calibración es de $26{,}6~\mathrm{mV}$
+(en $102{,}3~\Omega$), lo que arroja una no linealidad $\mathrm{NL}_{\%} \approx 1{,}9~\%$, dentro
+del umbral de referencia del $3~\%$.
+
+\paragraph{Error relativo de calibración en el intervalo abdominal.}
+Para verificar la exactitud de la reconstrucción óhmica mediante la recta de calibración obtenida,
+se evaluó el error relativo $\varepsilon_R$ entre la resistencia estimada
+$\hat{R} = (V_{\mathrm{det}} - b_{\mathrm{det}})/S_{\mathrm{det}}$ y el valor patrón medido con
+multímetro $R_{\mathrm{carga}}$ \cite{webster2010medical}:
+\begin{equation}
+    \varepsilon_R = \frac{|\hat{R} - R_{\mathrm{carga}}|}{R_{\mathrm{carga}}} \times 100.
+\end{equation}
+Dentro del intervalo de impedancias representativo de las mediciones sobre el abdomen ($102{,}3$ a
+$179{,}7~\Omega$ en la Tabla~\ref{tab:respuesta_cargas}), el error relativo medio es de
+$1{,}7~\%$ y el máximo alcanza $3{,}6~\%$, cumpliendo con el criterio establecido ($\le 5~\%$).
+
+\paragraph{Resolución efectiva de impedancia.}
+La resolución se define como la menor variación de la magnitud de entrada capaz de producir un
+cambio detectable en la indicación del instrumento \cite{webster2010medical,jcgm200_vim}. En un
+sistema digital basado en un conversor analógico--digital de $B$~bits con tensión de fondo de
+escala $V_{\mathrm{FS}}$ y promediado de $N_{\mathrm{prom}}$ muestras consecutivas, el paso
+elemental de cuantificación $V_{\mathrm{LSB}} = V_{\mathrm{FS}}/(2^B - 1)$ determina una
+resolución efectiva de impedancia dada por
+\begin{equation}
+    \Delta Z_{\min} = \frac{V_{\mathrm{LSB}}}{S_{\mathrm{det}}\sqrt{N_{\mathrm{prom}}}}.
+\end{equation}
+Para el conversor del ESP32-C3 SuperMini ($B = 12~\mathrm{bits}$, $V_{\mathrm{FS}} = 3{,}3~\mathrm{V}$,
+$V_{\mathrm{LSB}} \approx 0{,}806~\mathrm{mV}$) y la sensibilidad $S_{\mathrm{det}} = 7{,}14~\mathrm{mV}/\Omega$,
+el paso de cuantificación de una muestra individual es de $0{,}113~\Omega$. Al promediar bloques
+de $N_{\mathrm{prom}} = 192$ muestras, la resolución efectiva teórica alcanza
+$\Delta Z_{\min} \approx 0{,}0081~\Omega$, por debajo del criterio de $0{,}05~\Omega$ fijado para
+resolver caídas fisiológicas del orden de pocos ohms.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Resumen de las métricas de desempeño metrológico evaluadas en banco para el sistema Chidori.}
+    \label{tab:metricas_metrologicas}
+    \small
+    \begin{tabular}{p{4.9cm}p{1.9cm}p{3.6cm}p{3.8cm}}
+        \hline
+        Métrica & Símbolo & Criterio objetivo & Valor obtenido \\
+        \hline
+        Error relativo de corriente & $\varepsilon_I$ & $\le 5~\%$ & $4{,}0~\%$ \\
+        Sensibilidad estática & $S_{\mathrm{det}}$ & Constante en $23\text{--}220~\Omega$ & $7{,}14~\mathrm{mV}/\Omega$ \\
+        No linealidad y ajuste lineal & $\mathrm{NL}_{\%}$, $R^2$ & $\mathrm{NL}_{\%} \le 3~\%$, $R^2 \ge 0{,}995$ & $1{,}9~\%$, $R^2 = 0{,}9988$ \\
+        Error relativo de calibración ($102\text{--}180~\Omega$) & $\varepsilon_R$ & $\le 5~\%$ (máx.) & $1{,}7~\%$ (media), $3{,}6~\%$ (máx.) \\
+        Resolución efectiva promediada & $\Delta Z_{\min}$ & $\le 0{,}05~\Omega$ & $0{,}0081~\Omega$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:metricas_metrologicas} sintetiza los criterios adoptados y los valores
+obtenidos. Los resultados confirman que la cadena de medición presenta exactitud, linealidad y
+resolución adecuadas para cuantificar variaciones pequeñas de impedancia en el rango esperado sobre
+el cuerpo.
 \section{Discusión}
 \label{sec:discusion}
 
