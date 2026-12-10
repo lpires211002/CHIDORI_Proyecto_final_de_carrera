@@ -16,6 +16,7 @@
 \usepackage{float}
 \usepackage{amsmath}
 \usepackage{tikz}
+\usepackage{placeins}
 \usetikzlibrary{arrows.meta,positioning,fit}
 
 \usepackage[hidelinks]{hyperref} % enlaces cliqueables, sin recuadros de color
@@ -2447,8 +2448,8 @@ principales resultados.
 \subsection{Métricas cuantitativas para la evaluación del sistema}
 \label{sec:metricas_evaluacion}
 
-En la siguiente sección se definen métricas cuantitativas que permitan evaluar la confiabilidad,
-estabilidad y desempeño del sistema. Estos ejes se definen como:
+En la siguiente subsección se definen métricas cuantitativas que permiten evaluar el desempeño
+metrológico, la estabilidad y la confiabilidad del sistema. Estos ejes se definen como:
 
 \begin{enumerate}
     \item \textbf{Desempeño metrológico.} Evalúa la capacidad de la cadena de medición para
@@ -2537,7 +2538,7 @@ de $N_{\mathrm{prom}} = 192$ muestras, la resolución efectiva teórica alcanza
 $\Delta Z_{\min} \approx 0{,}0081~\Omega$, por debajo del criterio de $0{,}05~\Omega$ fijado para
 resolver caídas fisiológicas del orden de pocos ohms.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Resumen de las métricas de desempeño metrológico evaluadas en banco para el sistema Chidori.}
     \label{tab:metricas_metrologicas}
@@ -2547,9 +2548,9 @@ resolver caídas fisiológicas del orden de pocos ohms.
         Métrica & Símbolo & Criterio objetivo & Valor obtenido \\
         \hline
         Error relativo de corriente & $\varepsilon_I$ & $\le 5~\%$ & $4{,}0~\%$ \\
-        Sensibilidad estática & $S_{\mathrm{det}}$ & Constante en $23\text{--}220~\Omega$ & $7{,}14~\mathrm{mV}/\Omega$ \\
+        Sensibilidad estática & $S_{\mathrm{det}}$ & Constante en $23\mbox{--}220~\Omega$ & $7{,}14~\mathrm{mV}/\Omega$ \\
         No linealidad y ajuste lineal & $\mathrm{NL}_{\%}$, $R^2$ & $\mathrm{NL}_{\%} \le 3~\%$, $R^2 \ge 0{,}995$ & $1{,}9~\%$, $R^2 = 0{,}9988$ \\
-        Error relativo de calibración ($102\text{--}180~\Omega$) & $\varepsilon_R$ & $\le 5~\%$ (máx.) & $1{,}7~\%$ (media), $3{,}6~\%$ (máx.) \\
+        Error relativo de calibración ($102\mbox{--}180~\Omega$) & $\varepsilon_R$ & $\le 5~\%$ (máx.) & $1{,}7~\%$ (media), $3{,}6~\%$ (máx.) \\
         Resolución efectiva promediada & $\Delta Z_{\min}$ & $\le 0{,}05~\Omega$ & $0{,}0081~\Omega$ \\
         \hline
     \end{tabular}
@@ -2559,6 +2560,286 @@ La Tabla~\ref{tab:metricas_metrologicas} sintetiza los criterios adoptados y los
 obtenidos. Los resultados confirman que la cadena de medición presenta exactitud, linealidad y
 resolución adecuadas para cuantificar variaciones pequeñas de impedancia en el rango esperado sobre
 el cuerpo.
+\FloatBarrier
+
+\subsubsection{Estabilidad}
+\label{sec:estabilidad_sistema}
+
+La estabilidad de un instrumento de medida expresa su capacidad para conservar constantes sus
+características metrológicas a lo largo del tiempo y frente a perturbaciones externas
+\cite{webster2010medical}. En sistemas portátiles de bioimpedancia eléctrica destinados al
+monitoreo continuo, esta propiedad comprende tres aspectos complementarios: la constancia de la
+excitación y de la ganancia analógica frente a cambios de carga, el tiempo de estabilización de la
+interfaz electrodo--piel y la inmunidad del registro frente a artefactos de movimiento o cambios
+posturales \cite{grimnes2015bioimpedance,li2019electrode,dheman2023bladder}.
+
+\paragraph{Constancia de la corriente de excitación frente a variaciones de carga.}
+En mediciones tetrapolares de bioimpedancia, la estabilidad eléctrica de la etapa de inyección se
+define como la invariancia de la amplitud de corriente entregada ante modificaciones en la
+impedancia de carga, propiedad vinculada con la impedancia de salida de la fuente de Howland
+\cite{grimnes2015bioimpedance,alrawi2013howland}. Se cuantificó mediante el coeficiente de
+variación porcentual $\mathrm{CV}_I$:
+\begin{equation}
+    \mathrm{CV}_I = \frac{s_I}{\bar{I}_{\mathrm{med}}} \times 100,
+\end{equation}
+donde $\bar{I}_{\mathrm{med}}$ es el promedio de las corrientes medidas en los $n_I$ ensayos de
+carga y $s_I$ es su desviación estándar muestral. A partir de los $n_I = 5$ ensayos de la
+Tabla~\ref{tab:corriente_cargas} (cargas entre $97$ y $149~\Omega$), se obtiene
+$\bar{I}_{\mathrm{med}} = 334{,}6~\mu\mathrm{A}_{\mathrm{pp}}$ y
+$s_I = 6{,}50~\mu\mathrm{A}_{\mathrm{pp}}$, lo que corresponde a $\mathrm{CV}_I \approx 1{,}9~\%$
+($2{,}1~\%$ al emplear los valores redondeados informados en la
+Sección~\ref{sec:verificacion_corriente}), cumpliendo con el criterio de aceptación
+$\mathrm{CV}_I \le 3~\%$.
+
+\paragraph{Constancia de la ganancia de acondicionamiento.}
+La estabilidad de transferencia de la cadena receptora evalúa la dispersión relativa del factor de
+amplificación $G_i = V_{\mathrm{sal},i}/V_{\mathrm{INA},i}$ al variar la amplitud de entrada dentro
+del intervalo lineal de operación \cite{webster2010medical}, donde $V_{\mathrm{sal},i}$ es la
+tensión pico a pico a la salida final del acondicionamiento y $V_{\mathrm{INA},i}$ es la tensión
+pico a pico a la salida del amplificador de instrumentación en el $i$-ésimo ensayo:
+\begin{equation}
+    \mathrm{CV}_G = \frac{s_G}{\bar{G}} \times 100,
+\end{equation}
+siendo $\mathrm{CV}_G$ el coeficiente de variación porcentual de la ganancia, $\bar{G}$ el
+promedio muestral de los factores $G_i$ y $s_G$ su desviación estándar muestral. Evaluada sobre
+las $n_G = 6$ cargas sin saturación de la Tabla~\ref{tab:respuesta_cargas} ($22{,}8$ a
+$219{,}7~\Omega$), la ganancia presenta $\bar{G} = 9{,}27$ (informado como $9{,}3$ en la
+Sección~\ref{sec:respuesta_cargas}) y $s_G = 0{,}34$, arrojando $\mathrm{CV}_G \approx 3{,}7~\%$,
+dentro del margen objetivo fijado ($\le 5~\%$).
+
+\paragraph{Constante de tiempo de asentamiento electrodo--piel.}
+Se denomina interfaz electrodo--estrato córneo a la región de acoplamiento electroquímico
+formada entre el gel electrolítico del electrodo superficial y la capa más externa de la
+epidermis, constituida por células queratinizadas de baja conductividad y comportamiento
+predominantemente capacitivo \cite{grimnes2015bioimpedance,webster2010medical}. Tras la
+colocación de electrodos superficiales con gel conductor, la hidratación progresiva del estrato
+córneo reduce la impedancia de contacto de forma exponencial hacia el equilibrio electroquímico e
+hídrico, proceso caracterizado por una constante de tiempo $\tau_{\mathrm{asent}}$. En Chidori,
+este transitorio inicial se modeló durante los primeros $15~\mathrm{min}$ de cada registro mediante
+la expresión de primer orden
+\begin{equation}
+    \Delta Z(t) = c + A\,e^{-t/\tau_{\mathrm{asent}}},
+\end{equation}
+donde $t$ es el tiempo transcurrido desde el inicio de la adquisición (en minutos), $\Delta Z(t)$
+es la variación porcentual de la impedancia respecto del valor inicial en el instante $t$, $A$ es
+la amplitud porcentual del transitorio exponencial y $c$ es el nivel porcentual asintótico. Se
+fijó como criterio $\tau_{\mathrm{asent}} \le 5~\mathrm{min}$, de modo que el intervalo inicial de
+estabilización de $10~\mathrm{min}$ ($\ge 2\tau_{\mathrm{asent}}$) absorba más del $85~\%$ de la
+deriva de contacto antes de fijar la impedancia basal $Z_0$. En las $32$ sesiones experimentales
+aptas, la constante de tiempo mediana resultó $\tau_{\mathrm{asent}} = 4{,}9~\mathrm{min}$ (con
+amplitud mediana $A = 3{,}29~\%$, rango intercuartil $1{,}83\mbox{--}5{,}36~\%$), lo que representa
+una amortiguación del $87{,}0~\%$ del transitorio al cumplirse los primeros $10~\mathrm{min}$.
+
+\paragraph{Inmunidad frente a artefactos impulsivos y perturbaciones posturales.}
+Durante el monitoreo continuo sobre el abdomen, los movimientos corporales y los cambios de
+postura modifican la geometría del volumen conductor y la distribución de carga en los
+electrodos, introduciendo picos breves o desplazamientos sostenidos de la línea de base
+\cite{li2019electrode,noyori2022review,dheman2023bladder}. Para cuantificar la robustez del
+procesamiento digital frente a estas perturbaciones se definieron tres indicadores por sesión:
+\begin{equation}
+    \mathrm{TA} = \frac{N_{\mathrm{art}}}{N_{\mathrm{total}}} \times 100,
+    \qquad
+    |\Delta Z|_{\mathrm{reac}} = \left|\Delta Z_{\mathrm{post}} - \Delta Z_{\mathrm{pre}}\right|,
+\end{equation}
+donde $\mathrm{TA}$ es la tasa porcentual de contaminación por artefactos impulsivos,
+$N_{\mathrm{art}}$ es la cantidad de muestras clasificadas como artefactos impulsivos por
+apartarse de la tendencia móvil más allá del umbral determinado mediante la desviación absoluta
+mediana escalada $\sigma_{\mathrm{MAD}}$, y $N_{\mathrm{total}}$ es el número total de muestras
+de la sesión (criterio $\mathrm{TA} < 20~\%$). Por su parte, $|\Delta Z|_{\mathrm{reac}}$
+cuantifica el salto relativo provocado por un reacomodo postural anotado por el participante,
+calculado entre la mediana de la variación porcentual de impedancia en los $60~\mathrm{s}$ previos
+($\Delta Z_{\mathrm{pre}}$) y los $60~\mathrm{s}$ posteriores ($\Delta Z_{\mathrm{post}}$) al
+evento (criterio $|\Delta Z|_{\mathrm{reac}} < 0{,}5~\%$). Finalmente, $\mathrm{TE}$ contabiliza
+el número de escalones posturales sostenidos, definidos como desplazamientos de la tendencia
+suavizada superiores al $1~\%$ en intervalos de $30~\mathrm{s}$ (criterio $\mathrm{TE} < 3$ por
+sesión). En el conjunto experimental, el $100~\%$ de las sesiones aptas ($32/32$) cumplió
+$\mathrm{TA} < 20~\%$, el $90{,}6~\%$ ($29/32$) presentó $\mathrm{TE} < 3$ y el salto mediano
+ante reacomodos posturales fue $|\Delta Z|_{\mathrm{reac}} = 0{,}12~\%$ (rango intercuartil
+$0{,}04\mbox{--}0{,}34~\%$).
+
+\begin{table}[H]
+    \centering
+    \caption{Resumen de las métricas de estabilidad evaluadas en banco y en registros experimentales para el sistema Chidori.}
+    \label{tab:metricas_estabilidad}
+    \small
+    \begin{tabular}{p{4.8cm}p{2.0cm}p{3.4cm}p{4.0cm}}
+        \hline
+        Métrica & Símbolo & Criterio objetivo & Valor obtenido \\
+        \hline
+        Constancia de corriente de excitación & $\mathrm{CV}_I$ & $\le 3~\%$ & $1{,}9~\%$ ($2{,}1~\%$ red.) \\
+        Constancia de ganancia de cadena & $\mathrm{CV}_G$ & $\le 5~\%$ & $3{,}7~\%$ (media $9{,}3$) \\
+        Tiempo de asentamiento electrodo--piel & $\tau_{\mathrm{asent}}$ & $\le 5~\mathrm{min}$ & $4{,}9~\mathrm{min}$ (mediana) \\
+        Tasa de artefactos impulsivos & $\mathrm{TA}$ & $< 20~\%$ & $< 20~\%$ en $32/32$ sesiones \\
+        Perturbación por reacomodo postural & $|\Delta Z|_{\mathrm{reac}}$ & $< 0{,}5~\%$ (mediana) & $0{,}12~\%$ \newline (RIC: $0{,}04\mbox{--}0{,}34~\%$) \\
+        Escalones posturales sostenidos & $\mathrm{TE}$ & $< 3$ por sesión & $< 3$ en $29/32$ sesiones \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:metricas_estabilidad} sintetiza los criterios adoptados y los valores obtenidos.
+Los resultados confirman que el equipo mantiene una respuesta eléctrica estable frente a
+variaciones de carga y que el protocolo de estabilización inicial junto con el filtrado digital
+atenúan adecuadamente tanto la deriva inicial de contacto como las perturbaciones posturales
+acotadas.
+\FloatBarrier
+
+\subsubsection{Confiabilidad}
+\label{sec:confiabilidad_sistema}
+
+La confiabilidad de un equipo electromédico expresa su capacidad para desempeñar su función prevista
+sin fallas bajo condiciones operativas especificadas y durante un intervalo de tiempo determinado,
+preservando la seguridad del paciente y la validez de las indicaciones emitidas
+\cite{iec60601,webster2010medical}. En Chidori, esta propiedad se evaluó en tres planos: la
+seguridad eléctrica e integridad de captura del hardware, la reproducibilidad fisiológica entre
+sesiones y el desempeño predictivo del algoritmo de alerta temprana
+\cite{grimnes2015bioimpedance,hastie2009elements,palla2023review}.
+
+\paragraph{Margen de seguridad eléctrica.}
+En instrumentación bioeléctrica aplicada sobre el cuerpo humano, la confiabilidad básica exige
+garantizar que la corriente inyectada permanezca muy por debajo de los umbrales de riesgo
+fisiológico establecidos por la norma IEC~60601-1 para partes aplicadas de tipo BF
+\cite{iec60601,webster2010medical}. Se cuantificó mediante el margen porcentual de seguridad
+$\eta_{\mathrm{seg}}$:
+\begin{equation}
+    \eta_{\mathrm{seg}} = \frac{I_{\mathrm{rms,max}}}{I_{\mathrm{lim,IEC}}(50~\mathrm{kHz})} \times 100,
+\end{equation}
+donde $I_{\mathrm{rms,max}}$ es la corriente eficaz máxima medida sobre las cargas de ensayo y
+$I_{\mathrm{lim,IEC}}(50~\mathrm{kHz}) = 5000~\mu\mathrm{A}_{\mathrm{rms}}$ ($5~\mathrm{mA}_{\mathrm{rms}}$)
+es el límite auxiliar de paciente admisible a $50~\mathrm{kHz}$ \cite{iec60601}. Con el valor
+máximo obtenido en banco ($I_{\mathrm{rms,max}} = 122~\mu\mathrm{A}_{\mathrm{rms}}$,
+Tabla~\ref{tab:corriente_cargas}), resulta $\eta_{\mathrm{seg}} = 2{,}44~\%$ del límite normativo
+($24{,}4~\%$ respecto de la referencia conservadora de diseño $I_{\mathrm{ref}} = 500~\mu\mathrm{A}_{\mathrm{rms}}$
+\cite{analog_an1557}), cumpliendo con holgura el criterio fijado ($\eta_{\mathrm{seg}} < 10~\%$ del
+límite IEC).
+
+\paragraph{Autonomía operativa de batería.}
+En dispositivos médicos portátiles alimentados internamente, la confiabilidad de suministro exige
+sostener la operación continua de las etapas analógicas y del enlace inalámbrico durante todo el
+ciclo de monitoreo previsto sin caída de los rieles de alimentación ni degradación de las
+prestaciones esenciales \cite{webster2010medical,iec60601,palla2023review}. Se
+definió la autonomía operativa $T_{\mathrm{aut}}$ como el intervalo de funcionamiento continuo desde
+la carga completa hasta que la tensión de la rama positiva desciende al umbral mínimo de regulación
+$V_{\mathrm{bat,min}}$:
+\begin{equation}
+    T_{\mathrm{aut}} = t_{\mathrm{corte}} - t_0,
+    \qquad
+    T_{\mathrm{aut,teor}} = \frac{C_{\mathrm{bat}}}{\bar{I}_{\mathrm{sist}}},
+\end{equation}
+donde $t_0$ es el instante de inicio del ensayo en régimen continuo de adquisición y transmisión
+por WebSocket, $t_{\mathrm{corte}}$ es el instante en que la tensión de batería alcanza
+$V_{\mathrm{bat,min}}$ (o se interrumpe la transmisión inalámbrica), $T_{\mathrm{aut,teor}}$ es la
+autonomía teórica estimada a partir de la capacidad nominal de la celda $C_{\mathrm{bat}}$ (en
+$\mathrm{mAh}$) y $\bar{I}_{\mathrm{sist}}$ es el consumo medio de corriente de la rama positiva
+(en $\mathrm{mA}$). Dado que la duración máxima establecida en el protocolo experimental es de
+$2~\mathrm{h}$ por sesión (Sección~\ref{sec:protocolo_medicion}), se fijó como criterio de
+aceptación $T_{\mathrm{aut}} \ge 4~\mathrm{h}$ (equivalente a al menos dos sesiones completas
+consecutivas sin recarga). En el ensayo continuo en banco se obtuvo
+$T_{\mathrm{aut}} = \pendiente{XX{,}X~\mathrm{h}}$ \pendiente{(completar con medición)}.
+
+\paragraph{Integridad temporal del registro.}
+La confiabilidad operativa del enlace inalámbrico y de la adquisición continua mide la fracción del
+tiempo de monitoreo en que el sistema captura, transmite y almacena muestras válidas sin
+interrupciones ni pérdida de paquetes \cite{webster2010medical}. Se definió mediante la integridad
+temporal porcentual $\mathrm{IT}$:
+\begin{equation}
+    \mathrm{IT} = \left(1 - \frac{t_{\mathrm{perdido}}}{t_{\mathrm{total}}}\right) \times 100,
+\end{equation}
+donde $t_{\mathrm{total}}$ es la duración total de la sesión de registro y $t_{\mathrm{perdido}}$ es
+la suma acumulada de los intervalos sin recepción válida de datos por WebSocket. Se estableció
+como criterio de aceptación $\mathrm{IT} \ge 90~\%$, condición que se verificó en el $100~\%$ de
+las sesiones experimentales aptas ($32/32$).
+
+\paragraph{Reproducibilidad fisiológica intersesión.}
+En monitoreo biomédico longitudinal, la reproducibilidad \textit{test--retest} cuantifica la consistencia
+de una magnitud medida en un mismo sujeto a través de sesiones independientes y recolocaciones de
+electrodos \cite{grimnes2015bioimpedance}. Se evaluó mediante el coeficiente de correlación
+intraclase de efectos aleatorios de una vía $\mathrm{ICC}(1)$:
+\begin{equation}
+    \mathrm{ICC}(1) = \frac{\mathrm{MS}_{\mathrm{entre}} - \mathrm{MS}_{\mathrm{dentro}}}{\mathrm{MS}_{\mathrm{entre}} + (k - 1)\,\mathrm{MS}_{\mathrm{dentro}}},
+\end{equation}
+donde $\mathrm{MS}_{\mathrm{entre}}$ es el cuadrado medio de la varianza entre participantes,
+$\mathrm{MS}_{\mathrm{dentro}}$ es el cuadrado medio de la varianza dentro de un mismo participante
+entre distintas sesiones y $k$ es el número medio de sesiones por sujeto. A diferencia de los
+ensayos en banco, las mediciones abdominales arrojaron $\mathrm{ICC}(1) = 0{,}013$ (intervalo de
+confianza del $95~\%$: $-0{,}22\mbox{--}0{,}42$) para la caída porcentual total de impedancia y
+$\mathrm{ICC}(1) = -0{,}04$ (IC~$95~\%$: $-0{,}30\mbox{--}0{,}52$) para la pendiente de llenado,
+valores muy inferiores al criterio estándar de alta reproducibilidad ($\mathrm{ICC}(1) \ge 0{,}70$).
+Este resultado demuestra que la variabilidad intra-sujeto entre días es comparable a la variabilidad
+inter-sujeto y justifica descartar reglas de alerta basadas en un umbral fijo de impedancia.
+
+\paragraph{Ganancia predictiva de tiempo restante.}
+Para evaluar si la señal de bioimpedancia aporta información útil frente a una referencia puramente
+temporal sin sensor, la confiabilidad de estimación continua se midió mediante el error absoluto
+medio $\mathrm{MAE}_t$ y su ganancia relativa porcentual $\Delta\mathrm{MAE}_{\%}$ en validación
+cruzada dejando una sesión fuera (\textit{leave-one-session-out}) \cite{hastie2009elements,fechner2024bladder}:
+\begin{equation}
+    \mathrm{MAE}_t = \frac{1}{M}\sum_{j=1}^{M} |\hat{\tau}_{\mathrm{rest},j} - \tau_{\mathrm{rest},j}|,
+    \qquad
+    \Delta\mathrm{MAE}_{\%} = \frac{\mathrm{MAE}_{\mathrm{reloj}} - \mathrm{MAE}_{\mathrm{modelo}}}{\mathrm{MAE}_{\mathrm{reloj}}} \times 100,
+\end{equation}
+donde $M$ es el número total de instantes evaluados, $\tau_{\mathrm{rest},j}$ es el tiempo real
+remanente hasta la aparición del deseo miccional intenso, $\hat{\tau}_{\mathrm{rest},j}$ es el
+tiempo estimado por el modelo, $\mathrm{MAE}_{\mathrm{modelo}}$ es el error absoluto medio del
+modelo calibrado con la variación de impedancia y $\mathrm{MAE}_{\mathrm{reloj}}$ es el error del
+predictor de referencia basado únicamente en el tiempo transcurrido. Se fijó como criterio una
+ganancia $\Delta\mathrm{MAE}_{\%} > 15~\%$ con intervalo de confianza \textit{bootstrap} del $95~\%$
+estrictamente positivo. El criterio se alcanzó únicamente en los dos participantes con mayor caída
+de impedancia: en \texttt{P-004} ($\mathrm{MAE}_{\mathrm{reloj}} = 22{,}7~\mathrm{min}$,
+$\mathrm{MAE}_{\mathrm{modelo}} = 15{,}9~\mathrm{min}$, mejora de $6{,}8~\mathrm{min}$,
+IC~$95~\%$: $1{,}8\mbox{--}14{,}6~\mathrm{min}$), con $\Delta\mathrm{MAE}_{\%} = 30{,}0~\%$, y en
+\texttt{P-002} ($\mathrm{MAE}_{\mathrm{reloj}} = 12{,}0~\mathrm{min}$,
+$\mathrm{MAE}_{\mathrm{modelo}} = 9{,}9~\mathrm{min}$, mejora de $2{,}1~\mathrm{min}$,
+IC~$95~\%$: $0{,}6\mbox{--}3{,}7~\mathrm{min}$), con $\Delta\mathrm{MAE}_{\%} = 17{,}5~\%$. En el
+resto de los sujetos la ganancia no difirió significativamente de cero (por ejemplo,
+$\Delta\mathrm{MAE}_{\%} = 5{,}9~\%$ en \texttt{P-003}, IC~$95~\%$: $-5{,}9\mbox{--}19{,}5~\%$).
+
+\paragraph{Capacidad discriminativa terminal y desempeño operativo de alerta.}
+Finalmente, la confiabilidad clínica del sistema de aviso se cuantificó mediante el área bajo la
+curva ROC ($\mathrm{AUC}_{10\mathrm{min}}$) para distinguir los últimos $10~\mathrm{min}$ previos
+al deseo miccional intenso, junto con la sensibilidad ($\mathrm{Sens.}$) y la precisión o valor
+predictivo positivo ($\mathrm{Prec.}$) de la alarma disparada cuando
+$\hat{\tau}_{\mathrm{rest}} \le 10~\mathrm{min}$ \cite{hastie2009elements,palla2023review}:
+\begin{equation}
+    \mathrm{Sens.} = \frac{\mathrm{VP}}{\mathrm{VP} + \mathrm{FN}} \times 100,
+    \qquad
+    \mathrm{Prec.} = \frac{\mathrm{VP}}{\mathrm{VP} + \mathrm{FP}} \times 100,
+\end{equation}
+donde $\mathrm{VP}$ es el número de verdaderos positivos (avisos emitidos dentro de la ventana
+oportuna de $0$ a $20~\mathrm{min}$ previos al deseo miccional), $\mathrm{FP}$ es el número de
+falsos positivos (avisos emitidos con más de $20~\mathrm{min}$ de anticipación) y $\mathrm{FN}$ es
+el número de falsos negativos (sesiones en las que se alcanzó el deseo miccional sin disparo previo
+de alarma). Mientras la discriminación terminal en sujetos con caída marcada alcanzó
+$\mathrm{AUC}_{10\mathrm{min}} = 0{,}77\mbox{--}0{,}86$ (superando en \texttt{P-007} el criterio
+$\mathrm{AUC}_{10\mathrm{min}} \ge 0{,}85$), en la evaluación global sobre las $25$ sesiones
+evaluables se obtuvieron $\mathrm{VP} = 11$, $\mathrm{FP} = 2$ y $\mathrm{FN} = 14$, lo que
+corresponde a $\mathrm{Prec.} = 84{,}6~\%$ ($11/13$) y $\mathrm{Sens.} = 44{,}0~\%$ ($11/25$).
+
+\begin{table}[H]
+    \centering
+    \caption{Resumen de las métricas de confiabilidad evaluadas en banco y en registros experimentales para el sistema Chidori.}
+    \label{tab:metricas_confiabilidad}
+    \small
+    \begin{tabular}{p{4.8cm}p{2.0cm}p{3.4cm}p{4.0cm}}
+        \hline
+        Métrica & Símbolo & Criterio objetivo & Valor obtenido \\
+        \hline
+        Margen de seguridad eléctrica ($50~\mathrm{kHz}$) & $\eta_{\mathrm{seg}}$ & $< 10~\%$ IEC \newline ($< 50~\%$ ref.) & $2{,}44~\%$ IEC \newline ($24{,}4~\%$ ref.) \\
+        Autonomía operativa de batería & $T_{\mathrm{aut}}$ & $T_{\mathrm{aut}} \ge 4~\mathrm{h}$ & \pendiente{XX{,}X~h} \\
+        Integridad temporal del registro & $\mathrm{IT}$ & $\mathrm{IT} \ge 90~\%$ & $\ge 90~\%$ en $32/32$ sesiones \\
+        Reproducibilidad intersesión & $\mathrm{ICC}(1)$ & $\mathrm{ICC}(1) \ge 0{,}70$ & $0{,}013$ (caída) \newline $-0{,}04$ (pendiente) \\
+        Ganancia predictiva de tiempo restante & $\Delta\mathrm{MAE}_{\%}$ & $> 15~\%$ \newline (IC $95~\% > 0$) & $30{,}0~\%$ (\texttt{P-004}) \newline $17{,}5~\%$ (\texttt{P-002}) \\
+        Discriminación terminal ($10~\mathrm{min}$) & $\mathrm{AUC}_{10\mathrm{min}}$ & $\ge 0{,}85$ & $0{,}77\mbox{--}0{,}86$ (según sujeto) \\
+        Desempeño de alarma ($\le 10~\mathrm{min}$) & $\mathrm{Sens.}$ / $\mathrm{Prec.}$ & $\mathrm{Sens.} \ge 80~\%$ \newline $\mathrm{Prec.} \ge 80~\%$ & $\mathrm{Sens.} = 44{,}0~\%$ ($11/25$) \newline $\mathrm{Prec.} = 84{,}6~\%$ ($11/13$) \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:metricas_confiabilidad} resume los criterios y resultados de confiabilidad. En
+conjunto, el sistema cumple plenamente los requisitos de seguridad eléctrica e integridad de
+adquisición en todas las sesiones, pero evidencia que la baja reproducibilidad intersesión
+($\mathrm{ICC}(1) \approx 0$) limita la sensibilidad global de la alarma temprana fuera de los
+sujetos con mayor variación relativa de impedancia.
+\FloatBarrier
 \section{Discusión}
 \label{sec:discusion}
 
