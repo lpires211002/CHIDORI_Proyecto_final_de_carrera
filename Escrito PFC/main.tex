@@ -19,6 +19,8 @@
 \usetikzlibrary{arrows.meta,positioning,fit}
 
 \usepackage[hidelinks]{hyperref} % enlaces cliqueables, sin recuadros de color
+\usepackage{caption}
+\captionsetup[table]{position=top,skip=8pt} % espacio entre epígrafe y tabla
 
 \addbibresource{referencias.bib}
 
@@ -584,6 +586,7 @@ carga, mientras que la etapa de adquisición debe recuperar una pequeña tensió
 de ruido y modo común. El filtrado y la demodulación permiten extraer la amplitud de la señal \cite{alrawi2013howland}.
 
 \subsubsection{Seguridad eléctrica}
+\label{sec:seguridad_electrica}
 
 Como la medición requiere aplicar una corriente al cuerpo, su amplitud debe respetar los límites de
 seguridad establecidos por la norma IEC~60601-1 \cite{iec60601}. Los efectos fisiológicos de una
@@ -909,14 +912,14 @@ electrodo--piel. Para la corriente alterna, la evaluación normativa considera u
 frecuencia; por lo tanto, la amplitud admisible no puede establecerse independientemente de la
 frecuencia de excitación y de las condiciones de aplicación \cite{iec60601}.
 
-Como referencia de diseño para la excitación de 50~kHz, se considera el límite de
-500~$\mu$A eficaces utilizado por Analog Devices en su nota de aplicación AN-1557 para sistemas de
-bioimpedancia \cite{analog_an1557}. La corriente nominal calculada para este circuito,
-de aproximadamente 114~$\mu$A eficaces, equivale al 23~\% de dicha referencia.
-El valor de 500~$\mu$A se emplea aquí como criterio de diseño, sin atribuirle carácter de límite
-normativo universal ni asignar una clasificación específica al prototipo. La comparación con la corriente
-nominal no sustituye la medición de la corriente real, que luego se verificará para evaluar que se ubique 
-dentro de los límites seguros. 
+Para una parte aplicada de tipo BF, la norma IEC~60601-1 admite a 50~kHz una corriente de hasta
+5~mA eficaces en condición normal (Sección~\ref{sec:seguridad_electrica}) \cite{iec60601}. Como
+criterio de diseño más conservador se adoptó además el valor de 500~$\mu$A eficaces que utiliza
+Analog Devices en su nota de aplicación AN-1557 para sistemas de bioimpedancia
+\cite{analog_an1557}, diez veces menor que el límite normativo. La corriente nominal calculada para
+este circuito, de aproximadamente 114~$\mu$A eficaces, equivale al 23~\% de esta referencia y a
+menos del 3~\% del límite de la norma. La comparación con la corriente nominal no sustituye la
+medición de la corriente real, que se verifica en la Sección~\ref{sec:verificacion_corriente}.
 
 
 \subsubsection{Adquisición y acondicionamiento de la tensión}
@@ -1143,7 +1146,7 @@ La Figura~\ref{fig:acq_final} reúne las dos últimas etapas. En el filtro, $R$ 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[page=1,viewport=514 430 790 540,clip,width=0.95\textwidth]{placadef1.pdf}
+    \includegraphics[page=1,viewport=516 430 790 540,clip,width=0.95\textwidth]{placadef1.pdf}
     \caption{Pasabajos R8--CLP2, seguidor U4C y amplificador inversor U4D, con R9 de 2~k$\Omega$ y R10 de 4,7~k$\Omega$.}
     \label{fig:acq_final}
 \end{figure}
@@ -1225,7 +1228,12 @@ Durante las mediciones, el equipo se alimenta exclusivamente mediante baterías,
 ni a una fuente de alimentación externa.
 La Tabla~\ref{tab:amplitudes_propuestas} presenta las amplitudes calculadas usando 260~mV pico a pico
 en la salida del amplificador de instrumentación y las ganancias ideales de cada etapa.
-\begin{table}[htbp]
+La salida final prevista de 2,60~V pico a pico corresponde a una amplitud de aproximadamente
+1,30~V de pico para una senoide, que se mantiene dentro de la excursión disponible con la
+alimentación de $\pm3{,}7$~V y deja margen respecto de la saturación de los amplificadores. La medición
+con la resistencia de 120~$\Omega$ dio 2,160~V pico a pico como salida del último amplificador
+operacional.
+\begin{table}[H]
     \centering
     \caption{Amplitudes calculadas a 50~kHz para una entrada de 260~mV pico a pico desde el amplificador de instrumentación.}
     \label{tab:amplitudes_propuestas}
@@ -1243,9 +1251,6 @@ en la salida del amplificador de instrumentación y las ganancias ideales de cad
         \hline
     \end{tabular}
 \end{table}
-La salida final prevista de 2,60~V pico a pico corresponde a una amplitud de aproximadamente
-1,30~V de pico para una senoide. La medición con la resistencia de 120~$\Omega$ dio 2,160~V
-pico a pico como salida del último amplificador operacional.
 
 \paragraph{Detección y salida hacia el conversor.}
 La Figura~\ref{fig:acq_detector} muestra el conector J5 y el circuito detector.
@@ -1293,10 +1298,8 @@ nivel entregado por el detector y se utiliza para estimar la amplitud
 de la señal anterior a la rectificación. La relación entre ambas tensiones se caracteriza
 experimentalmente considerando la caída del diodo, la carga y el \textit{ripple}. Esa caracterización,
 junto con la ganancia de la cadena de adquisición, permite establecer la conversión de la lectura del ADC
-a impedancia. 
+a impedancia.
 
-
-\clearpage
 \subsection{Digitalización, procesamiento y comunicación de datos}
 
 \subsubsection{Muestreo y filtrado digital de la señal}
@@ -1849,7 +1852,8 @@ dentro del intervalo obtenido en la Tabla~\ref{tab:corriente_cargas}.
 En consecuencia, la fuente entrega una corriente aproximadamente constante de 330 a 345~$\mu$A
 pico a pico, cercana al valor de diseño, en todo el intervalo de cargas ensayado. Aun tomando el
 mayor valor medido, de 122~$\mu$A eficaces, la corriente representa el 24~\% de la referencia de
-500~$\mu$A eficaces adoptada como criterio de diseño en la metodología \cite{analog_an1557}.
+500~$\mu$A eficaces adoptada como criterio de diseño en la metodología \cite{analog_an1557} y el
+2,4~\% del límite de 5~mA que establece la norma IEC~60601-1 a 50~kHz \cite{iec60601}.
 
 \subsection{Caracterización experimental de la cadena analógica}
 
