@@ -625,29 +625,38 @@ de ruido y modo común. El filtrado y la demodulación permiten extraer la ampli
 
 \subsubsection{Características de un instrumento de medición}
 
-A continuación, se definen las cualidades que utilizaremos para analizar el desempeño del sistema.
-El desempeño evalúa la capacidad de la cadena de medición para
-convertir la impedancia eléctrica en una lectura digital exacta, sensible, lineal y con
-resolución suficiente dentro del intervalo fisiológico esperado.
-Para la caracterización del mismo se emplearon los parámetros estáticos y de
-transferencia definidos para instrumentación médica por Webster \cite{webster2010medical} y el
-Vocabulario Internacional de Metrología \cite{jcgm200_vim}. 
+Para evaluar un instrumento de medición se emplean los parámetros estáticos y de transferencia
+definidos para instrumentación médica por Webster \cite{webster2010medical} y el Vocabulario
+Internacional de Metrología \cite{jcgm200_vim}. En este trabajo se agrupan en tres aspectos:
+el desempeño metrológico, la estabilidad y la confiabilidad.
+
+El \textbf{desempeño metrológico} describe la capacidad de la cadena de medición para convertir la
+impedancia en una lectura exacta, sensible, lineal y con resolución suficiente dentro del intervalo
+fisiológico esperado:
 \begin{itemize}
-    \item \textbf{Exactitud:} expresa la proximidad entre el valor
-medido y un valor de referencia, y suele cuantificarse con el error relativo.
-    \item \textbf{Sensibilidad:} es el
-cociente entre la variación de la salida y la variación de la entrada que la produce.
-    \item \textbf{No Linealidad:} indica cuánto se aparta la curva de calibración de una recta, habitualmente como la
-máxima desviación referida al rango de salida.
-    \item \textbf{Resolución:} es la menor variación de la entrada
-que produce un cambio detectable en la indicación, y en la práctica está limitada tanto por la
-cuantificación del conversor como por el ruido.
-    \item \textbf{Estabilidad:} describe la capacidad
-del instrumento para conservar estas características frente al paso del tiempo y a perturbaciones,
-como los cambios de carga en el caso de una fuente de corriente.
+    \item \textbf{Exactitud:} expresa la proximidad entre el valor medido y un valor de referencia,
+    y suele cuantificarse con el error relativo.
+    \item \textbf{Sensibilidad:} es el cociente entre la variación de la salida y la variación de la
+    entrada que la produce.
+    \item \textbf{No linealidad:} indica cuánto se aparta la curva de calibración de una recta,
+    habitualmente como la máxima desviación referida al rango de salida.
+    \item \textbf{Resolución:} es la menor variación de la entrada que produce un cambio detectable
+    en la indicación, y en la práctica está limitada tanto por la cuantificación del conversor como
+    por el ruido.
 \end{itemize}
- En un sistema de monitoreo continuo, a estas características del equipo se suman otras propias de su uso,
-como la continuidad del registro y la reproducibilidad de la magnitud medida entre sesiones.
+
+La \textbf{estabilidad} describe la capacidad del instrumento para conservar estas características
+frente al paso del tiempo y a perturbaciones, como los cambios de carga en el caso de una fuente de
+corriente.
+
+La \textbf{confiabilidad} describe la capacidad del sistema para cumplir su función de manera segura
+y sostenida durante el uso. En un equipo de monitoreo continuo comprende la seguridad eléctrica del
+paciente, la autonomía de la alimentación, la continuidad del registro y la reproducibilidad de la
+magnitud medida entre sesiones.
+
+Por último, como el objetivo del sistema es anticipar el deseo miccional, su evaluación se completa
+con la utilidad predictiva de la señal, que se cuantifica con las métricas de los modelos
+predictivos descriptas en la Sección~\ref{sec:modelos_predictivos}.
 
 \subsubsection{Seguridad eléctrica}
 \label{sec:seguridad_electrica}
@@ -1786,7 +1795,7 @@ mediana de $\Delta Z$ en $[+1,+3]$~min y en $[-3,-1]$~min respecto de la marca.
 
 \paragraph{Análisis estadístico y modelos poblacionales.}
 La proporción de la variabilidad atribuible al participante se estimó mediante el coeficiente de
-correlación intraclase $\mathrm{ICC}(1)$. Las asociaciones con las variables de cada sesión se
+correlación intraclase $\mathrm{ICC}(1)$, definido en la Sección~\ref{sec:metodo_metricas}. Las asociaciones con las variables de cada sesión se
 exploraron con el coeficiente de correlación de Spearman y con regresiones lineales de una a tres
 variables, cuyos intervalos de confianza del 95~\% se obtuvieron por \textit{bootstrap} de
 participantes (2000 remuestreos de participantes completos), de modo que los sujetos con más
@@ -1848,55 +1857,69 @@ sesiones de la persona. Se compararon con él:
 El desempeño se cuantificó con el error absoluto medio (MAE) por sesión, y la mejora respecto del
 reloj se evaluó sesión por sesión, con intervalos de confianza por \textit{bootstrap}. Por último,
 se simuló una alarma que se activa cuando el tiempo restante predicho es menor o igual a 10~min, y
-se consideró un acierto cuando el aviso se producía entre 0 y 20~min antes de las ganas.
+se consideró un acierto cuando el aviso se producía entre 0 y 20~min antes de las ganas. Las
+métricas con las que se evalúan estas predicciones se definen en la
+Sección~\ref{sec:metodo_metricas}.
 
 \subsection{Métricas de evaluación del sistema}
 \label{sec:metodo_metricas}
 
-Para evaluar el sistema de forma cuantitativa se definieron métricas en dos niveles: las del
-equipo, obtenidas en banco a partir de los ensayos con cargas resistivas, y las del sistema en uso,
-obtenidas a partir de las mediciones en voluntarios. Para cada métrica se fijó un criterio de
-aceptación. Cuando existe una referencia externa, como el límite normativo de corriente o la
-clasificación del coeficiente de correlación intraclase, el criterio se tomó de ella; en el resto
-de los casos se derivó de lo que la medición necesita para cumplir su función, y se indica en cada
-caso el razonamiento seguido. Las métricas de predicción no tienen un umbral absoluto, sino que se
-comparan con el reloj personal, ya que la impedancia solo aporta información si predice mejor que
-esa referencia (Sección~\ref{sec:modelos_predictivos}).
+Para validar el sistema de forma cuantitativa se definieron métricas para cada uno de los aspectos
+presentados en el marco teórico: el desempeño metrológico, la estabilidad y la confiabilidad, a los
+que se suma la utilidad predictiva de la señal. Las métricas no requieren ensayos adicionales, sino
+que se calculan a partir de los ensayos en banco y de las mediciones en voluntarios descriptos en
+las secciones anteriores; en cada caso se indica de qué ensayo provienen los datos.
 
-\subsubsection{Métricas del equipo.}
+Para cada métrica se fijó un criterio de aceptación. Cuando existe una referencia externa, como el
+límite normativo de corriente o la clasificación del coeficiente de correlación intraclase, el
+criterio se tomó de ella; en el resto de los casos se derivó de lo que la medición necesita para
+cumplir su función, y se indica el razonamiento seguido. Las métricas de utilidad predictiva no
+tienen un umbral absoluto, sino que se comparan con el reloj personal, ya que la impedancia solo
+aporta información si predice mejor que esa referencia (Sección~\ref{sec:modelos_predictivos}).
 
-\paragraph{Exactitud de la corriente de excitación.}
- En este proyecto, dado que la estimación de impedancia supone una corriente inyectada fija y conocida, se
-definió el error relativo $\varepsilon_I$ entre el promedio de las corrientes medidas en banco
+\subsubsection{Desempeño metrológico}
+
+\paragraph{Exactitud.}
+La exactitud se evaluó en dos puntos de la cadena. En la fuente de corriente, dado que la
+estimación de impedancia supone una corriente inyectada fija y conocida, se definió el error
+relativo $\varepsilon_I$ entre el promedio de las corrientes medidas con las cargas de prueba
 ($\bar{I}_{\mathrm{med}}$) y el valor nominal de diseño de la fuente de Howland
 ($I_{\mathrm{nom}} = 322~\mu\mathrm{A}_{\mathrm{pp}}$):
 \begin{equation}
     \varepsilon_I = \frac{|\bar{I}_{\mathrm{med}} - I_{\mathrm{nom}}|}{I_{\mathrm{nom}}} \times 100.
 \end{equation}
-Como el microcontrolador calcula la impedancia con la corriente nominal, un error en la corriente
-se traslada en la misma proporción a la impedancia absoluta, aunque no a su variación relativa
-respecto del basal. Se adoptó como criterio $\varepsilon_I\le 5~\%$, el mismo límite fijado para el
-error de calibración $\varepsilon_R$, de modo que la fuente no aporte por sí sola un error mayor
-que el admitido para la conversión completa a impedancia.
-
-También se evalúa su constancia frente a la carga, con el
-coeficiente de variación de las corrientes medidas con distintas cargas:
+En la conversión completa a impedancia, para cada carga $k$ se calculó la resistencia estimada a
+partir de la recta de calibración, $\hat{R}_k = (V_{\mathrm{det},k} - b_{\mathrm{det}})/S_{\mathrm{det}}$,
+donde $S_{\mathrm{det}}$ y $b_{\mathrm{det}}$ son la pendiente y la ordenada al origen del ajuste
+lineal, y su error relativo respecto del valor medido con el multímetro:
 \begin{equation}
-    \mathrm{CV}_I=\frac{s_I}{\bar{I}}\times 100,
+    \varepsilon_{R,k} = \frac{|\hat{R}_k - R_{\mathrm{carga},k}|}{R_{\mathrm{carga},k}} \times 100,
 \end{equation}
-donde $s_I$ es la desviación estándar de las corrientes medidas. Una variación de la corriente se
-confunde con una variación de impedancia (Sección~\ref{sec:fuente_corriente}), por lo que debe ser
-despreciable frente a la caída asociada al llenado. Las cargas ensayadas, de 97 a 149~$\Omega$,
-cubren un cambio de más del 50~\%, muy superior a la variación de pocos por ciento que se produce
-durante una sesión. Se fijó como criterio $\mathrm{CV}_I\le 3~\%$: si la corriente varía menos que
-eso frente a un cambio de carga del 50~\%, su variación ante cambios de pocos por ciento resulta
-del orden de una décima de punto porcentual.
+del que se informan el valor medio y el máximo dentro del intervalo de impedancias representativo de
+las mediciones sobre el abdomen. Los datos provienen de los ensayos con cargas de las
+Secciones~\ref{sec:verificacion_corriente} y~\ref{sec:respuesta_cargas}, respectivamente.
 
-\paragraph{Sensibilidad estática y no linealidad.}
-La sensibilidad global de la cadena
-analógica corresponde a la pendiente de la tensión continua del detector $V_{\mathrm{det}}$ en
-función de la resistencia de carga $R_{\mathrm{carga}}$, y su apartamiento respecto del modelo
-lineal $V_{\mathrm{lin}}$ se calcula como
+El valor absoluto de la impedancia interviene en la impedancia basal y en la conversión de las
+distintas placas a una escala común, mientras que la caída porcentual, que es el desenlace
+principal, se refiere al basal de la propia sesión y no se ve afectada por un error de escala. Por
+ello se fijó como criterio un error máximo $\varepsilon_R\le 5~\%$, pequeño frente a las diferencias
+de impedancia basal esperables entre personas por su anatomía y composición corporal. Como el
+microcontrolador calcula la impedancia con la corriente nominal, un error en la corriente se
+traslada en la misma proporción a la impedancia, por lo que se adoptó el mismo límite,
+$\varepsilon_I\le 5~\%$, de modo que la fuente no aporte por sí sola un error mayor que el admitido
+para la conversión completa.
+
+\paragraph{Sensibilidad y no linealidad.}
+Para aplicar al equipo estas definiciones se tomó como entrada la resistencia de carga
+$R_{\mathrm{carga}}$, medida con el multímetro, y como salida la tensión continua a la salida del
+detector $V_{\mathrm{det}}$, que es la magnitud que digitaliza el microcontrolador. De este modo,
+ambas métricas describen la cadena analógica completa, desde la inyección de corriente hasta la
+entrada del conversor. La sensibilidad estática $S_{\mathrm{det}}$ es la variación de la tensión
+del detector por cada ohm de variación de la carga, y se obtuvo como la pendiente del ajuste por
+mínimos cuadrados sobre las cargas sin saturación de la Sección~\ref{sec:respuesta_cargas}. La no
+linealidad $\mathrm{NL}_{\%}$ es la máxima desviación entre las tensiones medidas y la tensión
+$V_{\mathrm{lin}}$ que predice ese ajuste lineal, referida al rango de salida recorrido por el
+detector en el intervalo ensayado:
 \begin{equation}
     S_{\mathrm{det}} = \frac{\Delta V_{\mathrm{det}}}{\Delta R_{\mathrm{carga}}},
     \qquad
@@ -1906,37 +1929,72 @@ La calidad del ajuste se expresa además con el coeficiente de determinación
 \begin{equation}
     R^2 = 1-\frac{\sum_k \left(V_{\mathrm{det},k}-V_{\mathrm{lin},k}\right)^2}{\sum_k \left(V_{\mathrm{det},k}-\bar{V}_{\mathrm{det}}\right)^2},
 \end{equation}
-donde el subíndice $k$ recorre las cargas ensayadas y $\bar{V}_{\mathrm{det}}$ es el promedio de
-las tensiones medidas.
+donde $\bar{V}_{\mathrm{det}}$ es el promedio de las tensiones medidas.
 
 La sensibilidad se informa como caracterización, sin criterio de aceptación, ya que su valor solo
 fija la escala de la conversión a ohms; lo que condiciona la medición es que se mantenga constante
 en el intervalo de trabajo, y eso es lo que evalúa la no linealidad. Para esta se adoptó
-$\mathrm{NL}_{\%}\le 3~\%$, derivado del criterio de error de calibración: como el intervalo
-ensayado abarca aproximadamente de 20 a 220~$\Omega$, una desviación del 3~\% del rango de salida
-equivale a unos 6~$\Omega$, cerca del 5~\% de la carga en el centro del intervalo.
+$\mathrm{NL}_{\%}\le 3~\%$, derivado del criterio de exactitud: como el intervalo ensayado abarca
+aproximadamente de 20 a 220~$\Omega$, una desviación del 3~\% del rango de salida equivale a unos
+6~$\Omega$, cerca del 5~\% de la carga en el centro del intervalo.
 
-\paragraph{Error de calibración.}
-Para verificar la reconstrucción de la impedancia a partir de la recta de calibración, para cada
-carga se calculó la resistencia estimada
-$\hat{R}_k = (V_{\mathrm{det},k} - b_{\mathrm{det}})/S_{\mathrm{det}}$, donde $b_{\mathrm{det}}$
-es la ordenada al origen del ajuste lineal, y su error relativo respecto del valor medido con el
-multímetro:
+\paragraph{Resolución.}
+La resolución tiene dos límites, la cuantificación del conversor y el ruido, y se evaluó cada uno
+por separado. El primero es una propiedad del equipo: el paso de cuantificación $V_{\mathrm{LSB}}$
+de un conversor de $B$ bits con tensión de fondo de escala $V_{\mathrm{FS}}$, llevado a ohms
+mediante la sensibilidad y reducido por el promedio de $N_{\mathrm{prom}}$ lecturas consecutivas,
 \begin{equation}
-    \varepsilon_{R,k} = \frac{|\hat{R}_k - R_{\mathrm{carga},k}|}{R_{\mathrm{carga},k}} \times 100.
+    V_{\mathrm{LSB}} = \frac{V_{\mathrm{FS}}}{2^{B}-1},
+    \qquad
+    \Delta Z_q = \frac{V_{\mathrm{LSB}}}{S_{\mathrm{det}}\sqrt{N_{\mathrm{prom}}}}.
 \end{equation}
-Se informan el valor medio y el máximo de $\varepsilon_{R,k}$ dentro del intervalo de impedancias
-representativo de las mediciones sobre el abdomen. El valor absoluto de la impedancia interviene
-en la impedancia basal y en la conversión de las distintas placas a una escala común, mientras que
-la caída porcentual, que es el desenlace principal, se refiere al basal de la propia sesión y no
-se ve afectada por un error de escala. Por ello se fijó como criterio un error máximo
-$\varepsilon_R\le 5~\%$, pequeño frente a las diferencias de impedancia basal esperables entre
-personas por su anatomía y composición corporal.
+La reducción por $\sqrt{N_{\mathrm{prom}}}$ supone que el ruido presente en la señal es mayor que
+un paso de cuantificación, de modo que las lecturas promediadas no repiten siempre el mismo valor.
+
+El segundo límite se evaluó en las mediciones sobre el cuerpo, donde la menor variación de
+impedancia distinguible queda determinada por el ruido de corto plazo de cada sesión. Este se
+estimó como la dispersión robusta de los residuos $r_i = Z_i - \tilde{Z}_i$ entre cada muestra de
+impedancia $Z_i$ y la tendencia $\tilde{Z}_i$ dada por la mediana móvil de 60~s
+(Sección~\ref{sec:procesamiento_mediciones}):
+\begin{equation}
+    \sigma_{\mathrm{r}} = 1{,}4826\cdot\operatorname{mediana}_i\left|r_i-\operatorname{mediana}_j(r_j)\right|,
+    \qquad
+    \sigma_{\mathrm{r},\%} = \frac{\sigma_{\mathrm{r}}}{Z_0}\times 100,
+\end{equation}
+donde el factor 1,4826 hace que la mediana de las desviaciones absolutas coincida con la desviación
+estándar en el caso de ruido gaussiano, y $Z_0$ es la impedancia basal de la sesión. A diferencia
+del resto del análisis, este cálculo se realizó sobre las series originales, sin las ediciones
+realizadas en la aplicación, ya que el suavizado y la interpolación reducen artificialmente el
+ruido.
+
+Se fijaron dos criterios. El primero, $\Delta Z_q<\sigma_{\mathrm{r}}$, verifica que la
+resolución esté limitada por el ruido y no por el conversor. El segundo exige que la caída asociada
+al llenado pueda distinguirse del ruido con una relación señal--ruido de al menos 10, es decir,
+$\sigma_{\mathrm{r},\%}\le 0{,}1$ veces la caída porcentual mediana a las ganas. Este criterio se
+expresa respecto de la caída y no como un valor fijo porque la resolución necesaria depende de la
+magnitud del cambio que se quiere detectar.
+
+\subsubsection{Estabilidad}
+
+\paragraph{Constancia de la corriente.}
+La constancia de la corriente frente a la carga se evaluó con el coeficiente de variación de las
+corrientes medidas con las distintas cargas de la Sección~\ref{sec:verificacion_corriente}:
+\begin{equation}
+    \mathrm{CV}_I=\frac{s_I}{\bar{I}_{\mathrm{med}}}\times 100,
+\end{equation}
+donde $s_I$ es la desviación estándar de las corrientes medidas. Una variación de la corriente se
+confunde con una variación de impedancia (Sección~\ref{sec:fuente_corriente}), por lo que debe ser
+despreciable frente a la caída asociada al llenado. Las cargas ensayadas, de 97 a 149~$\Omega$,
+cubren un cambio de más del 50~\%, muy superior a la variación de pocos por ciento que se produce
+durante una sesión. Se fijó como criterio $\mathrm{CV}_I\le 3~\%$: si la corriente varía menos que
+eso frente a un cambio de carga del 50~\%, su variación ante cambios de pocos por ciento resulta
+del orden de una décima de punto porcentual.
 
 \paragraph{Constancia de la ganancia.}
-La ganancia de la cadena de acondicionamiento para cada carga se obtuvo como el cociente entre la
-amplitud a la salida del amplificador final y la amplitud a la salida del INA, y su constancia
-frente a la carga se evaluó con el coeficiente de variación:
+La ganancia de la cadena de acondicionamiento para cada carga de la
+Sección~\ref{sec:respuesta_cargas} se obtuvo como el cociente entre la amplitud a la salida del
+amplificador final y la amplitud a la salida del INA, y su constancia se evaluó con el coeficiente
+de variación:
 \begin{equation}
     G_k = \frac{V_{\mathrm{final},k}}{V_{\mathrm{INA},k}},
     \qquad
@@ -1945,12 +2003,15 @@ frente a la carga se evaluó con el coeficiente de variación:
 donde $\bar{G}$ y $s_G$ son el promedio y la desviación estándar de las ganancias calculadas para
 las cargas sin saturación. Como la impedancia se reconstruye suponiendo una ganancia única, una
 variación de la ganancia con la amplitud de la señal se traslada en la misma proporción a la
-impedancia estimada, por lo que se adoptó el mismo límite que para el error de calibración,
+impedancia estimada, por lo que se adoptó el mismo límite que para la exactitud,
 $\mathrm{CV}_G\le 5~\%$.
 
+\subsubsection{Confiabilidad}
+
 \paragraph{Margen de seguridad.}
-El margen de seguridad expresa la corriente eficaz máxima medida $I_{\mathrm{ef},\max}$ como
-porcentaje de una corriente de referencia $I_{\mathrm{ref}}$:
+El margen de seguridad expresa la corriente eficaz máxima medida en la
+Sección~\ref{sec:verificacion_corriente}, $I_{\mathrm{ef},\max}$, como porcentaje de una corriente de
+referencia $I_{\mathrm{ref}}$:
 \begin{equation}
     \eta = \frac{I_{\mathrm{ef},\max}}{I_{\mathrm{ref}}}\times 100,
 \end{equation}
@@ -1972,44 +2033,22 @@ positiva desciende por debajo del mínimo de funcionamiento. Como cada sesión d
 como máximo 2~h, se fijó como criterio $T_{\mathrm{aut}}\ge 4$~h, equivalente a dos sesiones
 consecutivas sin recarga.
 
-\subsubsection{Métricas del sistema en uso.}
-
-\paragraph{Ruido de corto plazo.}
-La resolución práctica de la medición se evaluó a partir del ruido de corto plazo de cada sesión,
-estimado como la dispersión robusta de los residuos $r_i = Z_i - \tilde{Z}_i$ entre cada muestra
-de impedancia $Z_i$ y la tendencia $\tilde{Z}_i$ dada por la mediana móvil de 60~s
-(Sección~\ref{sec:procesamiento_mediciones}):
-\begin{equation}
-    \sigma = 1{,}4826\cdot\operatorname{mediana}_i\left|r_i-\operatorname{mediana}_j(r_j)\right|,
-    \qquad
-    \sigma_{\%} = \frac{\sigma}{Z_0}\times 100,
-\end{equation}
-donde el factor 1,4826 hace que la mediana de las desviaciones absolutas (MAD) coincida con la
-desviación estándar en el caso de ruido gaussiano, y $Z_0$ es la impedancia basal de la sesión. A
-diferencia del resto del análisis, este cálculo se realizó sobre las series originales, sin las
-ediciones realizadas en la aplicación, ya que el suavizado y la interpolación reducen
-artificialmente el ruido. Se optó por esta estimación en lugar de la resolución teórica del
-conversor porque la cuantificación de una lectura individual, de alrededor de 0,14~$\Omega$, se
-reduce al promediar 192 lecturas, de modo que la resolución queda determinada en la práctica por el
-ruido. Para que la caída asociada al llenado pueda distinguirse del ruido se exigió una relación
-señal--ruido de al menos 10, es decir, $\sigma_{\%}\le 0{,}1$ veces la caída porcentual mediana a
-las ganas. El criterio se expresa respecto de la caída y no como un valor fijo porque la
-resolución necesaria depende de la magnitud del cambio que se quiere detectar.
-
 \paragraph{Integridad temporal.}
-La continuidad del registro se cuantificó con la integridad temporal
+La continuidad del registro en las mediciones en voluntarios se cuantificó con la integridad
+temporal
 \begin{equation}
     \mathrm{IT}=\left(1-\frac{t_{\mathrm{perdido}}}{t_{\mathrm{total}}}\right)\times 100,
 \end{equation}
-donde $t_{\mathrm{perdido}}$ es el tiempo acumulado sin recepción de datos y $t_{\mathrm{total}}$, la
-duración de la sesión. Se fijó como criterio $\mathrm{IT}\ge 90~\%$, que limita la pérdida a 6~min
-por hora de registro: aun si se concentrara en un único corte, sería menor que la ventana de
-10~min en la que debe emitirse el aviso, por lo que una interrupción no alcanzaría a ocultarla por
-completo.
+donde $t_{\mathrm{perdido}}$ es el tiempo acumulado sin recepción de datos, obtenido de los
+microcortes y desconexiones que registra la interfaz, y $t_{\mathrm{total}}$, la duración de la
+sesión. Se fijó como criterio $\mathrm{IT}\ge 90~\%$, que limita la pérdida a 6~min por hora de
+registro: aun si se concentrara en un único corte, sería menor que la ventana de 10~min en la que
+debe emitirse el aviso, por lo que una interrupción no alcanzaría a ocultarla por completo.
 
 \paragraph{Reproducibilidad entre sesiones.}
 La reproducibilidad entre sesiones se evaluó con el coeficiente de correlación intraclase de un
-factor, calculado sobre la caída y sobre la pendiente a partir de un análisis de la varianza con el
+factor, calculado sobre la caída porcentual y sobre la pendiente del llenado
+(Sección~\ref{sec:procesamiento_mediciones}) a partir de un análisis de la varianza con el
 participante como factor:
 \begin{equation}
     \mathrm{ICC}(1) = \frac{\mathrm{MS}_{\mathrm{B}}-\mathrm{MS}_{\mathrm{W}}}{\mathrm{MS}_{\mathrm{B}}+(k_0-1)\,\mathrm{MS}_{\mathrm{W}}},
@@ -2023,10 +2062,15 @@ personalizado solo es útil si la magnitud en la que se basa es característica 
 (Sección~\ref{sec:modelos_predictivos}), se exigió una reproducibilidad al menos buena,
 $\mathrm{ICC}(1)\ge 0{,}75$.
 
+\subsubsection{Utilidad predictiva}
+
+Las tres métricas de este grupo se calculan sobre los modelos personalizados descriptos en la
+Sección~\ref{sec:procesamiento_mediciones}, y en todas el término de comparación es el reloj
+personal.
+
 \paragraph{Ganancia predictiva.}
-El aporte de la impedancia a la predicción se cuantificó con tres métricas, siempre en comparación
-con el reloj personal. La primera es el error absoluto medio de la predicción del tiempo restante
-hasta las ganas,
+El error de la predicción en línea del tiempo restante hasta las ganas se cuantificó con el error
+absoluto medio,
 \begin{equation}
     \mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}\left|\hat{t}_i - t_i\right|,
 \end{equation}
@@ -2051,12 +2095,11 @@ valor mayor que uno tomado al azar del resto:
 \end{equation}
 donde $x_a^{+}$ son los $n_{+}$ valores de los últimos 10~min, $x_b^{-}$ los $n_{-}$ valores
 restantes y $\mathbf{1}(\cdot)$ vale 1 si se cumple la condición y 0 en caso contrario. Un valor de
-0,5 corresponde al azar y uno de 1, a una separación perfecta. Con el mismo razonamiento que para
-la ganancia predictiva, el criterio es que el área obtenida con la caída supere a la obtenida con
-el tiempo transcurrido.
+0,5 corresponde al azar y uno de 1, a una separación perfecta. El criterio es que el área obtenida
+con la caída supere a la obtenida con el tiempo transcurrido.
 
 \paragraph{Desempeño de la alarma.}
-Por último, el desempeño de la alarma se cuantificó con la sensibilidad y la precisión,
+El desempeño de la alarma simulada se cuantificó con la sensibilidad y la precisión,
 \begin{equation}
     \mathrm{Sens.}=\frac{\mathrm{VP}}{\mathrm{VP}+\mathrm{FN}}\times 100,
     \qquad
@@ -2429,8 +2472,9 @@ cargas más amplio.
 
 El cociente entre la salida final y la salida del INA, que corresponde a la ganancia de la
 cadena de acondicionamiento, se mantiene entre 8,8 y 9,7 para las cargas en las que no hay
-saturación, con un valor medio de 9,3. La dispersión de este cociente no sigue un sentido
-definido con la carga, por lo que se atribuye a la incertidumbre de lectura de ambas amplitudes.
+saturación, con un valor medio de 9,27 y un coeficiente de variación $\mathrm{CV}_G$ del 3,7~\%. La
+dispersión de este cociente no sigue un sentido definido con la carga, por lo que se atribuye a la
+incertidumbre de lectura de ambas amplitudes.
 Con la carga de 271,2~$\Omega$, la salida final alcanza 4,54~V pico a pico y se satura, ya que
 con la alimentación de $\pm3{,}7$~V los amplificadores no pueden excursionar hasta los
 extremos de la alimentación. El límite superior del intervalo de medición se encuentra, por lo
@@ -2444,6 +2488,16 @@ debajo de cierta amplitud, el diodo no llega a conducir y la salida es nula. Con
 saturada, la salida del detector queda por debajo de la recta de ajuste, como consecuencia del
 recorte de la señal. Dentro del intervalo lineal, esta relación permite convertir la tensión
 leída por el ADC en un valor de impedancia mediante una calibración lineal.
+
+El mayor apartamiento de las mediciones respecto de la recta es de 26,6~mV, en la carga de
+102,3~$\Omega$, lo que sobre un rango de salida de 1398~mV corresponde a una no linealidad
+$\mathrm{NL}_{\%}$ del 1,9~\%. Al reconstruir la resistencia de cada carga a partir de la recta, el
+error relativo $\varepsilon_R$ respecto del valor medido con el multímetro, en el intervalo de 102,3
+a 179,7~$\Omega$ representativo de las mediciones sobre el abdomen, es del 1,7~\% en promedio y del
+3,6~\% como máximo. Este error se calculó con las mismas cargas utilizadas para ajustar la recta,
+por lo que constituye una cota optimista. Por último, con la sensibilidad obtenida, el paso de
+cuantificación del conversor de 12~bits, de 0,806~mV, equivale a 0,11~$\Omega$ por lectura, y a
+0,008~$\Omega$ al promediar los bloques de 192 lecturas.
 
 Por último, los 260~mV pico a pico registrados a la salida del INA en las mediciones sobre el
 cuerpo corresponden, según el ajuste de la Figura~\ref{fig:respuesta_cargas}a, a una carga
@@ -2537,6 +2591,7 @@ separado, ya que la cadena de acondicionamiento también se modificó entre amba
 \label{sec:mediciones_voluntarios}
 
 \subsubsection{Conjunto de datos}
+\label{sec:conjunto_datos}
 
 Se registraron 40 sesiones en nueve participantes, con entre dos y nueve sesiones por persona,
 siguiendo el protocolo de la Sección~\ref{sec:protocolo_medicion}. Estas mediciones permitieron
@@ -2556,6 +2611,11 @@ Sección~\ref{sec:procesamiento_mediciones} se excluyeron 9 sesiones: 8 marcadas
 revisión manual, entre ellas \texttt{P-004}~s1, que presentaba 12 escalones durante el llenado, y 1
 copia duplicada de otra sesión. El conjunto analizado quedó formado por 31 sesiones aptas de los
 nueve participantes, de las cuales 29 cumplen además el criterio estricto.
+
+En estas sesiones, el registro inalámbrico fue prácticamente continuo: la integridad temporal tuvo
+una mediana del 100~\% y un mínimo del 93,3~\%. El ruido de corto plazo $\sigma_{\mathrm{r}}$,
+calculado sobre las series originales, tuvo una mediana de 0,077~$\Omega$, equivalente al 0,05~\% de
+la impedancia basal, y alcanzó 1,05~$\Omega$, el 0,78~\%, en la sesión más ruidosa.
 
 La impedancia basal de un mismo participante medida con las distintas configuraciones de hardware
 resultó similar, con diferencias inferiores al 13~\%, lo que respalda la conversión a una escala
@@ -2673,6 +2733,7 @@ excluidas, y sin saber con certeza en qué momento orinó el participante, estos
 indicativos; además, el movimiento al incorporarse puede producir cambios de magnitud similar.
 
 \subsubsection{Variabilidad entre sesiones y covariables}
+\label{sec:variabilidad}
 
 La Figura~\ref{fig:eda_targets_sujeto} presenta la caída, la pendiente y la duración del llenado
 de cada participante. Para la caída porcentual, la dispersión entre sesiones de una misma persona es
@@ -2746,6 +2807,7 @@ Anexo~\ref{anexo:eda}.
 \end{figure}
 
 \subsubsection{Modelos personalizados}
+\label{sec:res_personalizados}
 
 Se evaluaron los 6 participantes con al menos tres sesiones aptas: \texttt{P-003}, con 7;
 \texttt{P-004}, con 5; \texttt{P-002}, con 4; y \texttt{P-005}, \texttt{P-007} y \texttt{P-008},
@@ -2782,7 +2844,13 @@ reduce el error en \texttt{P-004} de 20,3 a 17,2~min (mejora media de 3,1~min; I
 3,7~min), con mejora en 3 de 4 sesiones. En \texttt{P-003} (mejora media de 0,3~min; IC~95~\%:
 $-2{,}2$ a 2,8~min, en 3 de 7 sesiones) y en \texttt{P-005} (0,5~min; IC~95~\%: $-0{,}5$ a 1,7~min)
 la reducción no se distingue de cero, y en \texttt{P-007} y \texttt{P-008} el error aumenta
-levemente.
+levemente. En términos relativos, la ganancia predictiva $\Delta\mathrm{MAE}_{\%}$ es del 15,3~\% en
+\texttt{P-004}, del 15,8~\% en \texttt{P-002} y del 1,7~\% en \texttt{P-003}.
+
+La capacidad de distinguir los últimos 10~min antes de las ganas muestra el mismo patrón. El área
+bajo la curva ROC obtenida con la caída varió entre 0,70 y 0,94 según el participante, y la obtenida
+con el tiempo transcurrido, entre 0,72 y 0,99; la caída discriminó mejor que el reloj en 3 de los 6
+participantes.
 
 \begin{figure}[htbp]
     \centering
@@ -2795,7 +2863,11 @@ levemente.
 \end{figure}
 
 Al utilizar esta estimación como alarma, el modelo que incorpora la caída acierta en 10 de las 25
-sesiones evaluadas, frente a 11 del reloj; en 13 sesiones, las ganas se presentan sin aviso previo.
+sesiones evaluadas, frente a 11 del reloj; en 13 sesiones, las ganas se presentan sin aviso previo,
+y en las 2 restantes el aviso llega más de 20~min antes. Con el reloj, las 14 sesiones sin acierto
+se reparten en 11 sin aviso y 3 con aviso temprano. En consecuencia, la sensibilidad de la alarma
+es del 43~\% (10 de 23) con la caída y del 50~\% (11 de 22) con el reloj, y su precisión, del 83~\%
+(10 de 12) y del 79~\% (11 de 14), respectivamente.
 Todos los aciertos se produjeron en sesiones con llenados de más de 44~min, mientras que las 8
 sesiones más cortas terminaron sin aviso: en ellas, la señal no anticipa el acortamiento del ciclo. La Tabla~\ref{tab:resumen_eda} sintetiza los
 principales resultados.
@@ -2829,59 +2901,58 @@ principales resultados.
 \subsection{Métricas de evaluación del sistema}
 \label{sec:metricas_evaluacion}
 
+La Tabla~\ref{tab:metricas} compara los valores obtenidos en las secciones anteriores con los
+criterios definidos en la Sección~\ref{sec:metodo_metricas}, agrupados según el aspecto que
+evalúan. La última columna indica la sección en la que se presenta y discute cada valor.
+
 \begin{table}[H]
     \centering
-    \caption{Métricas de evaluación del sistema. Las del equipo se obtuvieron de los ensayos en banco
-    (Secciones~\ref{sec:verificacion_corriente} a~\ref{sec:respuesta_cargas}) y las del sistema en
-    uso, de las 31 sesiones aptas (Sección~\ref{sec:mediciones_voluntarios}).}
+    \caption{Métricas de evaluación del sistema: criterio de aceptación, valor obtenido, cumplimiento
+    y sección de origen del valor.}
     \label{tab:metricas}
-    \small
-    \begin{tabular}{p{5.0cm}p{3.9cm}p{6.1cm}}
+    \footnotesize
+    \begin{tabular}{p{3.9cm}p{3.3cm}p{4.6cm}p{1.3cm}p{1.1cm}}
         \hline
-        Métrica & Criterio & Valor \\
+        Métrica & Criterio & Valor & Cumple & Sección \\
         \hline
-        \multicolumn{3}{l}{\textit{Equipo en banco}} \\
-        Exactitud de la corriente, $\varepsilon_I$ & $\le 5~\%$ & 3,9~\% (335 frente a 322~$\mu$A pico a pico) \\
-        Constancia de la corriente, $\mathrm{CV}_I$ & $\le 3~\%$ & 2,0~\% (cargas de 97 a 149~$\Omega$) \\
-        Sensibilidad, $S_{\mathrm{det}}$ & Sin criterio & 7,14~mV/$\Omega$ ($R^2=0{,}9988$) \\
-        No linealidad, $\mathrm{NL}_{\%}$ & $\le 3~\%$ & 1,9~\% del rango de salida \\
-        Error de calibración, $\varepsilon_R$ (102 a 180~$\Omega$) & $\le 5~\%$ (máximo) & 1,7~\% medio; 3,6~\% máximo \\
-        Constancia de la ganancia, $\mathrm{CV}_G$ & $\le 5~\%$ & 3,7~\% (ganancia media de 9,27) \\
-        Margen de seguridad, $\eta$ & $<100~\%$ de ambas referencias & 2,4~\% del límite IEC; 24~\% de la referencia de diseño \\
-        Autonomía de la batería, $T_{\mathrm{aut}}$ & $\ge 4$~h & 55~h \\
+        \multicolumn{5}{l}{\textit{Desempeño metrológico}} \\
+        Exactitud de la corriente, $\varepsilon_I$ & $\le 5~\%$ & 3,9~\% (335 frente a 322~$\mu$A pico a pico) & Sí & \ref{sec:verificacion_corriente} \\
+        Error de calibración, $\varepsilon_R$ (102 a 180~$\Omega$) & $\le 5~\%$ (máximo) & 1,7~\% medio; 3,6~\% máximo & Sí & \ref{sec:respuesta_cargas} \\
+        Sensibilidad, $S_{\mathrm{det}}$ & Sin criterio & 7,14~mV/$\Omega$ ($R^2=0{,}9988$) & -- & \ref{sec:respuesta_cargas} \\
+        No linealidad, $\mathrm{NL}_{\%}$ & $\le 3~\%$ & 1,9~\% del rango de salida & Sí & \ref{sec:respuesta_cargas} \\
+        Resolución por cuantificación, $\Delta Z_q$ & $<\sigma_{\mathrm{r}}$ (0,077~$\Omega$, mediana) & 0,008~$\Omega$ (0,11~$\Omega$ por lectura) & Sí & \ref{sec:respuesta_cargas} \\
+        Resolución práctica, $\sigma_{\mathrm{r},\%}$ & $\le 0{,}22~\%$ (un décimo de la caída mediana) & 0,05~\% (mediana); 0,78~\% (máximo) & Mediana sí; máximo no & \ref{sec:conjunto_datos} \\
         \hline
-        \multicolumn{3}{l}{\textit{Sistema en uso}} \\
-        Ruido de corto plazo, $\sigma$ & $\sigma_{\%}\le 0{,}22~\%$ (un décimo de la caída mediana de 2,18~\%) & 0,077~$\Omega$, 0,05~\% (mediana); 1,05~$\Omega$, 0,78~\% (máximo) \\
-        Integridad temporal, $\mathrm{IT}$ & $\ge 90~\%$ & 100~\% (mediana); 93,3~\% (mínimo) \\
-        $\mathrm{ICC}(1)$ de la caída / de la pendiente & $\ge 0{,}75$ (buena) & 0,17 / 0,46 (pobre) \\
-        Ganancia predictiva, $\Delta\mathrm{MAE}_{\%}$ & $>0~\%$ & 15,3~\% (\texttt{P-004}); 15,8~\% (\texttt{P-002}); 1,7~\% (\texttt{P-003}) \\
-        $\mathrm{AUC}_{10\,\mathrm{min}}$, caída / reloj & Caída mayor que reloj & 0,70 a 0,94 / 0,72 a 0,99; caída mayor en 3 de 6 \\
-        Alarma: sensibilidad / precisión & Caída al menos igual que reloj & Caída: 43~\% (10/23) / 83~\% (10/12); reloj: 50~\% (11/22) / 79~\% (11/14) \\
+        \multicolumn{5}{l}{\textit{Estabilidad}} \\
+        Constancia de la corriente, $\mathrm{CV}_I$ & $\le 3~\%$ & 2,0~\% (cargas de 97 a 149~$\Omega$) & Sí & \ref{sec:verificacion_corriente} \\
+        Constancia de la ganancia, $\mathrm{CV}_G$ & $\le 5~\%$ & 3,7~\% (ganancia media de 9,27) & Sí & \ref{sec:respuesta_cargas} \\
+        \hline
+        \multicolumn{5}{l}{\textit{Confiabilidad}} \\
+        Margen de seguridad, $\eta$ & $<100~\%$ de ambas referencias & 2,4~\% del límite IEC; 24~\% de la referencia de diseño & Sí & \ref{sec:verificacion_corriente} \\
+        Autonomía de la batería, $T_{\mathrm{aut}}$ & $\ge 4$~h & 55~h & Sí & -- \\
+        Integridad temporal, $\mathrm{IT}$ & $\ge 90~\%$ & 100~\% (mediana); 93,3~\% (mínimo) & Sí & \ref{sec:conjunto_datos} \\
+        $\mathrm{ICC}(1)$ de la caída / de la pendiente & $\ge 0{,}75$ (buena) & 0,17 / 0,46 (pobre) & No & \ref{sec:variabilidad} \\
+        \hline
+        \multicolumn{5}{l}{\textit{Utilidad predictiva}} \\
+        Ganancia predictiva, $\Delta\mathrm{MAE}_{\%}$ & $>0~\%$ & 15,3~\% (\texttt{P-004}); 15,8~\% (\texttt{P-002}); 1,7~\% (\texttt{P-003}); negativa en \texttt{P-007} y \texttt{P-008} & En parte & \ref{sec:res_personalizados} \\
+        $\mathrm{AUC}_{10\,\mathrm{min}}$, caída / reloj & Caída mayor que reloj & 0,70 a 0,94 / 0,72 a 0,99 & 3 de 6 & \ref{sec:res_personalizados} \\
+        Alarma: sensibilidad / precisión & Caída al menos igual que reloj & Caída: 43~\% / 83~\%; reloj: 50~\% / 79~\% & Solo precisión & \ref{sec:res_personalizados} \\
         \hline
     \end{tabular}
 \end{table}
 
-La Tabla~\ref{tab:metricas} reúne las métricas definidas en la
-Sección~\ref{sec:metodo_metricas}, calculadas a partir de los ensayos en banco y de las mediciones
-en voluntarios presentados en las secciones anteriores. Las métricas del equipo en banco muestran
-que la fuente entrega una corriente cercana a la de diseño y prácticamente independiente de la
-carga, y que la cadena de medición responde de forma lineal: la no linealidad es del 1,9~\% del
-rango de salida y la impedancia reconstruida con la recta de calibración difiere a lo sumo un
-3,6~\% de la medida con el multímetro en el intervalo de impedancias abdominales, aunque este error
-se calculó con las mismas cargas utilizadas para ajustar la recta y, por lo tanto, es una cota
-optimista. La corriente máxima medida representa el 2,4~\% del límite que establece la norma
-IEC~60601-1 a 50~kHz.
+El equipo cumple todos los criterios de desempeño metrológico, estabilidad y seguridad evaluados
+en banco: la fuente entrega una corriente cercana a la de diseño e independiente de la carga, la
+cadena responde de forma lineal y la corriente máxima representa el 2,4~\% del límite normativo.
+En las mediciones en voluntarios, el registro fue prácticamente continuo y la resolución quedó
+limitada por el ruido y no por el conversor; el ruido cumple el criterio en la mediana de las
+sesiones, pero no en la más ruidosa, en la que es solo unas tres veces menor que la caída mediana.
 
-En las mediciones en voluntarios, el ruido de corto plazo de la serie de impedancia tuvo una
-mediana de 0,077~$\Omega$, es decir, el 0,05~\% de la impedancia basal, unas cuarenta veces menos
-que la caída mediana a las ganas; en la sesión más ruidosa alcanzó 1,05~$\Omega$, el 0,78~\%, todavía
-casi tres veces menos que esa caída. El registro fue además
-prácticamente continuo, con una integridad temporal mediana del 100~\% y mínima del 93,3~\%. Las
-limitaciones aparecen en las métricas asociadas a la señal fisiológica y a la predicción: la
-reproducibilidad entre sesiones es pobre según la clasificación de Koo y Li \cite{koo2016icc}, la
-caída de impedancia supera al reloj en la discriminación de los últimos 10~min solo en 3 de los 6
-participantes, y la alarma basada en la caída detecta a tiempo el deseo miccional en 10 de 23
-sesiones, frente a 11 de 22 del reloj.
+Los criterios que no se cumplen corresponden a la señal fisiológica y a su uso para predecir: la
+reproducibilidad entre sesiones es pobre según la clasificación de Koo y Li \cite{koo2016icc}, y la
+caída de impedancia supera al reloj personal solo en algunos participantes, tanto en el error de
+la predicción como en la discriminación de los últimos 10~min, mientras que la alarma basada en la
+caída detecta a tiempo el deseo miccional en menos sesiones que la basada en el reloj.
 
 \FloatBarrier
 \section{Discusión}
