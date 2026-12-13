@@ -654,7 +654,7 @@ y sostenida durante el uso. En un equipo de monitoreo continuo comprende la segu
 paciente, la autonomía de la alimentación, la continuidad del registro y la reproducibilidad de la
 magnitud medida entre sesiones.
 
-Por último, como el objetivo del sistema es anticipar el deseo miccional, su evaluación se completa
+Por último, como uno de los objetivos planteados en el trabajo es predecir el llenado vesical, su evaluación se completa
 con la utilidad predictiva de la señal, que se cuantifica con las métricas de los modelos
 predictivos descriptas en la Sección~\ref{sec:modelos_predictivos}.
 
@@ -1852,7 +1852,14 @@ sesiones de la persona. Se compararon con él:
     ganas cuando el volumen ingerido alcanza el promedio de las otras sesiones;
     \item una predicción en línea, que cada 5~min estima el tiempo restante hasta las ganas a partir
     del tiempo transcurrido y de la caída de impedancia en ese instante, con efectos comunes a todos
-    los participantes y un intercepto propio para cada uno.
+    los participantes y un intercepto propio para cada uno. En este caso, el reloj estima el tiempo
+    restante restando el tiempo transcurrido a la duración media de las otras sesiones de la
+    persona que superaron ese tiempo;
+    \item un análisis de discriminación, que evalúa si la caída permite reconocer que las ganas
+    están cerca. Para cada participante se tomaron todos los minutos de sus sesiones, se separaron
+    los que pertenecen a los últimos 10~min antes de las ganas del resto, y se evaluó qué tan bien
+    los separa la caída, y como referencia el tiempo transcurrido, con un único umbral para todas
+    las sesiones de la persona. Este análisis no requiere ajustar ningún modelo.
 \end{itemize}
 El desempeño se cuantificó con el error absoluto medio (MAE) por sesión, y la mejora respecto del
 reloj se evaluó sesión por sesión, con intervalos de confianza por \textit{bootstrap}. Por último,
@@ -1866,9 +1873,8 @@ Sección~\ref{sec:metodo_metricas}.
 
 Para validar el sistema de forma cuantitativa se definieron métricas para cada uno de los aspectos
 presentados en el marco teórico: el desempeño metrológico, la estabilidad y la confiabilidad, a los
-que se suma la utilidad predictiva de la señal. Las métricas no requieren ensayos adicionales, sino
-que se calculan a partir de los ensayos en banco y de las mediciones en voluntarios descriptos en
-las secciones anteriores; en cada caso se indica de qué ensayo provienen los datos.
+que se suma la utilidad predictiva de la señal. Las métricas se calculan a partir de los ensayos en banco 
+y de las mediciones en voluntarios descriptos en las secciones anteriores.
 
 Para cada métrica se fijó un criterio de aceptación. Cuando existe una referencia externa, como el
 límite normativo de corriente o la clasificación del coeficiente de correlación intraclase, el
@@ -1888,10 +1894,13 @@ relativo $\varepsilon_I$ entre el promedio de las corrientes medidas con las car
 \begin{equation}
     \varepsilon_I = \frac{|\bar{I}_{\mathrm{med}} - I_{\mathrm{nom}}|}{I_{\mathrm{nom}}} \times 100.
 \end{equation}
-En la conversión completa a impedancia, para cada carga $k$ se calculó la resistencia estimada a
-partir de la recta de calibración, $\hat{R}_k = (V_{\mathrm{det},k} - b_{\mathrm{det}})/S_{\mathrm{det}}$,
-donde $S_{\mathrm{det}}$ y $b_{\mathrm{det}}$ son la pendiente y la ordenada al origen del ajuste
-lineal, y su error relativo respecto del valor medido con el multímetro:
+En la conversión completa a impedancia, la magnitud que se convierte es $V_{\mathrm{det},k}$, la
+tensión continua a la salida del detector con la carga $k$, que es la que digitaliza el
+microcontrolador. La conversión se realiza con la recta ajustada entre esa tensión y la resistencia
+de carga, de pendiente $S_{\mathrm{det}}$ y ordenada al origen $b_{\mathrm{det}}$, descripta en el
+párrafo siguiente. Para cada carga se calculó la resistencia estimada a partir de esa recta,
+$\hat{R}_k = (V_{\mathrm{det},k} - b_{\mathrm{det}})/S_{\mathrm{det}}$, y su error relativo respecto
+del valor $R_{\mathrm{carga},k}$ medido con el multímetro:
 \begin{equation}
     \varepsilon_{R,k} = \frac{|\hat{R}_k - R_{\mathrm{carga},k}|}{R_{\mathrm{carga},k}} \times 100,
 \end{equation}
@@ -1902,8 +1911,7 @@ Secciones~\ref{sec:verificacion_corriente} y~\ref{sec:respuesta_cargas}, respect
 El valor absoluto de la impedancia interviene en la impedancia basal y en la conversión de las
 distintas placas a una escala común, mientras que la caída porcentual, que es el desenlace
 principal, se refiere al basal de la propia sesión y no se ve afectada por un error de escala. Por
-ello se fijó como criterio un error máximo $\varepsilon_R\le 5~\%$, pequeño frente a las diferencias
-de impedancia basal esperables entre personas por su anatomía y composición corporal. Como el
+ello se fijó como criterio un error máximo $\varepsilon_R\le 5~\%$. Como el
 microcontrolador calcula la impedancia con la corriente nominal, un error en la corriente se
 traslada en la misma proporción a la impedancia, por lo que se adoptó el mismo límite,
 $\varepsilon_I\le 5~\%$, de modo que la fuente no aporte por sí sola un error mayor que el admitido
@@ -1915,8 +1923,8 @@ $R_{\mathrm{carga}}$, medida con el multímetro, y como salida la tensión conti
 detector $V_{\mathrm{det}}$, que es la magnitud que digitaliza el microcontrolador. De este modo,
 ambas métricas describen la cadena analógica completa, desde la inyección de corriente hasta la
 entrada del conversor. La sensibilidad estática $S_{\mathrm{det}}$ es la variación de la tensión
-del detector por cada ohm de variación de la carga, y se obtuvo como la pendiente del ajuste por
-mínimos cuadrados sobre las cargas sin saturación de la Sección~\ref{sec:respuesta_cargas}. La no
+del detector por cada ohm de variación de la carga, y se obtuvo como la pendiente del ajuste lineal
+sobre las cargas sin saturación de la Sección~\ref{sec:respuesta_cargas}. La no
 linealidad $\mathrm{NL}_{\%}$ es la máxima desviación entre las tensiones medidas y la tensión
 $V_{\mathrm{lin}}$ que predice ese ajuste lineal, referida al rango de salida recorrido por el
 detector en el intervalo ensayado:
@@ -1937,6 +1945,23 @@ en el intervalo de trabajo, y eso es lo que evalúa la no linealidad. Para esta 
 $\mathrm{NL}_{\%}\le 3~\%$, derivado del criterio de exactitud: como el intervalo ensayado abarca
 aproximadamente de 20 a 220~$\Omega$, una desviación del 3~\% del rango de salida equivale a unos
 6~$\Omega$, cerca del 5~\% de la carga en el centro del intervalo.
+
+\paragraph{Constancia de la ganancia.}
+La ganancia de la cadena de acondicionamiento para cada carga de la
+Sección~\ref{sec:respuesta_cargas} se obtuvo como el cociente entre la amplitud a la salida del
+amplificador final y la amplitud a la salida del INA, y su constancia se evaluó con el coeficiente
+de variación:
+\begin{equation}
+    G_k = \frac{V_{\mathrm{final},k}}{V_{\mathrm{INA},k}},
+    \qquad
+    \mathrm{CV}_G=\frac{s_G}{\bar{G}}\times 100,
+\end{equation}
+donde $\bar{G}$ y $s_G$ son el promedio y la desviación estándar de las ganancias calculadas para
+las cargas sin saturación. Como cada carga produce una amplitud distinta, esta métrica complementa a
+la no linealidad: indica si la etapa de acondicionamiento amplifica por igual señales de distinta
+amplitud. Como la impedancia se reconstruye suponiendo una ganancia única, una variación de la
+ganancia se traslada en la misma proporción a la impedancia estimada, por lo que se adoptó el mismo
+límite que para la exactitud, $\mathrm{CV}_G\le 5~\%$.
 
 \paragraph{Resolución.}
 La resolución tiene dos límites, la cuantificación del conversor y el ruido, y se evaluó cada uno
@@ -1982,29 +2007,35 @@ corrientes medidas con las distintas cargas de la Sección~\ref{sec:verificacion
 \begin{equation}
     \mathrm{CV}_I=\frac{s_I}{\bar{I}_{\mathrm{med}}}\times 100,
 \end{equation}
-donde $s_I$ es la desviación estándar de las corrientes medidas. Una variación de la corriente se
-confunde con una variación de impedancia (Sección~\ref{sec:fuente_corriente}), por lo que debe ser
-despreciable frente a la caída asociada al llenado. Las cargas ensayadas, de 97 a 149~$\Omega$,
-cubren un cambio de más del 50~\%, muy superior a la variación de pocos por ciento que se produce
-durante una sesión. Se fijó como criterio $\mathrm{CV}_I\le 3~\%$: si la corriente varía menos que
-eso frente a un cambio de carga del 50~\%, su variación ante cambios de pocos por ciento resulta
-del orden de una décima de punto porcentual.
+donde $s_I$ es la desviación estándar de las corrientes medidas. Como cualquier cambio en la
+corriente se interpreta como un cambio de impedancia (Sección~\ref{sec:fuente_corriente}), la
+fuente debe mantenerla constante mientras la vejiga se llena. Si la corriente difiere del
+valor nominal pero se mantiene constante, todas las impedancias de la sesión, incluido el basal,
+quedan afectadas en la misma proporción, y la caída porcentual, que compara la impedancia final con
+el basal, no cambia. Si en cambio la corriente varía al cambiar la carga, la impedancia final y el
+basal quedan afectados en proporciones distintas, y esa diferencia aparece como parte de la caída
+medida. Por eso se exigió para la constancia un
+margen más estricto que para la exactitud, $\mathrm{CV}_I\le 3~\%$. Las cargas ensayadas, de 97 a
+149~$\Omega$, difieren entre sí en más de un 50~\%, por encima de la mayor variación asociada al
+llenado informada en la literatura, del 27,5~\% en promedio \cite{li2019electrode}, de modo que si la
+corriente se mantiene dentro de ese margen en todo el intervalo ensayado, también lo hará ante los
+cambios de impedancia que produce el llenado.
 
-\paragraph{Constancia de la ganancia.}
-La ganancia de la cadena de acondicionamiento para cada carga de la
-Sección~\ref{sec:respuesta_cargas} se obtuvo como el cociente entre la amplitud a la salida del
-amplificador final y la amplitud a la salida del INA, y su constancia se evaluó con el coeficiente
-de variación:
+\paragraph{Deriva en banco.}
+La estabilidad en el tiempo se evalúa con el equipo conectado a una resistencia fija de
+120~$\Omega$, del orden de la impedancia medida sobre el cuerpo, y
+registrando de forma continua durante al menos 2~h, la duración máxima de una sesión del protocolo.
+Como la carga no cambia, cualquier tendencia en la impedancia medida corresponde al propio equipo.
+La deriva se expresa en porcentaje de la impedancia por hora,
 \begin{equation}
-    G_k = \frac{V_{\mathrm{final},k}}{V_{\mathrm{INA},k}},
-    \qquad
-    \mathrm{CV}_G=\frac{s_G}{\bar{G}}\times 100,
+    D = \frac{b_Z}{\bar{Z}}\times 100,
 \end{equation}
-donde $\bar{G}$ y $s_G$ son el promedio y la desviación estándar de las ganancias calculadas para
-las cargas sin saturación. Como la impedancia se reconstruye suponiendo una ganancia única, una
-variación de la ganancia con la amplitud de la señal se traslada en la misma proporción a la
-impedancia estimada, por lo que se adoptó el mismo límite que para la exactitud,
-$\mathrm{CV}_G\le 5~\%$.
+donde $b_Z$ es la pendiente de la impedancia medida en función del tiempo, en $\Omega$/h, estimada
+con el mismo procedimiento que la pendiente del llenado (Sección~\ref{sec:procesamiento_mediciones}),
+y $\bar{Z}$ es la impedancia media del registro. Una deriva del equipo se sumaría a la pendiente del
+llenado sin que fuera posible distinguirla, por lo que se exigió que sea al menos diez veces menor
+que la pendiente mediana del llenado, $|D|\le 0{,}1\,|m_{\mathrm{llenado}}|$, con el mismo criterio de
+relación señal--ruido adoptado para la resolución.
 
 \subsubsection{Confiabilidad}
 
@@ -2022,14 +2053,14 @@ una parte aplicada de tipo BF, y el segundo, el criterio de diseño más conserv
 partir de la nota de aplicación AN-1557 \cite{analog_an1557}.
 
 \paragraph{Autonomía de la batería.}
-La autonomía se definió como el tiempo de funcionamiento continuo, adquiriendo y transmitiendo
-datos, desde la carga completa de la batería:
+La autonomía es el tiempo que el equipo puede funcionar de forma continua, adquiriendo y
+transmitiendo datos, desde la carga completa de la batería. Se estimó de forma teórica a partir de
+la capacidad nominal de la batería $C_{\mathrm{bat}}$ y del consumo medio del equipo
+$I_{\mathrm{cons}}$:
 \begin{equation}
-    T_{\mathrm{aut}} = t_{\mathrm{fin}} - t_{0},
+    T_{\mathrm{aut}} = \frac{C_{\mathrm{bat}}}{I_{\mathrm{cons}}}.
 \end{equation}
-donde $t_{0}$ es el instante de encendido con la batería completamente cargada y
-$t_{\mathrm{fin}}$, el instante en que se interrumpe la transmisión o la tensión de la rama
-positiva desciende por debajo del mínimo de funcionamiento. Como cada sesión del protocolo dura
+Como cada sesión del protocolo dura
 como máximo 2~h, se fijó como criterio $T_{\mathrm{aut}}\ge 4$~h, equivalente a dos sesiones
 consecutivas sin recarga.
 
@@ -2042,8 +2073,7 @@ temporal
 donde $t_{\mathrm{perdido}}$ es el tiempo acumulado sin recepción de datos, obtenido de los
 microcortes y desconexiones que registra la interfaz, y $t_{\mathrm{total}}$, la duración de la
 sesión. Se fijó como criterio $\mathrm{IT}\ge 90~\%$, que limita la pérdida a 6~min por hora de
-registro: aun si se concentrara en un único corte, sería menor que la ventana de 10~min en la que
-debe emitirse el aviso, por lo que una interrupción no alcanzaría a ocultarla por completo.
+registro y a 12~min en una sesión de 2~h, la duración máxima del protocolo. 
 
 \paragraph{Reproducibilidad entre sesiones.}
 La reproducibilidad entre sesiones se evaluó con el coeficiente de correlación intraclase de un
@@ -2064,39 +2094,59 @@ $\mathrm{ICC}(1)\ge 0{,}75$.
 
 \subsubsection{Utilidad predictiva}
 
-Las tres métricas de este grupo se calculan sobre los modelos personalizados descriptos en la
-Sección~\ref{sec:procesamiento_mediciones}, y en todas el término de comparación es el reloj
-personal.
+Las métricas de este grupo evalúan si la impedancia sirve para anticipar el deseo miccional. Se
+calculan sobre los modelos personalizados descriptos en la
+Sección~\ref{sec:procesamiento_mediciones}, en los que cada sesión de un participante se predice
+con un modelo calibrado con sus otras sesiones. En todas se compara con el reloj personal, una
+predicción que no utiliza la señal y se basa solo en cuánto suele durar el llenado de esa persona.
+Si la impedancia aporta
+información sobre el llenado, el modelo que la incorpora debería predecir mejor que el reloj.
 
 \paragraph{Ganancia predictiva.}
-El error de la predicción en línea del tiempo restante hasta las ganas se cuantificó con el error
-absoluto medio,
+En la predicción en línea, cada 5~min el modelo estima cuánto tiempo falta hasta las ganas. Una vez
+terminada la sesión se conoce el tiempo que efectivamente faltaba en cada uno de esos instantes, y
+el error de la predicción se resume con el error absoluto medio, es decir, el promedio de las
+diferencias, sin signo, entre el tiempo restante predicho y el real:
 \begin{equation}
     \mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}\left|\hat{t}_i - t_i\right|,
 \end{equation}
 donde $t_i$ es el tiempo restante real en el instante $i$, $\hat{t}_i$ el predicho y $n$ la
-cantidad de instantes evaluados. La ganancia predictiva expresa la reducción relativa de ese error
-al incorporar la caída:
+cantidad de instantes evaluados. El MAE se expresa en minutos y se calcula para el reloj personal y
+para el modelo que incorpora la caída de impedancia. La ganancia predictiva expresa,
+para cada participante, en qué porcentaje se reduce el error al incorporar la caída:
 \begin{equation}
     \Delta\mathrm{MAE}_{\%}=\frac{\mathrm{MAE}_{\mathrm{reloj}}-\mathrm{MAE}_{\text{caída}}}{\mathrm{MAE}_{\mathrm{reloj}}}\times 100.
 \end{equation}
-El criterio es $\Delta\mathrm{MAE}_{\%}>0$, es decir, que la incorporación de la caída reduzca el
-error respecto del reloj personal.
+Por ejemplo, si el reloj se equivoca en promedio por 20~min y el modelo con la caída por 17~min,
+la ganancia predictiva es del 15~\%. Un valor positivo indica que la impedancia mejora la
+predicción, y uno negativo, que la empeora. El criterio es $\Delta\mathrm{MAE}_{\%}>0$.
 
 \paragraph{Discriminación de los últimos minutos.}
-El área bajo la curva ROC, $\mathrm{AUC}_{10\,\mathrm{min}}$, mide para cada participante la
-capacidad de la caída, o del tiempo transcurrido en el caso del reloj, para distinguir los minutos
-que pertenecen a los últimos 10~min antes de las ganas del resto, con un único umbral para todas sus
-sesiones. Equivale a la probabilidad de que un minuto tomado al azar de los últimos 10~min tenga un
-valor mayor que uno tomado al azar del resto:
+Además de estimar cuánto falta para las ganas, interesa saber si la señal permite reconocer que
+están cerca. En el análisis de discriminación de la Sección~\ref{sec:procesamiento_mediciones}, los
+minutos de las sesiones de cada participante se dividen en dos grupos: los que pertenecen a los
+últimos 10~min antes de las ganas y el resto. Si la caída sirve para anticipar las ganas, debería
+ser mayor en el primer grupo que en el segundo.
+
+Para cuantificarlo se puede fijar un umbral de caída y calcular qué proporción de los minutos de
+cada grupo lo supera: idealmente, todos los minutos de los últimos 10~min y ninguno del resto. La
+curva ROC (\textit{receiver operating characteristic}) muestra cómo cambian esas dos proporciones al
+recorrer todos los umbrales posibles, y el área bajo esa curva, $\mathrm{AUC}_{10\,\mathrm{min}}$,
+resume la separación en un único número que no depende del umbral elegido. Esa área equivale a la
+probabilidad de que, al tomar al azar un minuto de cada grupo, el de los últimos 10~min tenga una
+caída mayor:
 \begin{equation}
     \mathrm{AUC}_{10\,\mathrm{min}} = \frac{1}{n_{+}\,n_{-}}\sum_{a=1}^{n_{+}}\sum_{b=1}^{n_{-}}
     \left[\mathbf{1}\!\left(x_a^{+}>x_b^{-}\right)+\tfrac{1}{2}\,\mathbf{1}\!\left(x_a^{+}=x_b^{-}\right)\right],
 \end{equation}
 donde $x_a^{+}$ son los $n_{+}$ valores de los últimos 10~min, $x_b^{-}$ los $n_{-}$ valores
 restantes y $\mathbf{1}(\cdot)$ vale 1 si se cumple la condición y 0 en caso contrario. Un valor de
-0,5 corresponde al azar y uno de 1, a una separación perfecta. El criterio es que el área obtenida
-con la caída supere a la obtenida con el tiempo transcurrido.
+0,5 indica que la caída no separa los grupos mejor que el azar, y uno de 1, que los separa por
+completo. Como referencia, el mismo cálculo se repite usando el tiempo transcurrido en lugar
+de la caída. Esta referencia ya separa bastante bien los dos grupos, porque los últimos 10~min de
+cada sesión son también sus minutos más tardíos. La caída solo aporta información si los separa
+mejor que el tiempo, por lo que el criterio es que su área sea mayor que la obtenida con el tiempo
+transcurrido.
 
 \paragraph{Desempeño de la alarma.}
 El desempeño de la alarma simulada se cuantificó con la sensibilidad y la precisión,
@@ -2217,7 +2267,8 @@ dividiendo el valor pico a pico por $2\sqrt{2}$, lo que supone una forma de onda
 
 El promedio de las cinco mediciones es de 335~$\mu$A pico a pico, un 4~\% por encima del valor
 nominal de 322~$\mu$A por lo tanto, $\varepsilon_I \approx 4{,}0~\%$.
- La desviación estándar es de 7~$\mu$A, un 2~\% del promedio, y la diferencia
+ La desviación estándar es de 6,5~$\mu$A, es decir, un coeficiente de variación
+$\mathrm{CV}_I$ del 1,9~\%, y la diferencia
 entre la mayor y la menor corriente es de 15~$\mu$A, un 4,5~\% del promedio.
 
 
@@ -2489,7 +2540,7 @@ saturada, la salida del detector queda por debajo de la recta de ajuste, como co
 recorte de la señal. Dentro del intervalo lineal, esta relación permite convertir la tensión
 leída por el ADC en un valor de impedancia mediante una calibración lineal.
 
-El mayor apartamiento de las mediciones respecto de la recta es de 26,6~mV, en la carga de
+El mayor apartamiento de las mediciones respecto de la recta es de 26,5~mV, en la carga de
 102,3~$\Omega$, lo que sobre un rango de salida de 1398~mV corresponde a una no linealidad
 $\mathrm{NL}_{\%}$ del 1,9~\%. Al reconstruir la resistencia de cada carga a partir de la recta, el
 error relativo $\varepsilon_R$ respecto del valor medido con el multímetro, en el intervalo de 102,3
@@ -2516,9 +2567,8 @@ más relevantes entre ambos diseños se encuentran en la alimentación y en el f
 \paragraph{Alimentación.}
 El prototipo anterior se alimentaba con dos baterías de 9~V, con referencia en el punto medio,
 y utilizaba un regulador lineal L7805 para obtener los 5~V del microcontrolador ESP8266. Este
-regulador requiere al menos 7~V a su entrada para regular correctamente, y en las pruebas
-reportadas una batería nueva descendía de 9 a 7~V en aproximadamente 10 horas de uso, con un
-consumo total del orden de 0,1~A. Esta descarga se asoció a inconsistencias en las mediciones
+regulador requiere al menos 7~V a su entrada para regular correctamente, por lo que a medida que
+las baterías se descargaban su tensión se acercaba a ese mínimo. Esta descarga se asoció a inconsistencias en las mediciones
 y a posibles interrupciones en el envío de datos, y el propio informe propuso como trabajo futuro
 reemplazar las baterías por otras recargables \cite{informe_grupo2_2025}.
 
@@ -2531,6 +2581,12 @@ evita además su reemplazo periódico. Como contrapartida, la menor tensión de 
 la excursión disponible a la salida de los amplificadores, lo que se tuvo en cuenta al distribuir
 la ganancia entre las etapas y determina el límite superior del intervalo de medición
 identificado en la Sección~\ref{sec:respuesta_cargas}.
+
+El consumo de la placa actual es, al igual que el del prototipo anterior, del orden de 0,1~A. La
+mejora en la duración se debe, por lo tanto, a la capacidad de las baterías, que pasó de 580~mAh a
+7800~mAh, es decir, unas 13 veces mayor. Con el consumo indicado, la autonomía teórica pasa de unas
+6~h a unas 78~h, muy por encima de las 2~h que dura como máximo una sesión del
+protocolo.
 
 \paragraph{Filtrado.}
 En el prototipo anterior, la cadena posterior al INA estaba formada por un seguidor y un
@@ -2564,6 +2620,7 @@ de llegar al detector.
         Acondicionamiento posterior al INA & Seguidor y dos filtros activos (un pasaaltos y un pasabajos) con un TL084 & Seis etapas con un TL082 y un TL084: seguidor, inversor, dos pasaaltos, pasabajos y amplificador final \\
         Amplificador de instrumentación & Montado en un módulo externo insertado en zócalos & Soldado en la placa (encapsulado SOIC-8) \\
         Alimentación & Dos baterías de 9~V con referencia en el punto medio ($\pm9$~V); regulador lineal L7805 para obtener 5~V para el microcontrolador & Dos baterías recargables de 3,7~V en serie con referencia en el punto medio ($\pm3{,}7$~V); el microcontrolador se alimenta desde la rama positiva, sin regulador externo \\
+        Capacidad de las baterías y consumo & 580~mAh; consumo del orden de 0,1~A & 7800~mAh; consumo del orden de 0,1~A; autonomía teórica de unas 78~h \\
         Microcontrolador & Módulo ESP8266 & ESP32-C3 SuperMini \\
         Desacople de la alimentación & Sin capacitores de desacople en los integrados; solo un capacitor de 10~$\mu$F a la salida del regulador & Capacitores de 22~nF entre cada rama de alimentación y masa, junto a los integrados \\
         Plano de masa & No & Plano de masa en la cara inferior \\
@@ -2920,39 +2977,53 @@ evalúan. La última columna indica la sección en la que se presenta y discute 
         Error de calibración, $\varepsilon_R$ (102 a 180~$\Omega$) & $\le 5~\%$ (máximo) & 1,7~\% medio; 3,6~\% máximo & Sí & \ref{sec:respuesta_cargas} \\
         Sensibilidad, $S_{\mathrm{det}}$ & Sin criterio & 7,14~mV/$\Omega$ ($R^2=0{,}9988$) & -- & \ref{sec:respuesta_cargas} \\
         No linealidad, $\mathrm{NL}_{\%}$ & $\le 3~\%$ & 1,9~\% del rango de salida & Sí & \ref{sec:respuesta_cargas} \\
+        Constancia de la ganancia, $\mathrm{CV}_G$ & $\le 5~\%$ & 3,7~\% (ganancia media de 9,27) & Sí & \ref{sec:respuesta_cargas} \\
         Resolución por cuantificación, $\Delta Z_q$ & $<\sigma_{\mathrm{r}}$ (0,077~$\Omega$, mediana) & 0,008~$\Omega$ (0,11~$\Omega$ por lectura) & Sí & \ref{sec:respuesta_cargas} \\
         Resolución práctica, $\sigma_{\mathrm{r},\%}$ & $\le 0{,}22~\%$ (un décimo de la caída mediana) & 0,05~\% (mediana); 0,78~\% (máximo) & Mediana sí; máximo no & \ref{sec:conjunto_datos} \\
         \hline
         \multicolumn{5}{l}{\textit{Estabilidad}} \\
-        Constancia de la corriente, $\mathrm{CV}_I$ & $\le 3~\%$ & 2,0~\% (cargas de 97 a 149~$\Omega$) & Sí & \ref{sec:verificacion_corriente} \\
-        Constancia de la ganancia, $\mathrm{CV}_G$ & $\le 5~\%$ & 3,7~\% (ganancia media de 9,27) & Sí & \ref{sec:respuesta_cargas} \\
+        Constancia de la corriente, $\mathrm{CV}_I$ & $\le 3~\%$ & 1,9~\% (cargas de 97 a 149~$\Omega$) & Sí & \ref{sec:verificacion_corriente} \\
+        Deriva en banco, $D$ & $\le 0{,}29~\%/\mathrm{h}$ (un décimo de la pendiente mediana del llenado) & Pendiente de medición & -- & -- \\
         \hline
         \multicolumn{5}{l}{\textit{Confiabilidad}} \\
         Margen de seguridad, $\eta$ & $<100~\%$ de ambas referencias & 2,4~\% del límite IEC; 24~\% de la referencia de diseño & Sí & \ref{sec:verificacion_corriente} \\
-        Autonomía de la batería, $T_{\mathrm{aut}}$ & $\ge 4$~h & 55~h & Sí & -- \\
+        Autonomía de la batería, $T_{\mathrm{aut}}$ & $\ge 4$~h & 78~h (teórica) & Sí & \ref{sec:comparacion_prototipo} \\
         Integridad temporal, $\mathrm{IT}$ & $\ge 90~\%$ & 100~\% (mediana); 93,3~\% (mínimo) & Sí & \ref{sec:conjunto_datos} \\
         $\mathrm{ICC}(1)$ de la caída / de la pendiente & $\ge 0{,}75$ (buena) & 0,17 / 0,46 (pobre) & No & \ref{sec:variabilidad} \\
         \hline
         \multicolumn{5}{l}{\textit{Utilidad predictiva}} \\
-        Ganancia predictiva, $\Delta\mathrm{MAE}_{\%}$ & $>0~\%$ & 15,3~\% (\texttt{P-004}); 15,8~\% (\texttt{P-002}); 1,7~\% (\texttt{P-003}); negativa en \texttt{P-007} y \texttt{P-008} & En parte & \ref{sec:res_personalizados} \\
+        Ganancia predictiva, $\Delta\mathrm{MAE}_{\%}$ & $>0~\%$ & 15,3~\% (\texttt{P-004}); 15,8~\% (\texttt{P-002}); 1,7~\% (\texttt{P-003}); 5,5~\% (\texttt{P-005}); negativa en \texttt{P-007} y \texttt{P-008} & 4 de 6 & \ref{sec:res_personalizados} \\
         $\mathrm{AUC}_{10\,\mathrm{min}}$, caída / reloj & Caída mayor que reloj & 0,70 a 0,94 / 0,72 a 0,99 & 3 de 6 & \ref{sec:res_personalizados} \\
         Alarma: sensibilidad / precisión & Caída al menos igual que reloj & Caída: 43~\% / 83~\%; reloj: 50~\% / 79~\% & Solo precisión & \ref{sec:res_personalizados} \\
         \hline
     \end{tabular}
 \end{table}
 
-El equipo cumple todos los criterios de desempeño metrológico, estabilidad y seguridad evaluados
-en banco: la fuente entrega una corriente cercana a la de diseño e independiente de la carga, la
-cadena responde de forma lineal y la corriente máxima representa el 2,4~\% del límite normativo.
-En las mediciones en voluntarios, el registro fue prácticamente continuo y la resolución quedó
-limitada por el ruido y no por el conversor; el ruido cumple el criterio en la mediana de las
-sesiones, pero no en la más ruidosa, en la que es solo unas tres veces menor que la caída mediana.
+En cuanto al desempeño metrológico, el equipo cumple todos los criterios evaluados en banco: la
+fuente entrega una corriente cercana a la de diseño, la cadena responde de forma lineal y la
+impedancia se reconstruye con un error máximo del 3,6~\% en el intervalo abdominal. La resolución
+queda limitada por el ruido y no por el conversor, ya que el paso de cuantificación es unas diez
+veces menor que el ruido mediano. El ruido cumple el criterio en la mediana de las sesiones, pero no
+en la más ruidosa, en la que es solo unas tres veces menor que la caída mediana. En estabilidad, la
+corriente se mantiene constante frente a la carga, con un coeficiente de variación del 1,9~\%;
+\textcolor{red}{resta evaluar la deriva en banco, cuya medición está pendiente.}
 
-Los criterios que no se cumplen corresponden a la señal fisiológica y a su uso para predecir: la
-reproducibilidad entre sesiones es pobre según la clasificación de Koo y Li \cite{koo2016icc}, y la
-caída de impedancia supera al reloj personal solo en algunos participantes, tanto en el error de
-la predicción como en la discriminación de los últimos 10~min, mientras que la alarma basada en la
-caída detecta a tiempo el deseo miccional en menos sesiones que la basada en el reloj.
+En confiabilidad, la corriente máxima representa el 2,4~\% del límite normativo, la autonomía
+teórica supera ampliamente la duración de una sesión y el registro fue prácticamente continuo en
+todas las sesiones, con una integridad temporal mínima del 93,3~\%. El único criterio que no se
+cumple en este grupo es la reproducibilidad entre sesiones, que resulta pobre según la clasificación
+de Koo y Li \cite{koo2016icc} tanto para la caída como para la pendiente.
+
+En utilidad predictiva, los resultados son mixtos. La caída de impedancia reduce el error de la
+predicción respecto del reloj en 4 de los 6 participantes, aunque la mejora solo se distingue de
+cero en \texttt{P-004} y \texttt{P-002}, y discrimina mejor los últimos 10~min en 3 de los 6. La
+alarma basada en la caída es algo más precisa que la del reloj, del 83 frente al 79~\%, pero menos
+sensible, del 43 frente al 50~\%, es decir, detecta a tiempo el deseo miccional en menos sesiones.
+
+En conjunto, los criterios que no se cumplen corresponden a la señal fisiológica y a su uso para
+predecir, y no al equipo: la medición es exacta, lineal y segura, pero la caída que produce el
+llenado varía entre sesiones de una misma persona y aporta a la predicción solo en algunos
+participantes.
 
 \FloatBarrier
 \section{Discusión}
@@ -2974,49 +3045,65 @@ Las impedancias basales medidas sobre el cuerpo, que en la escala común se ubic
 la saturación.
 
 Las métricas de evaluación (Sección~\ref{sec:metricas_evaluacion}) permiten ubicar dónde se
-encuentran las limitaciones del sistema. Las que describen al equipo y a la adquisición son
-favorables: la no linealidad de la cadena es del 1,9~\%, el ruido de corto plazo es, en la
-mediana de las sesiones, unas cuarenta veces menor que la caída típica a las ganas y el registro
-inalámbrico se mantuvo
-prácticamente continuo en todas las sesiones. En cambio, las métricas asociadas a la señal
-fisiológica y a la predicción son desfavorables: la reproducibilidad de la caída entre sesiones es
-pobre y la alarma basada en la impedancia detecta a tiempo menos de la mitad de los deseos
-miccionales, sin superar a una estimación basada solo en el tiempo. Por lo tanto, las mejoras
-necesarias no se encuentran en la cadena de medición, sino en la relación entre la señal medida y el
-llenado vesical. Cabe señalar que el error de calibración se estimó con las mismas cargas utilizadas
-para ajustar la recta, por lo que su validación con un conjunto independiente de cargas sigue
-pendiente.
+encuentran las limitaciones del sistema. Todas las métricas de desempeño metrológico y de
+estabilidad evaluadas en banco cumplen sus criterios, al igual que la seguridad eléctrica, la
+autonomía teórica y la continuidad del registro. Sobre el cuerpo, la resolución queda limitada por
+el ruido y no por el conversor, y ese ruido es, en la mediana de las sesiones, unas cuarenta veces
+menor que la caída típica a las ganas. Los criterios que no se cumplen son, en cambio, los asociados
+a la señal fisiológica y a su uso para predecir: la reproducibilidad entre sesiones y la utilidad
+predictiva. Por lo tanto, las mejoras necesarias no se encuentran en la cadena de medición, sino en
+la relación entre la señal medida y el llenado vesical.
+
+Esta evaluación tiene, sin embargo, tres salvedades. En primer lugar, el error de calibración se
+estimó con las mismas cargas utilizadas para ajustar la recta, por lo que su validación con un
+conjunto independiente de cargas sigue pendiente. En segundo lugar, la deriva en banco, que es la
+métrica que evalúa la estabilidad del equipo en el tiempo, todavía no se midió. Por último, uno de
+los objetivos del rediseño era reducir el nivel de ruido respecto del prototipo anterior, pero el
+ruido de ambas placas no pudo medirse en las mismas condiciones, ya que el prototipo anterior no se
+encuentra operativo. La mejora puede estimarse, sin embargo, a partir de la respuesta en frecuencia.
+Aunque la banda a $-3$~dB de ambas cadenas es de ancho similar, los filtros de primer orden del
+prototipo anterior atenúan lentamente fuera de ella y dejan pasar ruido alejado de los 50~kHz. Por
+eso conviene compararlas mediante el ancho de banda equivalente de ruido, es decir, el ancho de un
+filtro rectangular ideal que dejaría pasar la misma potencia de ruido blanco. Calculado con los
+modelos ideales de ambas cadenas hasta 1~MHz y normalizado a su ganancia a 50~kHz, este ancho se
+reduce de unos 145 a unos 80~kHz. Como la potencia de ruido blanco que llega al detector es
+proporcional a ese ancho, su amplitud eficaz se reduce en un factor de aproximadamente 0,74, es
+decir, alrededor de un 25~\%. Esta estimación supone componentes ideales y ruido blanco, y no
+incluye el efecto del desacople y del plano de masa, por lo que no reemplaza una comparación medida.
 
 \subsection{Comportamiento de la bioimpedancia durante el llenado}
 
 La impedancia descendió entre el basal y el deseo miccional en todos los participantes, lo que
 coincide con lo esperado por el aumento de un volumen de orina, más conductor que los tejidos
-circundantes, en el trayecto de la corriente. Sin embargo, la magnitud del cambio fue pequeña: la
-caída mediana fue del 2,18~\%, mientras que Li et al. informaron una variación relativa media de la
-tensión del 27,5~\% con su configuración más sensible \cite{li2019electrode}. Una explicación
-posible es la geometría del arreglo. En el trabajo de Li et al., los electrodos de medición se
-ubican sobre los laterales del abdomen, mientras que en este trabajo los cuatro electrodos se
-dispusieron en un arreglo compacto, con 1,5~cm entre bordes. En un arreglo tetrapolar, la
-profundidad de la región que aporta a la medición aumenta con la separación entre electrodos
-\cite{grimnes2015bioimpedance}, por lo que una separación pequeña concentra la sensibilidad en la
-piel, el tejido adiposo y el músculo, y reduce la contribución de la vejiga. La separación fija
-favoreció la reproducibilidad y la colocación por el propio participante, pero probablemente a costa
-de la sensibilidad al llenado.
+circundantes, en el trayecto de la corriente (Sección~\ref{sec:bioz_llenado}). Sin embargo, la
+magnitud del cambio fue pequeña: la caída mediana fue del 2,18~\%, mientras que Li et al.
+informaron una variación relativa media de la tensión del 27,5~\% con su configuración más sensible
+\cite{li2019electrode}. Una explicación posible es la geometría del arreglo. En el trabajo de Li et
+al., los electrodos de medición se ubican sobre los laterales del abdomen, mientras que en este
+trabajo los cuatro electrodos se dispusieron en un arreglo compacto, con 1,5~cm entre bordes. En un
+arreglo tetrapolar, la profundidad de la región que aporta a la medición aumenta con la separación
+entre electrodos \cite{grimnes2015bioimpedance}, por lo que una separación pequeña concentra la
+sensibilidad en la piel, el tejido adiposo y el músculo, y reduce la contribución de la vejiga. La
+separación fija favoreció la reproducibilidad y la colocación por el propio participante, pero
+probablemente a costa de la sensibilidad al llenado.
 
 El resultado que más condiciona la interpretación es que el descenso es prácticamente lineal y no
 se relaciona con el agua ingerida. En las 25 sesiones con tomas registradas, una recta propia de
-cada sesión explica el 91~\% de la curva,
-agregar el agua con cualquier retardo no mejora el ajuste, las tomas no producen un cambio
-distinguible de la deriva de fondo y las sesiones sin tomas registradas descienden incluso más
-rápido. Este comportamiento admite dos lecturas. Por un lado, la producción de orina es un proceso
-continuo, que no depende de manera inmediata de cada toma, por lo que un llenado aproximadamente
-lineal es fisiológicamente esperable en el intervalo de una sesión. Por otro lado, una deriva lenta
-de la interfaz electrodo--piel, por la hidratación progresiva de la piel bajo el gel, la
-transpiración o la temperatura, produciría una curva de forma similar. El asentamiento observado en
-los primeros minutos muestra que la interfaz efectivamente evoluciona durante la sesión, y su cola
-podría explicar una parte de la caída posterior al basal. Con los datos disponibles no es posible
-separar ambos efectos, ya que no se registró una medición de control en una zona sin influencia de
-la vejiga ni una referencia independiente del volumen vesical.
+cada sesión explica el 91~\% de la curva, agregar el agua con cualquier retardo no mejora el ajuste,
+las tomas no producen un cambio distinguible de la deriva de fondo y las sesiones sin tomas
+registradas descienden incluso más rápido. Este comportamiento admite dos lecturas. Por un lado, la
+producción de orina es un proceso continuo, que no depende de manera inmediata de cada toma, por lo
+que un llenado aproximadamente lineal es fisiológicamente esperable en el intervalo de una sesión.
+Por otro lado, una deriva lenta de la interfaz electrodo--piel, por la hidratación progresiva de la
+piel bajo el gel, la transpiración o la temperatura, produciría una curva de forma similar. El
+asentamiento observado en los primeros minutos muestra que la interfaz efectivamente evoluciona
+durante la sesión, y su cola podría explicar una parte de la caída posterior al basal.
+
+Con los datos disponibles no es posible separar ambos efectos, ya que no se registró una medición de
+control en una zona sin influencia de la vejiga ni una referencia independiente del volumen vesical.
+La deriva en banco permitirá descartar al menos una tercera causa: si la impedancia medida sobre una
+resistencia fija no varía en el tiempo, el descenso no puede atribuirse al equipo, y la pregunta
+queda reducida a la interfaz o al llenado.
 
 Además, la medición superficial no registra únicamente la vejiga, sino también la contribución
 eléctrica de la piel, la grasa, los músculos, otros órganos y los fluidos atravesados por la
@@ -3038,124 +3125,154 @@ actual y el indicador debería recalibrarse. La diferencia con los 1,43~dB obten
 anterior \cite{informe_grupo2_2025} puede deberse a que aquel valor surgió de diez mediciones sobre
 una única persona, con otro equipo, con el basal tomado al inicio del registro, que incluye el
 asentamiento del contacto, y con el momento previo a la micción, y no el deseo miccional, como punto
-final. Del mismo modo, el umbral de impedancia absoluta, en el
-que se basa el asistente de calibración del basal, fue la variante con mayor error, debido al
-desplazamiento del basal entre sesiones.
+final. Del mismo modo, el umbral de impedancia absoluta, en el que se basa el asistente de
+calibración del basal, fue la variante con mayor error, debido al desplazamiento del basal entre
+sesiones.
 
 La velocidad del descenso, en cambio, mostró cierta consistencia dentro de cada persona: el
 $\mathrm{ICC}(1)$ de la pendiente fue de 0,46, con un intervalo que excluye el cero, frente a 0,17 de
 la caída. Esto sugiere que un modelo personalizado debería apoyarse en la velocidad con la que
 desciende la impedancia más que en el valor de caída alcanzado, aunque con nueve participantes esta
-estimación es imprecisa.
+estimación es imprecisa y no alcanza el nivel de reproducibilidad exigido.
 
-La impedancia sí aporta información en algunos participantes: combinada con el tiempo transcurrido,
-redujo el error de la predicción en 4 de las 5 sesiones de \texttt{P-004} y en 3 de las 4 de
-\texttt{P-002}. Sin embargo, la caída distingue los últimos 10~min antes de las ganas mejor que el
-tiempo transcurrido solo en 3 de los 6 participantes evaluados, y el error remanente, de 10 a
-17~min, junto con una tasa de aciertos de la alarma que no supera a la del reloj, indica que el
-sistema todavía no permite un aviso confiable. Todos los aciertos se produjeron en llenados de más
-de 44~min, mientras que las sesiones más cortas terminaron sin aviso: en ellas, las ganas llegan
-antes de que la caída de impedancia alcance a anticiparlas.
+La impedancia sí aporta información en algunos participantes. Combinada con el tiempo transcurrido,
+redujo el error de la predicción en 4 de los 6 participantes evaluados, aunque la mejora solo se
+distingue de cero en \texttt{P-004} y \texttt{P-002}, y en \texttt{P-007} y \texttt{P-008} el error
+aumentó de forma pequeña pero consistente. Del mismo modo, la caída distingue los últimos 10~min
+antes de las ganas mejor que el tiempo transcurrido solo en 3 de los 6 participantes. El error
+remanente, de 10 a 17~min, junto con una alarma que es algo más precisa que la del reloj pero menos
+sensible, indica que el sistema todavía no permite un aviso confiable. Todos los aciertos de la
+alarma se produjeron en llenados de más de 44~min, mientras que las sesiones más cortas terminaron
+sin aviso: en ellas, las ganas llegan antes de que la caída de impedancia alcance a anticiparlas.
+En términos de la hipótesis de trabajo, la bioimpedancia abdominal refleja el llenado en su
+tendencia, pero con la configuración actual no es suficiente por sí sola para anticipar el deseo
+miccional con la antelación y la confiabilidad que requiere una alarma.
 
 \subsection{Limitaciones}
 
 El número de participantes es reducido y la cantidad de sesiones por persona es desigual, por lo
 que los coeficientes de correlación intraclase y las asociaciones con covariables tienen intervalos
-de confianza amplios y deben considerarse exploratorios. Además, la hidratación fue libre y las
-tomas se distribuyeron a lo largo de las sesiones, lo que hace que el agua acumulada y el tiempo
-transcurrido estén muy correlacionados y dificulta separar sus efectos. Tampoco se midió el volumen
-orinado ni el volumen vesical con una técnica de referencia, como la ecografía, y el deseo miccional,
-que se utilizó como punto final, es una referencia subjetiva. Por otra parte, los participantes
-fueron adultos jóvenes, de entre 23 y 25 años y sin incontinencia, mientras que el dispositivo está
-orientado a adultos mayores con incontinencia, cuya composición corporal y función vesical difieren.
-Los resultados, por lo tanto, no pueden extrapolarse directamente a esa población, y la escasa
-variabilidad de edades impide evaluar el efecto de esa variable.
+de confianza amplios, y algunos resultados son sensibles a sesiones individuales; deben
+considerarse, por lo tanto, exploratorios. Además, la hidratación fue libre y las tomas se
+distribuyeron a lo largo de las sesiones, lo que hace que el agua acumulada y el tiempo transcurrido
+estén muy correlacionados y dificulta separar sus efectos. Por la misma razón, las covariables
+asociadas con la caída tras la corrección por comparaciones múltiples, la duración del llenado y el
+número de tomas, están relacionadas entre sí, y no es posible separar sus efectos.
 
-Por otra parte, las mediciones se realizaron con dos placas y dos configuraciones de ganancia, y su
-conversión a una escala común supone que el detector de ambas placas se comporta de igual manera. Con
-el tamaño de muestra actual, algunos resultados son sensibles a sesiones individuales, por lo que
-deben considerarse exploratorios. Asimismo, no se realizaron mediciones de control en una zona sin influencia
-de la vejiga, que permitirían cuantificar la deriva de la interfaz electrodo--piel. Por último, las
-covariables asociadas con la caída tras la corrección por comparaciones múltiples, la duración del
-llenado y el número de tomas, están relacionadas entre sí, por lo que no es posible separar sus
-efectos.
+Tampoco se midió el volumen orinado ni el volumen vesical con una técnica de referencia, como la
+ecografía, y el deseo miccional, que se utilizó como punto final, es una referencia subjetiva.
+Todas las mediciones se realizaron con el participante sentado, por lo que no se evaluó
+el desempeño del sistema en otros escenarios de uso, como cambios de postura o actividad. Los
+participantes fueron, además, adultos jóvenes, de entre 23 y 25 años y sin incontinencia, mientras
+que el dispositivo está orientado a adultos mayores con incontinencia, cuya composición corporal y
+función vesical difieren; los resultados no pueden extrapolarse directamente a esa población, y la
+escasa variabilidad de edades impide evaluar el efecto de esa variable.
 
-\subsection{Trabajo futuro}
+Por último, las mediciones se realizaron con dos placas y dos configuraciones de ganancia, y su
+conversión a una escala común supone que el detector de ambas placas se comporta de igual manera.
+Asimismo, no se realizaron mediciones de control en una zona sin influencia de la vejiga, que
+permitirían cuantificar la deriva de la interfaz electrodo--piel.
 
-A partir de estos resultados se proponen varias líneas de trabajo. En primer lugar, incorporar
-mediciones de control en una zona alejada de la vejiga, por ejemplo el muslo, permitiría cuantificar
-la deriva de la interfaz y corregirla. En segundo lugar, conviene evaluar arreglos con mayor
-separación entre los electrodos de medición, que aumenten la sensibilidad a estructuras profundas.
-También sería necesario realizar sesiones con ingesta controlada y registro del volumen orinado, o
-con estimación ecográfica del volumen vesical, para relacionar la impedancia con el volumen. Ampliar
-el número de participantes y de sesiones por persona permitiría estimar con mayor precisión la
-variabilidad dentro de cada sujeto y entrenar modelos personalizados, en particular modelos basados
-en la velocidad de descenso propia de cada persona, que fue la característica más estable entre
-sesiones. Estas evaluaciones deberían extenderse a la población a la que está dirigido el
-dispositivo, es decir, a adultos mayores con incontinencia.
-Por último, el indicador de llenado de la interfaz debería recalibrarse a partir de las caídas
-observadas.
+\section{Perspectivas futuras}
+
+A partir de estos resultados se proponen varias líneas de trabajo:
+\begin{itemize}
+    \item \textbf{Separar el llenado de la deriva.} Completar la medición de la deriva en banco e
+    incorporar mediciones de control en una zona alejada de la vejiga, por ejemplo el muslo,
+    permitiría cuantificar la deriva del equipo y de la interfaz y corregirla.
+    \item \textbf{Aumentar la sensibilidad al llenado.} Conviene evaluar arreglos con mayor
+    separación entre los electrodos de medición, que aumenten la contribución de las estructuras
+    profundas, manteniendo una colocación reproducible.
+    \item \textbf{Contar con una referencia del volumen.} Sesiones con ingesta controlada y registro
+    del volumen orinado, o con estimación ecográfica del volumen vesical, permitirían relacionar la
+    impedancia con el volumen y no solo con una sensación subjetiva.
+    \item \textbf{Ampliar el conjunto de datos.} Más participantes y más sesiones por persona
+    permitirían estimar con mayor precisión la variabilidad dentro de cada sujeto y entrenar modelos
+    personalizados, en particular basados en la velocidad de descenso, que fue la característica
+    más estable entre sesiones. Estas evaluaciones deberían extenderse a adultos mayores con
+    incontinencia, que constituyen la población a la que está dirigido el dispositivo, y a otros
+    escenarios de uso, con cambios de postura y actividad.
+    \item \textbf{Ajustar la interfaz.} El indicador de llenado debería recalibrarse a partir de las
+    caídas observadas, y la alarma, basarse en el modelo de predicción en línea en lugar de un
+    umbral fijo de impedancia.
+    \item \textbf{Validar la calibración.} La recta de calibración debería verificarse con un
+    conjunto de cargas distinto del utilizado para ajustarla.
+\end{itemize}
 
 \section{Conclusiones}
 
 En este trabajo se desarrolló un dispositivo portátil para el monitoreo no invasivo del llenado
 vesical mediante bioimpedancia eléctrica, a partir de un prototipo previo, y se lo utilizó en un
 estudio experimental con voluntarios que dio origen a una base de datos y permitió explorar técnicas
-de predicción del deseo miccional. A continuación se resumen los resultados obtenidos en relación con
-cada uno de los objetivos planteados.
+de predicción del deseo miccional. A continuación se resumen los resultados en relación con cada uno
+de los objetivos planteados.
 
-En cuanto al sistema de medición, se diseñó y fabricó una nueva placa electrónica que incorpora un esquema de filtrado de segundo orden
-a cada lado de la banda de interés, con una banda de paso calculada de 24,7 a 90,2~kHz centrada en la
-frecuencia de excitación de 50~kHz. La ganancia medida de la cadena de acondicionamiento difiere en
-un 5~\% de la calculada, frente al 76~\% del prototipo anterior, y la atenuación fuera de la banda
-pasó de 20 a 40~dB por década. La fuente de Howland entrega una corriente prácticamente constante
-en todo el intervalo de cargas ensayado, de 23 a 271~$\Omega$, con un valor eficaz de alrededor de
-118~$\mu$A, muy inferior al límite de 5~mA que establece la norma IEC~60601-1 para una parte aplicada
-de tipo BF a esa frecuencia. El equipo responde de forma lineal hasta cargas de 220 a 270~$\Omega$,
-un intervalo que abarca las impedancias medidas sobre el cuerpo. Las métricas cuantitativas
-definidas para evaluar el sistema confirman este desempeño: la no linealidad de la cadena es del
-1,9~\%, el ruido de corto plazo durante las mediciones es, en la mediana, unas cuarenta veces menor que la caída
-típica a las ganas y el registro inalámbrico se mantuvo prácticamente continuo, con una integridad
-temporal mínima del 93~\%.
+\paragraph{Rediseño del sistema de medición.} El objetivo se cumplió. Se diseñó y fabricó una nueva
+placa con un filtrado de segundo orden a cada lado de la banda de interés, con una banda de paso
+calculada de 24,7 a 90,2~kHz centrada en la frecuencia de excitación de 50~kHz. La ganancia medida
+de la cadena difiere en un 5~\% de la calculada, frente al 76~\% del prototipo anterior, y la
+atenuación fuera de la banda pasó de 20 a 40~dB por década. La fuente de Howland entrega una
+corriente prácticamente constante entre 23 y 271~$\Omega$, con un valor eficaz de alrededor de
+118~$\mu$A, el 2,4~\% del límite de la norma IEC~60601-1, y el equipo responde de forma lineal hasta
+cargas de 220 a 270~$\Omega$, un intervalo que abarca las impedancias medidas sobre el cuerpo. La
+reducción del ruido respecto del prototipo anterior no pudo medirse de forma directa, pero el ancho
+de banda equivalente de ruido de la cadena se redujo de unos 145 a unos 80~kHz, lo que corresponde
+a una amplitud de ruido alrededor de un 25~\% menor.
 
-Con respecto a la portabilidad, el uso de componentes de montaje superficial, el reemplazo del microcontrolador y la eliminación del
-regulador lineal redujeron la superficie de la placa en un 65~\%. La alimentación con baterías
-recargables elimina la dependencia del margen de caída del regulador, que en el prototipo anterior
-se asoció con inconsistencias en las mediciones, y evita el reemplazo periódico de las baterías (55 horas de autonomía).
-El diseño se completó con una carcasa que protege la placa y facilita su uso. 
+\paragraph{Portabilidad y consumo.} La portabilidad mejoró: el uso de componentes de montaje
+superficial, el reemplazo del microcontrolador y la eliminación del regulador lineal redujeron la
+superficie de la placa en un 65~\%, y el diseño se completó con una carcasa que protege la placa y
+facilita su uso. El consumo, en cambio, se mantuvo en el orden de 0,1~A; la autonomía teórica pasó
+de unas 6 a unas 78~h por el uso de baterías recargables de mayor capacidad, que además eliminan la
+dependencia del margen de caída del regulador.
 
-Además, se desarrolló una aplicación de escritorio que se comunica de forma inalámbrica con el equipo,
-muestra la impedancia en tiempo real, permite registrar las tomas de líquido, los reacomodos y el
-deseo miccional, y almacena las sesiones en una base de datos con control de acceso, identificación
-anónima de los participantes y variables configurables. Esta infraestructura permitió registrar 40
-sesiones en nueve voluntarios, de las cuales 31 resultaron aptas para el análisis, y constituye una
-base de datos experimental que puede ampliarse en futuras etapas.
+\paragraph{Interfaz y base de datos.} Ambos objetivos se cumplieron. Se desarrolló una aplicación de
+escritorio que se comunica de forma inalámbrica con el equipo, muestra la impedancia en tiempo real,
+permite registrar las tomas de líquido, los reacomodos y el deseo miccional, y almacena las sesiones
+en una base de datos con control de acceso, identificación anónima de los participantes y variables
+configurables. Esta infraestructura permitió registrar 40 sesiones en nueve voluntarios, de las
+cuales 31 resultaron aptas para el análisis, y constituye una base de datos experimental que puede
+ampliarse en futuras etapas.
 
-En el estudio experimental, la impedancia abdominal descendió durante el llenado en todos los participantes, con una caída
-mediana del 2,18~\% hasta el deseo miccional. Sin embargo, la magnitud de esa caída varió tanto
-entre sesiones de una misma persona como entre personas, y no se identificó un umbral, universal ni
-personal, que marque el deseo miccional. La velocidad del descenso, en cambio, mostró cierta
-consistencia dentro de cada persona, lo que la señala como la característica más prometedora para
-modelos personalizados. El descenso resultó prácticamente lineal y no se relacionó con el agua
-ingerida, por lo que no fue posible distinguir con los datos disponibles la contribución del
-llenado de una posible deriva de la interfaz electrodo--piel. El análisis de los datos, mediante
-regresiones, modelos mixtos y validación cruzada por participante y por sesión, mostró además que
-en los modelos personalizados la impedancia redujo el error de la predicción del tiempo restante en
-algunos participantes, pero, en conjunto, no superó a una estimación basada únicamente en la
-duración habitual del llenado de cada persona. Por lo tanto, el sistema en su configuración actual
-no permite todavía anticipar el deseo miccional de forma confiable.
+\paragraph{Métricas de evaluación.} Se definieron métricas cuantitativas con criterios de
+aceptación justificados para el desempeño metrológico, la estabilidad, la confiabilidad y la
+utilidad predictiva del sistema. El equipo cumple todos los criterios evaluados en banco, mientras
+que los que no se cumplen corresponden a la reproducibilidad de la señal fisiológica y a su
+capacidad predictiva. La deriva en banco queda pendiente de medición.
 
-Estos resultados indican que las mejoras necesarias se encuentran principalmente en el diseño del
-experimento y en la configuración de los electrodos, más que en la electrónica de medición. Las
-próximas etapas deberían incorporar mediciones de control para cuantificar la deriva de la interfaz,
-evaluar arreglos con mayor separación entre electrodos de medición, contar con una referencia
-del volumen vesical y ampliar el número de participantes y de sesiones por persona, incluyendo a
-adultos mayores con incontinencia, que constituyen la población a la que está dirigido el
-dispositivo y que no estuvo representada en este estudio. El sistema
-desarrollado, junto con la base de datos y las herramientas de análisis, constituye una plataforma
-adecuada para llevar adelante esas evaluaciones.
+\paragraph{Estudio experimental y predicción.} La impedancia abdominal descendió durante el llenado
+en todos los participantes, con una caída mediana del 2,18~\% hasta el deseo miccional. Sin
+embargo, la magnitud de esa caída varió tanto entre sesiones de una misma persona como entre
+personas, y no se identificó un umbral, universal ni personal, que marque el deseo miccional. La
+velocidad del descenso mostró cierta consistencia dentro de cada persona, lo que la señala como la
+característica más prometedora para modelos personalizados. El descenso resultó prácticamente
+lineal y no se relacionó con el agua ingerida, por lo que no fue posible distinguir la contribución
+del llenado de una posible deriva de la interfaz electrodo--piel. El análisis mediante regresiones,
+modelos con efectos por participante y validación cruzada mostró que la impedancia reduce el error
+de la predicción del tiempo restante en algunos participantes, pero no supera de forma general a una
+estimación basada en la duración habitual del llenado de cada persona. Por lo tanto, el sistema en
+su configuración actual no permite todavía anticipar el deseo miccional de forma confiable. Las
+pruebas en distintos escenarios de uso, planteadas entre los objetivos de máxima, no llegaron a
+realizarse.
 
-Finalmente, en cumplimiento de los objetivos de transferencia y divulgación científica del proyecto, los avances en el rediseño electrónico y los resultados preliminares del estudio experimental fueron presentados en modalidad póster en la \textit{2.\textsuperscript{a} Jornada de Tecnología y Salud} organizada por el Instituto Tecnológico de Buenos Aires (ITBA), consolidando una base metodológica y experimental documentada para futuras evaluaciones clínicas.
+\paragraph{Divulgación.} Los avances en el rediseño electrónico y los resultados preliminares del
+estudio experimental fueron presentados en modalidad póster en la \textit{2.\textsuperscript{a}
+Jornada de Tecnología y Salud} organizada por el Instituto Tecnológico de Buenos Aires (ITBA).
+
+En conjunto, estos resultados indican que las mejoras necesarias se encuentran principalmente en el
+diseño del experimento y en la configuración de los electrodos, más que en la electrónica de
+medición. El sistema desarrollado, junto con la base de datos y las herramientas de análisis,
+constituye una plataforma adecuada para llevar adelante las evaluaciones propuestas.
+
+\paragraph{Recomendaciones para trabajos similares.} A partir de la experiencia de este proyecto, se
+recomienda a quienes encaren un trabajo similar definir la referencia contra la que se validará la
+señal, como el volumen orinado o una estimación ecográfica, antes de iniciar las mediciones, ya que
+sin ella no es posible interpretar la señal fisiológica. También conviene caracterizar en banco la
+deriva del equipo e incluir una medición de control desde el comienzo, mantener una única
+configuración de hardware durante toda la campaña de mediciones, para evitar conversiones entre
+placas, y asegurar el registro completo de las variables de cada sesión, ya que los datos faltantes
+reducen el tamaño efectivo de la muestra. Por último, versionar el código de análisis junto con los
+datos permite reproducir cada resultado a medida que el conjunto de datos crece.
 \newpage
 \printbibliography
 
