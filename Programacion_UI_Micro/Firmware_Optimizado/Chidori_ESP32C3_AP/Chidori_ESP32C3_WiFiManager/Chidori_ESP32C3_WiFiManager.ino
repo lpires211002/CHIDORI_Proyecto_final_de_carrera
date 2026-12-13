@@ -1,4 +1,6 @@
 /* =====================  PROYECTO CHIDORI ========================*/
+
+
 /* =====  ESP32-C3 SUPER MINI · ACCESS POINT · EDICIÓN ROBUSTA  ====*/
 //
 // Reescritura orientada a confiabilidad de transmisión en tiempo real.

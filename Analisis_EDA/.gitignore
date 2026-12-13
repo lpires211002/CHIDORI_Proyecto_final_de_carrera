@@ -13,3 +13,6 @@ __pycache__/
 
 # Entorno local de Python (lo crea instalar_entorno.command)
 .venv/
+
+# Se regenera con alimentos.py
+alimentos_por_sesion.csv

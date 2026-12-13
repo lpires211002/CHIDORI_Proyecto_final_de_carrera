@@ -1,0 +1,26 @@
+# Una fila por alimento mencionado en el texto food_24h de la sesión. Alimento = nombre del CATALOGO de alimentos.py.
+# porciones: cuántas porciones estándar (1 si el texto no dice cuánto). gramos: si el texto da la cantidad (manda sobre porciones).
+# Las dos vacías = se mencionó pero no se puede estimar: no suma y queda contado en ing_sin_cantidad.
+# FALTAN las comidas: el resumen que se pasó no dice en qué sesión está cada una.
+paciente,nro_sesion,alimento,porciones,gramos,nota
+P-002,3,mate,1,,
+P-002,5,mate,1,,
+P-003,5,cafe,1,,
+P-003,5,coca_cola,1,,
+P-003,5,agua,,,mencionada sin cantidad
+P-003,6,cafe,1,,
+P-004,11,cafe,1,,
+P-006,2,cafe,1,,
+P-007,3,coca_cola,1,,
+P-007,3,agua,,,mencionada sin cantidad
+P-007,3,leche,1,,
+P-007,3,tinto_de_verano,1,,
+P-007,3,fernet_con_coca,1,,
+P-008,1,cafe,1,,
+P-008,3,cafe,1,,
+P-009,5,mate_cocido_con_leche,1,,
+P-010,1,cafe,1,,
+P-010,1,mate,1,,
+P-010,1,leche,1,,
+P-010,1,alcohol_sin_especificar,,,"dice bastante, sin decir qué"
+P-010,2,agua,,1500,"1,5 L declarado"
