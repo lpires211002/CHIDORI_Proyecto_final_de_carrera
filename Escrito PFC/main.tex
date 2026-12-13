@@ -3033,16 +3033,20 @@ participantes.
 
 La caracterización en banco muestra que el rediseño cumple con los requisitos planteados para la
 cadena de medición. La fuente de Howland entrega una corriente prácticamente constante, de 330 a
-345~$\mu$A pico a pico, entre 23 y 271~$\Omega$, por lo que las variaciones de la carga no se
+345~$\mu$A pico a pico, para cargas entre 23 y 271~$\Omega$, por lo que las variaciones de la carga no se
 trasladan a la medición. Su valor eficaz, de 117 a 122~$\mu$A, se encuentra muy por debajo del
-límite de 5~mA que establece la norma IEC~60601-1 para una parte aplicada de tipo BF a 50~kHz. La
-ganancia medida de la cadena de acondicionamiento difiere en un 5~\% de la calculada, frente a la
+límite de 5~mA que establece la norma IEC~60601-1 para una parte aplicada de tipo BF a 50~kHz
+\cite{iec60601}, y también por debajo de la referencia de diseño más conservadora de 500~$\mu$A
+eficaces adoptada a partir de la nota de aplicación AN-1557 \cite{analog_an1557}, de la que
+representa el 24~\%. La ganancia medida de la cadena de acondicionamiento difiere en un 5~\% de la calculada, frente a la
 diferencia del 76~\% del prototipo anterior, y el filtrado de segundo orden a cada lado de la banda
 duplica la pendiente de atenuación fuera de ella. La principal restricción del diseño es la
-alimentación de $\pm3{,}7$~V, que limita el intervalo lineal a cargas de hasta 220 a 270~$\Omega$.
-Las impedancias basales medidas sobre el cuerpo, que en la escala común se ubicaron mayormente entre
-121 y 190~$\Omega$, se encuentran dentro de ese intervalo, aunque con un margen moderado respecto de
-la saturación.
+alimentación de $\pm3{,}7$~V: con la corriente de excitación empleada, los amplificadores se saturan
+cuando la carga supera aproximadamente 220 a 270~$\Omega$, por lo que el equipo solo mide de forma
+lineal impedancias por debajo de ese valor. Las impedancias basales medidas sobre el cuerpo se
+ubicaron mayormente entre 121 y 190~$\Omega$, dentro de ese intervalo, pero las más altas quedan a
+solo unos 30 a 80~$\Omega$ del límite de saturación. Una persona con una impedancia abdominal mayor,
+o una colocación de electrodos que la aumente, podría quedar fuera del intervalo de medición.
 
 Las métricas de evaluación (Sección~\ref{sec:metricas_evaluacion}) permiten ubicar dónde se
 encuentran las limitaciones del sistema. Todas las métricas de desempeño metrológico y de
@@ -3058,18 +3062,12 @@ Esta evaluación tiene, sin embargo, tres salvedades. En primer lugar, el error 
 estimó con las mismas cargas utilizadas para ajustar la recta, por lo que su validación con un
 conjunto independiente de cargas sigue pendiente. En segundo lugar, la deriva en banco, que es la
 métrica que evalúa la estabilidad del equipo en el tiempo, todavía no se midió. Por último, uno de
-los objetivos del rediseño era reducir el nivel de ruido respecto del prototipo anterior, pero el
-ruido de ambas placas no pudo medirse en las mismas condiciones, ya que el prototipo anterior no se
-encuentra operativo. La mejora puede estimarse, sin embargo, a partir de la respuesta en frecuencia.
-Aunque la banda a $-3$~dB de ambas cadenas es de ancho similar, los filtros de primer orden del
-prototipo anterior atenúan lentamente fuera de ella y dejan pasar ruido alejado de los 50~kHz. Por
-eso conviene compararlas mediante el ancho de banda equivalente de ruido, es decir, el ancho de un
-filtro rectangular ideal que dejaría pasar la misma potencia de ruido blanco. Calculado con los
-modelos ideales de ambas cadenas hasta 1~MHz y normalizado a su ganancia a 50~kHz, este ancho se
-reduce de unos 145 a unos 80~kHz. Como la potencia de ruido blanco que llega al detector es
-proporcional a ese ancho, su amplitud eficaz se reduce en un factor de aproximadamente 0,74, es
-decir, alrededor de un 25~\%. Esta estimación supone componentes ideales y ruido blanco, y no
-incluye el efecto del desacople y del plano de masa, por lo que no reemplaza una comparación medida.
+los objetivos del rediseño era reducir el nivel de ruido respecto del prototipo anterior. Sin embargo,
+dado que la implementación de la nueva placa tiene diferencias significativas con la anterior, 
+en tanto al diseño y a la forma de tomar las mediciones, el ruido no puede compararse de forma directa. 
+La reducción se buscó a través del filtrado: la nueva cadena concentra
+su respuesta alrededor de la frecuencia de excitación y atenúa las componentes fuera de la banda
+con una pendiente de 40~dB por década, en lugar de 20, por lo que llega menos ruido al detector.
 
 \subsection{Comportamiento de la bioimpedancia durante el llenado}
 
@@ -3088,12 +3086,17 @@ separación fija favoreció la reproducibilidad y la colocación por el propio p
 probablemente a costa de la sensibilidad al llenado.
 
 El resultado que más condiciona la interpretación es que el descenso es prácticamente lineal y no
-se relaciona con el agua ingerida. En las 25 sesiones con tomas registradas, una recta propia de
+se relaciona con el agua ingerida durante el protocolo. En las 25 sesiones con tomas registradas, una recta propia de
 cada sesión explica el 91~\% de la curva, agregar el agua con cualquier retardo no mejora el ajuste,
 las tomas no producen un cambio distinguible de la deriva de fondo y las sesiones sin tomas
 registradas descienden incluso más rápido. Este comportamiento admite dos lecturas. Por un lado, la
 producción de orina es un proceso continuo, que no depende de manera inmediata de cada toma, por lo
 que un llenado aproximadamente lineal es fisiológicamente esperable en el intervalo de una sesión.
+La velocidad de ese llenado depende, además, del estado de la persona antes de la medición: la
+hidratación previa, la dieta, el consumo de cafeína o de otras sustancias diuréticas y el momento
+del día modifican la producción de orina, de modo que el agua ingerida durante la sesión es solo una
+parte de lo que determina el llenado. Como estas condiciones no se controlaron, contribuyen también
+a la variabilidad entre sesiones y a la falta de relación con las tomas.
 Por otro lado, una deriva lenta de la interfaz electrodo--piel, por la hidratación progresiva de la
 piel bajo el gel, la transpiración o la temperatura, produciría una curva de forma similar. El
 asentamiento observado en los primeros minutos muestra que la interfaz efectivamente evoluciona
@@ -3101,9 +3104,9 @@ durante la sesión, y su cola podría explicar una parte de la caída posterior 
 
 Con los datos disponibles no es posible separar ambos efectos, ya que no se registró una medición de
 control en una zona sin influencia de la vejiga ni una referencia independiente del volumen vesical.
-La deriva en banco permitirá descartar al menos una tercera causa: si la impedancia medida sobre una
-resistencia fija no varía en el tiempo, el descenso no puede atribuirse al equipo, y la pregunta
-queda reducida a la interfaz o al llenado.
+\textcolor{red}{La deriva en banco permitirá descartar al menos una tercera causa: si la impedancia
+medida sobre una resistencia fija no varía en el tiempo, el descenso no puede atribuirse al equipo,
+y la pregunta queda reducida a la interfaz o al llenado.}
 
 Además, la medición superficial no registra únicamente la vejiga, sino también la contribución
 eléctrica de la piel, la grasa, los músculos, otros órganos y los fluidos atravesados por la
@@ -3136,7 +3139,8 @@ desciende la impedancia más que en el valor de caída alcanzado, aunque con nue
 estimación es imprecisa y no alcanza el nivel de reproducibilidad exigido.
 
 La impedancia sí aporta información en algunos participantes. Combinada con el tiempo transcurrido,
-redujo el error de la predicción en 4 de los 6 participantes evaluados, aunque la mejora solo se
+redujo el error de la predicción en 4 de los 6 participantes evaluados, que son los que contaban
+con al menos tres sesiones aptas para calibrar un modelo propio, aunque la mejora solo se
 distingue de cero en \texttt{P-004} y \texttt{P-002}, y en \texttt{P-007} y \texttt{P-008} el error
 aumentó de forma pequeña pero consistente. Del mismo modo, la caída distingue los últimos 10~min
 antes de las ganas mejor que el tiempo transcurrido solo en 3 de los 6 participantes. El error
@@ -3214,10 +3218,10 @@ de la cadena difiere en un 5~\% de la calculada, frente al 76~\% del prototipo a
 atenuación fuera de la banda pasó de 20 a 40~dB por década. La fuente de Howland entrega una
 corriente prácticamente constante entre 23 y 271~$\Omega$, con un valor eficaz de alrededor de
 118~$\mu$A, el 2,4~\% del límite de la norma IEC~60601-1, y el equipo responde de forma lineal hasta
-cargas de 220 a 270~$\Omega$, un intervalo que abarca las impedancias medidas sobre el cuerpo. La
-reducción del ruido respecto del prototipo anterior no pudo medirse de forma directa, pero el ancho
-de banda equivalente de ruido de la cadena se redujo de unos 145 a unos 80~kHz, lo que corresponde
-a una amplitud de ruido alrededor de un 25~\% menor.
+cargas de 220 a 270~$\Omega$, un intervalo que abarca las impedancias medidas sobre el cuerpo. El ruido
+de ambas placas no pudo compararse de forma directa, ya que se midió en condiciones diferentes,
+pero el nuevo filtrado concentra la respuesta alrededor de la frecuencia de excitación y reduce el
+ruido que llega al detector.
 
 \paragraph{Portabilidad y consumo.} La portabilidad mejoró: el uso de componentes de montaje
 superficial, el reemplazo del microcontrolador y la eliminación del regulador lineal redujeron la
