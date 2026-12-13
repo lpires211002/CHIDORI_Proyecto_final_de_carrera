@@ -625,18 +625,29 @@ de ruido y modo común. El filtrado y la demodulación permiten extraer la ampli
 
 \subsubsection{Características de un instrumento de medición}
 
-El desempeño de un instrumento de medición se describe mediante un conjunto de características
-estáticas \cite{webster2010medical,jcgm200_vim}. La exactitud expresa la proximidad entre el valor
-medido y un valor de referencia, y suele cuantificarse con el error relativo. La sensibilidad es el
-cociente entre la variación de la salida y la variación de la entrada que la produce, y la
-linealidad indica cuánto se aparta la curva de calibración de una recta, habitualmente como la
-máxima desviación referida al rango de salida. La resolución es la menor variación de la entrada
+A continuación, se definen las cualidades que utilizaremos para analizar el desempeño del sistema.
+El desempeño evalúa la capacidad de la cadena de medición para
+convertir la impedancia eléctrica en una lectura digital exacta, sensible, lineal y con
+resolución suficiente dentro del intervalo fisiológico esperado.
+Para la caracterización del mismo se emplearon los parámetros estáticos y de
+transferencia definidos para instrumentación médica por Webster \cite{webster2010medical} y el
+Vocabulario Internacional de Metrología \cite{jcgm200_vim}. 
+\begin{itemize}
+    \item \textbf{Exactitud:} expresa la proximidad entre el valor
+medido y un valor de referencia, y suele cuantificarse con el error relativo.
+    \item \textbf{Sensibilidad:} es el
+cociente entre la variación de la salida y la variación de la entrada que la produce.
+    \item \textbf{No Linealidad:} indica cuánto se aparta la curva de calibración de una recta, habitualmente como la
+máxima desviación referida al rango de salida.
+    \item \textbf{Resolución:} es la menor variación de la entrada
 que produce un cambio detectable en la indicación, y en la práctica está limitada tanto por la
-cuantificación del conversor como por el ruido. La estabilidad, por último, describe la capacidad
+cuantificación del conversor como por el ruido.
+    \item \textbf{Estabilidad:} describe la capacidad
 del instrumento para conservar estas características frente al paso del tiempo y a perturbaciones,
-como los cambios de carga en el caso de una fuente de corriente. En un sistema de monitoreo
-continuo, a estas características del equipo se suman otras propias de su uso, como la continuidad
-del registro y la reproducibilidad de la magnitud medida entre sesiones.
+como los cambios de carga en el caso de una fuente de corriente.
+\end{itemize}
+ En un sistema de monitoreo continuo, a estas características del equipo se suman otras propias de su uso,
+como la continuidad del registro y la reproducibilidad de la magnitud medida entre sesiones.
 
 \subsubsection{Seguridad eléctrica}
 \label{sec:seguridad_electrica}
@@ -1847,16 +1858,42 @@ existe una referencia externa que los respalde, como el límite normativo de cor
 clasificación del coeficiente de correlación intraclase; el resto de los valores se informa como
 caracterización del sistema.
 
-\paragraph{Métricas del equipo.}
-La exactitud de la corriente se cuantificó con el error relativo entre la corriente media medida
-$\bar{I}$ y la nominal de diseño $I_{\mathrm{nom}}$, y su constancia frente a la carga, con el
+\subsubsection{Métricas del equipo.}
+
+\paragraph{Exactitud de la corriente de excitación.}
+ En este proyecto, dado que la estimación de impedancia supone una corriente inyectada fija y conocida, se
+definió el error relativo $\varepsilon_I$ entre el promedio de las corrientes medidas en banco
+($\bar{I}_{\mathrm{med}}$) y el valor nominal de diseño de la fuente de Howland
+($I_{\mathrm{nom}} = 322~\mu\mathrm{A}_{\mathrm{pp}}$):
+\begin{equation}
+    \varepsilon_I = \frac{|\bar{I}_{\mathrm{med}} - I_{\mathrm{nom}}|}{I_{\mathrm{nom}}} \times 100.
+\end{equation}
+
+Tambien se evalua su constancia frente a la carga, con el
 coeficiente de variación de las corrientes medidas con distintas cargas:
 \begin{equation}
-    \varepsilon_I=\frac{|\bar{I}-I_{\mathrm{nom}}|}{I_{\mathrm{nom}}}\times 100,
-    \qquad
     \mathrm{CV}_I=\frac{s_I}{\bar{I}}\times 100,
 \end{equation}
-donde $s_I$ es la desviación estándar de las corrientes medidas. La sensibilidad $S$ se obtuvo
+donde $s_I$ es la desviación estándar de las corrientes medidas. 
+
+\paragraph{Sensibilidad estática y no linealidad.}
+ La sensibilidad global de la cadena
+analógica corresponde a la pendiente de la tensión continua del detector $V_{\mathrm{det}}$ en
+función de la resistencia de carga $R_{\mathrm{carga}}$, y su apartamiento respecto del modelo
+lineal $V_{\mathrm{lin}}$ se calcula como
+\begin{equation}
+    S_{\mathrm{det}} = \frac{\Delta V_{\mathrm{det}}}{\Delta R_{\mathrm{carga}}},
+    \qquad
+    \mathrm{NL}_{\%} = \frac{\max |V_{\mathrm{det}} - V_{\mathrm{lin}}|}{V_{\mathrm{det},\max} - V_{\mathrm{det},\min}} \times 100.
+\end{equation}
+Evaluada sobre las seis cargas sin saturación de la Tabla~\ref{tab:respuesta_cargas} ($22{,}8$ a
+$219{,}7~\Omega$, con $\Delta V_{\mathrm{FSO}} = 1398~\mathrm{mV}$), la sensibilidad estática es
+$S_{\mathrm{det}} = 7{,}14~\mathrm{mV}/\Omega$ con un coeficiente de determinación
+$R^2 = 0{,}9988$. El residuo máximo respecto de la recta de calibración es de $26{,}6~\mathrm{mV}$
+(en $102{,}3~\Omega$), lo que arroja una no linealidad $\mathrm{NL}_{\%} \approx 1{,}9~\%$, dentro
+del umbral de referencia del $3~\%$.
+
+La sensibilidad $S$ se obtuvo
 como la pendiente de la recta que relaciona la tensión a la salida del detector con la resistencia
 de carga, y la no linealidad $\mathrm{NL}$, como la máxima desviación entre las tensiones medidas y
 esa recta, referida al rango de salida. El error de calibración $\varepsilon_R$ compara la
@@ -2015,8 +2052,10 @@ dividiendo el valor pico a pico por $2\sqrt{2}$, lo que supone una forma de onda
 \end{table}
 
 El promedio de las cinco mediciones es de 335~$\mu$A pico a pico, un 4~\% por encima del valor
-nominal de 322~$\mu$A. La desviación estándar es de 7~$\mu$A, un 2~\% del promedio, y la diferencia
+nominal de 322~$\mu$A por lo tanto, $\varepsilon_I \approx 4{,}0~\%$.
+ La desviación estándar es de 7~$\mu$A, un 2~\% del promedio, y la diferencia
 entre la mayor y la menor corriente es de 15~$\mu$A, un 4,5~\% del promedio.
+
 
 Con las cargas de 99, 118 y 149~$\Omega$ la corriente es prácticamente la misma, 330~$\mu$A pico a
 pico, con diferencias menores al 0,2~\%. Es decir, un aumento de la carga del 50~\% no produce un
