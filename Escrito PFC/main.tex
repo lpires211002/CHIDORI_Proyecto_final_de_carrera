@@ -14,6 +14,7 @@
 \usepackage{csquotes}
 \usepackage[backend=bibtex,style=ieee]{biblatex}
 \usepackage{float}
+\usepackage{longtable}
 \usepackage{amsmath}
 \usepackage{tikz}
 \usepackage{placeins}
@@ -82,41 +83,87 @@
 
 \section*{Resumen}
 
-La incontinencia urinaria es una afección de alta prevalencia, especialmente en adultos mayores, y
-las estrategias de manejo más difundidas, como las micciones programadas, no consideran el estado
-real de llenado de la vejiga. La bioimpedancia eléctrica permite seguir ese llenado de forma no
-invasiva, ya que la orina acumulada modifica las propiedades eléctricas de la región abdominal. Este
-trabajo tuvo como objetivo rediseñar un prototipo previo de medición de bioimpedancia vesical para
-obtener un dispositivo portátil y de bajo costo, desarrollar una interfaz y una base de datos para
-el registro de las mediciones y realizar un estudio experimental con voluntarios que permitiera
-explorar la predicción del deseo miccional.
+La incontinencia urinaria afecta especialmente a los adultos mayores, y las estrategias de manejo
+disponibles no consideran el estado real de llenado de la vejiga. La bioimpedancia
+eléctrica es una estrategia que permitiría seguir ese llenado de forma no invasiva. Este trabajo tuvo como objetivo rediseñar
+un prototipo previo de medición de bioimpedancia vesical para obtener un equipo portátil, desarrollar
+una interfaz y una base de datos para el registro de las mediciones y explorar, en un estudio con
+voluntarios, la predicción del deseo miccional.
 
-Se diseñó una nueva placa que inyecta una corriente de 50~kHz mediante una fuente de Howland, mide
-la tensión con una configuración tetrapolar e incorpora filtrado de segundo orden a cada lado de la
-banda de interés, junto con una aplicación de escritorio que se comunica de forma inalámbrica con
-el equipo y almacena las sesiones en una base de datos. El equipo se caracterizó en banco con cargas
-resistivas y se utilizó en 40 sesiones de nueve voluntarios, con hidratación libre hasta la aparición
-del deseo miccional. Las señales se analizaron mediante métodos estadísticos y modelos de predicción
-generales y personalizados, evaluados con validación cruzada.
+Se diseñó una placa con una fuente de corriente de Howland a 50~kHz, medición tetrapolar y filtrado
+de segundo orden, junto con una aplicación de escritorio que se comunica de forma inalámbrica con el
+equipo. El sistema se evaluó mediante métricas de desempeño metrológico, estabilidad, confiabilidad
+y utilidad predictiva, en laboratorio con cargas resistivas y en 40 sesiones de nueve voluntarios.
 
-La fuente entrega una corriente prácticamente constante, de alrededor de 118~$\mu$A eficaces, que
-representa el 2,4~\% del límite de la norma IEC~60601-1, y la cadena de medición responde de forma
-lineal hasta 220~$\Omega$, con una no linealidad del 1,9~\%. La superficie de la placa se redujo un
-65~\% respecto del prototipo anterior. En las 31 sesiones aptas, la impedancia descendió en todos los
-participantes, con una caída mediana del 2,18~\% hasta el deseo miccional, de forma aproximadamente
-lineal y sin relación con el agua ingerida. La magnitud de la caída varió tanto entre sesiones de una
-misma persona como entre personas, mientras que su velocidad mostró cierta consistencia individual.
-La impedancia mejoró la predicción del tiempo restante en algunos participantes, pero en conjunto no
-predijo mejor que una estimación basada en la duración habitual del llenado. El sistema desarrollado
-constituye una plataforma de medición adecuada, cuyas próximas mejoras deberán orientarse a la
-configuración de los electrodos y al diseño experimental.
+El equipo cumplió los criterios evaluados con cargas resistivas: entrega una corriente de unos 118~$\mu$A
+eficaces, con una variación del 1,9~\% entre cargas, presenta una no linealidad del 1,9~\% y ocupa
+un 65~\% menos de superficie que el prototipo anterior. En las 31 sesiones aptas, la impedancia
+descendió en todos los participantes, con una caída mediana del 2,18~\% hasta el deseo miccional, y
+la velocidad del descenso mostró cierta consistencia individual. Combinada con el tiempo
+transcurrido, la impedancia redujo el error de la predicción en 4 de los 6 participantes evaluados,
+pero en conjunto no superó a una estimación basada en la duración habitual del llenado. Las próximas
+mejoras deberán orientarse a la configuración de los electrodos y al protocolo de medición.
 
 \vspace{0.5cm}
 \noindent\textbf{Palabras clave:} bioimpedancia eléctrica, incontinencia urinaria, llenado vesical,
 monitoreo no invasivo, fuente de Howland, predicción del deseo miccional.
 
 \clearpage
+\section*{Glosario de abreviaturas}
+
+{\linespread{1.0}\selectfont
+\begin{longtable}{@{}p{2.2cm}p{13.3cm}@{}}
+    ADC & Conversor analógico-digital \\
+    AM & Modulación en amplitud \\
+    API & Interfaz de programación de aplicaciones (\textit{Application Programming Interface}) \\
+    AUC & Área bajo la curva ROC (\textit{Area Under the Curve}) \\
+    BF & Parte aplicada de tipo cuerpo flotante (\textit{Body Floating}) \\
+    BH & Procedimiento de Benjamini--Hochberg \\
+    BIC & Criterio de información bayesiano (\textit{Bayesian Information Criterion}) \\
+    CF & Parte aplicada de tipo cardíaca flotante (\textit{Cardiac Floating}) \\
+    CSV & Valores separados por comas (\textit{Comma-Separated Values}) \\
+    CV & Coeficiente de variación \\
+    ECG & Electrocardiografía \\
+    EDA & Análisis exploratorio de datos (\textit{Exploratory Data Analysis}) \\
+    FES & Estimulación eléctrica funcional (\textit{Functional Electrical Stimulation}) \\
+    FN & Falsos negativos \\
+    FP & Falsos positivos \\
+    FS & Fondo de escala (\textit{Full Scale}) \\
+    HTTPS & Protocolo seguro de transferencia de hipertexto (\textit{Hypertext Transfer Protocol Secure}) \\
+    IC & Intervalo de confianza \\
+    ICC & Coeficiente de correlación intraclase (\textit{Intraclass Correlation Coefficient}) \\
+    IEC & Comisión Electrotécnica Internacional (\textit{International Electrotechnical Commission}) \\
+    IMC & Índice de masa corporal \\
+    IP & Protocolo de internet (\textit{Internet Protocol}) \\
+    IT & Integridad temporal \\
+    ITBA & Instituto Tecnológico de Buenos Aires \\
+    LSB & Bit menos significativo (\textit{Least Significant Bit}) \\
+    LTTB & \textit{Largest-Triangle-Three-Buckets}, algoritmo de reducción de curvas \\
+    MAD & Mediana de las desviaciones absolutas (\textit{Median Absolute Deviation}) \\
+    MAE & Error absoluto medio (\textit{Mean Absolute Error}) \\
+    MS & Cuadrado medio (\textit{Mean Square}) \\
+    MSE & Error cuadrático medio (\textit{Mean Squared Error}) \\
+    NIRS & Espectroscopía en el infrarrojo cercano (\textit{Near-Infrared Spectroscopy}) \\
+    NL & No linealidad \\
+    PCB & Placa de circuito impreso (\textit{Printed Circuit Board}) \\
+    REST & Transferencia de estado representacional (\textit{Representational State Transfer}) \\
+    RIC & Rango intercuartílico \\
+    RLS & Seguridad a nivel de fila (\textit{Row Level Security}) \\
+    ROC & Característica operativa del receptor (\textit{Receiver Operating Characteristic}) \\
+    SMD & Dispositivo de montaje superficial (\textit{Surface-Mount Device}) \\
+    SQL & Lenguaje de consulta estructurado (\textit{Structured Query Language}) \\
+    THT & Tecnología de montaje pasante (\textit{Through-Hole Technology}) \\
+    VP & Verdaderos positivos \\
+\end{longtable}
+}
+\addtocounter{table}{-1} % longtable incrementa el contador de tablas
+
+\clearpage
 \tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
 \clearpage
 
 \pagenumbering{arabic}
@@ -1026,7 +1073,7 @@ La tensión diferencial captada por los electrodos de medición ingresa al ampli
 instrumentación INA122U. En mediciones preliminares sobre el cuerpo se registraron aproximadamente
 50~mV pico a pico a su entrada y 260~mV pico a pico a su salida; este último valor se adopta como
 amplitud de referencia para el diseño de la cadena de acondicionamiento. Para la caracterización
-del circuito en banco se utiliza como carga una resistencia de 120~$\Omega$, que produce a la
+del circuito en laboratorio se utiliza como carga una resistencia de 120~$\Omega$, que produce a la
 salida del INA una amplitud del mismo orden en condiciones controladas y reproducibles. La salida del INA se acondiciona
 mediante seis etapas con amplificadores TL082 y TL084, antes de aplicarse al detector Schottky
 y al conversor analógico--digital.
@@ -1444,7 +1491,7 @@ mediante \textit{WebSocket} sobre un puerto dedicado, protocolo que permite mant
 bidireccional entre el microcontrolador y el navegador. El \textit{firmware} transmite periódicamente un mensaje
 con tres valores: la impedancia filtrada $Z$, la tensión pico a pico reconstruida a la salida del
 receptor y la tensión continua leída directamente en el pin del conversor, esta última incluida para
-poder contrastarla experimentalmente con un instrumento de banco. La interfaz, a su vez, envía comandos
+poder contrastarla experimentalmente con un instrumento de laboratorio. La interfaz, a su vez, envía comandos
 de texto que gobiernan el inicio y la detención de las mediciones y permiten consultar el estado del
 equipo (intensidad de señal, memoria disponible e impedancia vigente) sin interrumpir la adquisición en
 curso. Un mecanismo de \textit{heartbeat} cierra automáticamente las conexiones que dejan de responder,
@@ -1873,7 +1920,7 @@ Sección~\ref{sec:metodo_metricas}.
 
 Para validar el sistema de forma cuantitativa se definieron métricas para cada uno de los aspectos
 presentados en el marco teórico: el desempeño metrológico, la estabilidad y la confiabilidad, a los
-que se suma la utilidad predictiva de la señal. Las métricas se calculan a partir de los ensayos en banco 
+que se suma la utilidad predictiva de la señal. Las métricas se calculan a partir de los ensayos de laboratorio con cargas resistivas
 y de las mediciones en voluntarios descriptos en las secciones anteriores.
 
 Para cada métrica se fijó un criterio de aceptación. Cuando existe una referencia externa, como el
@@ -2021,7 +2068,7 @@ llenado informada en la literatura, del 27,5~\% en promedio \cite{li2019electrod
 corriente se mantiene dentro de ese margen en todo el intervalo ensayado, también lo hará ante los
 cambios de impedancia que produce el llenado.
 
-\paragraph{Deriva en banco.}
+\paragraph{Deriva con carga fija.}
 La estabilidad en el tiempo se evalúa con el equipo conectado a una resistencia fija de
 120~$\Omega$, del orden de la impedancia medida sobre el cuerpo, y
 registrando de forma continua durante al menos 2~h, la duración máxima de una sesión del protocolo.
@@ -2696,7 +2743,7 @@ excluyó del análisis. Por su parte,
 la mediana móvil de 60~s atenúa los picos breves asociados a micromovimientos sin alterar de manera
 apreciable la evolución lenta de la señal.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{figuras/EDA/02_ejemplos_preproceso.png}
     \caption{Preprocesamiento de cuatro sesiones representativas: (a) \texttt{P-004}~s9, sin
@@ -2735,7 +2782,7 @@ caída se frena en 17 de las 30 sesiones con datos suficientes y se acelera en l
 ($p=0{,}59$), y el modelo de dos rectas unidas por un quiebre, que mejora a la recta única en 22 de
 las 31 sesiones, indica una aceleración posterior al quiebre en 9 y un frenado en 13.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{figuras/EDA/03_curvas_por_sujeto.png}
     \caption{Evolución de la variación porcentual de impedancia respecto del basal ($\Delta Z$)
@@ -2744,7 +2791,7 @@ las 31 sesiones, indica una aceleración posterior al quiebre en 9 y un frenado 
     \label{fig:eda_curvas_sujeto}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{figuras/EDA/04_curva_tipica.png}
     \caption{Mediana y rango intercuartílico de $\Delta Z$ durante el llenado en las 31 sesiones
@@ -2983,7 +3030,7 @@ evalúan. La última columna indica la sección en la que se presenta y discute 
         \hline
         \multicolumn{5}{l}{\textit{Estabilidad}} \\
         Constancia de la corriente, $\mathrm{CV}_I$ & $\le 3~\%$ & 1,9~\% (cargas de 97 a 149~$\Omega$) & Sí & \ref{sec:verificacion_corriente} \\
-        Deriva en banco, $D$ & $\le 0{,}29~\%/\mathrm{h}$ (un décimo de la pendiente mediana del llenado) & Pendiente de medición & -- & -- \\
+        Deriva con carga fija, $D$ & $\le 0{,}29~\%/\mathrm{h}$ (un décimo de la pendiente mediana del llenado) & Pendiente de medición & -- & -- \\
         \hline
         \multicolumn{5}{l}{\textit{Confiabilidad}} \\
         Margen de seguridad, $\eta$ & $<100~\%$ de ambas referencias & 2,4~\% del límite IEC; 24~\% de la referencia de diseño & Sí & \ref{sec:verificacion_corriente} \\
@@ -2999,14 +3046,14 @@ evalúan. La última columna indica la sección en la que se presenta y discute 
     \end{tabular}
 \end{table}
 
-En cuanto al desempeño metrológico, el equipo cumple todos los criterios evaluados en banco: la
+En cuanto al desempeño metrológico, el equipo cumple todos los criterios evaluados con cargas resistivas: la
 fuente entrega una corriente cercana a la de diseño, la cadena responde de forma lineal y la
 impedancia se reconstruye con un error máximo del 3,6~\% en el intervalo abdominal. La resolución
 queda limitada por el ruido y no por el conversor, ya que el paso de cuantificación es unas diez
 veces menor que el ruido mediano. El ruido cumple el criterio en la mediana de las sesiones, pero no
 en la más ruidosa, en la que es solo unas tres veces menor que la caída mediana. En estabilidad, la
 corriente se mantiene constante frente a la carga, con un coeficiente de variación del 1,9~\%;
-\textcolor{red}{resta evaluar la deriva en banco, cuya medición está pendiente.}
+\textcolor{red}{resta evaluar la deriva con carga fija, cuya medición está pendiente.}
 
 En confiabilidad, la corriente máxima representa el 2,4~\% del límite normativo, la autonomía
 teórica supera ampliamente la duración de una sesión y el registro fue prácticamente continuo en
@@ -3031,7 +3078,7 @@ participantes.
 
 \subsection{Desempeño del sistema de medición}
 
-La caracterización en banco muestra que el rediseño cumple con los requisitos planteados para la
+La caracterización en laboratorio muestra que el rediseño cumple con los requisitos planteados para la
 cadena de medición. La fuente de Howland entrega una corriente prácticamente constante, de 330 a
 345~$\mu$A pico a pico, para cargas entre 23 y 271~$\Omega$, por lo que las variaciones de la carga no se
 trasladan a la medición. Su valor eficaz, de 117 a 122~$\mu$A, se encuentra muy por debajo del
@@ -3050,7 +3097,7 @@ o una colocación de electrodos que la aumente, podría quedar fuera del interva
 
 Las métricas de evaluación (Sección~\ref{sec:metricas_evaluacion}) permiten ubicar dónde se
 encuentran las limitaciones del sistema. Todas las métricas de desempeño metrológico y de
-estabilidad evaluadas en banco cumplen sus criterios, al igual que la seguridad eléctrica, la
+estabilidad evaluadas con cargas resistivas cumplen sus criterios, al igual que la seguridad eléctrica, la
 autonomía teórica y la continuidad del registro. Sobre el cuerpo, la resolución queda limitada por
 el ruido y no por el conversor, y ese ruido es, en la mediana de las sesiones, unas cuarenta veces
 menor que la caída típica a las ganas. Los criterios que no se cumplen son, en cambio, los asociados
@@ -3060,7 +3107,7 @@ la relación entre la señal medida y el llenado vesical.
 
 Esta evaluación tiene, sin embargo, tres salvedades. En primer lugar, el error de calibración se
 estimó con las mismas cargas utilizadas para ajustar la recta, por lo que su validación con un
-conjunto independiente de cargas sigue pendiente. En segundo lugar, la deriva en banco, que es la
+conjunto independiente de cargas sigue pendiente. En segundo lugar, la deriva con carga fija, que es la
 métrica que evalúa la estabilidad del equipo en el tiempo, todavía no se midió. Por último, uno de
 los objetivos del rediseño era reducir el nivel de ruido respecto del prototipo anterior. Sin embargo,
 dado que la implementación de la nueva placa tiene diferencias significativas con la anterior, 
@@ -3104,7 +3151,7 @@ durante la sesión, y su cola podría explicar una parte de la caída posterior 
 
 Con los datos disponibles no es posible separar ambos efectos, ya que no se registró una medición de
 control en una zona sin influencia de la vejiga ni una referencia independiente del volumen vesical.
-\textcolor{red}{La deriva en banco permitirá descartar al menos una tercera causa: si la impedancia
+\textcolor{red}{La medición de la deriva con carga fija permitirá descartar al menos una tercera causa: si la impedancia
 medida sobre una resistencia fija no varía en el tiempo, el descenso no puede atribuirse al equipo,
 y la pregunta queda reducida a la interfaz o al llenado.}
 
@@ -3116,6 +3163,14 @@ En consecuencia, una tendencia decreciente es fisiológicamente plausible, pero 
 una conversión universal entre ohms y mililitros, en coincidencia con las revisiones que señalan que
 la robustez de la bioimpedancia fuera de condiciones controladas sigue siendo un desafío
 \cite{li2013monitoring,palla2023review,noyori2022review}.
+
+Estos factores se reflejan también en la impedancia basal. Las medianas por participante variaron
+entre 131 y 178~$\Omega$ (Sección~\ref{sec:variabilidad}), una diferencia de cerca del 36~\% que
+puede atribuirse a la anatomía y a la composición corporal de cada persona, mientras que dentro de
+un mismo participante los valores fueron en general cercanos. Aun así, el basal no se repite exactamente entre sesiones, porque la
+posición de los electrodos, el estado de la piel y la hidratación de la persona cambian de un día a
+otro. Por este motivo, el valor absoluto de la impedancia no sirve como referencia común, ni entre
+personas ni entre sesiones, y la caída se expresó respecto del basal de cada sesión.
 
 \subsection{Implicancias para la predicción del deseo miccional}
 
@@ -3132,11 +3187,17 @@ final. Del mismo modo, el umbral de impedancia absoluta, en el que se basa el as
 calibración del basal, fue la variante con mayor error, debido al desplazamiento del basal entre
 sesiones.
 
-La velocidad del descenso, en cambio, mostró cierta consistencia dentro de cada persona: el
-$\mathrm{ICC}(1)$ de la pendiente fue de 0,46, con un intervalo que excluye el cero, frente a 0,17 de
-la caída. Esto sugiere que un modelo personalizado debería apoyarse en la velocidad con la que
-desciende la impedancia más que en el valor de caída alcanzado, aunque con nueve participantes esta
-estimación es imprecisa y no alcanza el nivel de reproducibilidad exigido.
+La velocidad del descenso, en cambio, mostró cierta consistencia dentro de cada persona. El
+$\mathrm{ICC}(1)$ indica qué parte de la variación total de una magnitud se debe a diferencias
+entre personas y no a diferencias entre sesiones de una misma persona. Para la pendiente fue de
+0,46: cerca de la mitad de su variación se explica por la persona, es decir, las sesiones de un
+mismo participante tienden a descender a una velocidad parecida. Su intervalo de confianza (0,09 a
+0,58) excluye el cero, por lo que esta consistencia no puede atribuirse al azar. Para la caída, en
+cambio, fue de 0,17: el valor alcanzado al momento de las ganas varía casi tanto entre sesiones de
+una misma persona como entre personas distintas. Esto sugiere que un modelo personalizado debería
+apoyarse en la velocidad con la que desciende la impedancia más que en el valor de caída alcanzado.
+Aun así, ninguna de las dos alcanza el valor de 0,75 exigido como criterio de reproducibilidad, y
+con nueve participantes la estimación es imprecisa.
 
 La impedancia sí aporta información en algunos participantes. Combinada con el tiempo transcurrido,
 redujo el error de la predicción en 4 de los 6 participantes evaluados, que son los que contaban
@@ -3163,8 +3224,21 @@ estén muy correlacionados y dificulta separar sus efectos. Por la misma razón,
 asociadas con la caída tras la corrección por comparaciones múltiples, la duración del llenado y el
 número de tomas, están relacionadas entre sí, y no es posible separar sus efectos.
 
-Tampoco se midió el volumen orinado ni el volumen vesical con una técnica de referencia, como la
-ecografía, y el deseo miccional, que se utilizó como punto final, es una referencia subjetiva.
+El protocolo de medición también tiene limitaciones que podrían ajustarse en trabajos futuros. Es
+difícil controlar las condiciones previas de cada participante, como la dieta, la hidratación y el
+consumo de cafeína en las horas anteriores, que modifican la producción de orina. La postura y los
+movimientos durante la sesión tampoco se controlaron de forma estricta. Además, el tiempo durante
+el cual se podía medir a cada participante era limitado, y en muchas sesiones probablemente no
+alcanzó para observar el efecto del agua ingerida sobre el llenado, ya que el líquido tarda en
+llegar a la vejiga como orina. Un protocolo con ingesta estandarizada, un período previo de
+condiciones controladas y sesiones más largas permitiría relacionar mejor la impedancia con lo
+ingerido.
+
+No se contó con un patrón de referencia (\textit{gold standard}) con el cual comparar o validar el
+equipo sobre el cuerpo; no se midió el volumen orinado ni el volumen vesical con una técnica de
+referencia, como la ecografía, y el deseo miccional, que se utilizó como punto final, es una
+referencia subjetiva del sujeto de prueba. Por lo tanto, no es posible afirmar que la caída de
+impedancia medida corresponda al llenado vesical y no a otros efectos.
 Todas las mediciones se realizaron con el participante sentado, por lo que no se evaluó
 el desempeño del sistema en otros escenarios de uso, como cambios de postura o actividad. Los
 participantes fueron, además, adultos jóvenes, de entre 23 y 25 años y sin incontinencia, mientras
@@ -3181,7 +3255,7 @@ permitirían cuantificar la deriva de la interfaz electrodo--piel.
 
 A partir de estos resultados se proponen varias líneas de trabajo:
 \begin{itemize}
-    \item \textbf{Separar el llenado de la deriva.} Completar la medición de la deriva en banco e
+    \item \textbf{Separar el llenado de la deriva.} Completar la medición de la deriva con carga fija e
     incorporar mediciones de control en una zona alejada de la vejiga, por ejemplo el muslo,
     permitiría cuantificar la deriva del equipo y de la interfaz y corregirla.
     \item \textbf{Aumentar la sensibilidad al llenado.} Conviene evaluar arreglos con mayor
@@ -3199,8 +3273,6 @@ A partir de estos resultados se proponen varias líneas de trabajo:
     \item \textbf{Ajustar la interfaz.} El indicador de llenado debería recalibrarse a partir de las
     caídas observadas, y la alarma, basarse en el modelo de predicción en línea en lugar de un
     umbral fijo de impedancia.
-    \item \textbf{Validar la calibración.} La recta de calibración debería verificarse con un
-    conjunto de cargas distinto del utilizado para ajustarla.
 \end{itemize}
 
 \section{Conclusiones}
@@ -3227,8 +3299,8 @@ ruido que llega al detector.
 superficial, el reemplazo del microcontrolador y la eliminación del regulador lineal redujeron la
 superficie de la placa en un 65~\%, y el diseño se completó con una carcasa que protege la placa y
 facilita su uso. El consumo, en cambio, se mantuvo en el orden de 0,1~A; la autonomía teórica pasó
-de unas 6 a unas 78~h por el uso de baterías recargables de mayor capacidad, que además eliminan la
-dependencia del margen de caída del regulador.
+de unas 6 a unas 78~h por el uso de baterías recargables de mayor capacidad, que además evitan el
+reemplazo periódico de las baterías.
 
 \paragraph{Interfaz y base de datos.} Ambos objetivos se cumplieron. Se desarrolló una aplicación de
 escritorio que se comunica de forma inalámbrica con el equipo, muestra la impedancia en tiempo real,
@@ -3240,9 +3312,9 @@ ampliarse en futuras etapas.
 
 \paragraph{Métricas de evaluación.} Se definieron métricas cuantitativas con criterios de
 aceptación justificados para el desempeño metrológico, la estabilidad, la confiabilidad y la
-utilidad predictiva del sistema. El equipo cumple todos los criterios evaluados en banco, mientras
+utilidad predictiva del sistema. El equipo cumple todos los criterios evaluados con cargas resistivas, mientras
 que los que no se cumplen corresponden a la reproducibilidad de la señal fisiológica y a su
-capacidad predictiva. La deriva en banco queda pendiente de medición.
+capacidad predictiva. \textcolor{red}{La deriva con carga fija queda pendiente de medición.}
 
 \paragraph{Estudio experimental y predicción.} La impedancia abdominal descendió durante el llenado
 en todos los participantes, con una caída mediana del 2,18~\% hasta el deseo miccional. Sin
@@ -3260,23 +3332,15 @@ pruebas en distintos escenarios de uso, planteadas entre los objetivos de máxim
 realizarse.
 
 \paragraph{Divulgación.} Los avances en el rediseño electrónico y los resultados preliminares del
-estudio experimental fueron presentados en modalidad póster en la \textit{2.\textsuperscript{a}
-Jornada de Tecnología y Salud} organizada por el Instituto Tecnológico de Buenos Aires (ITBA).
+estudio experimental fueron presentados en modalidad póster en la \textit{3.\textsuperscript{a}
+Jornada de Tecnología y Salud} organizada por el Instituto Tecnológico de Buenos Aires (ITBA)
+(Anexo~\ref{anexo:poster}).
 
 En conjunto, estos resultados indican que las mejoras necesarias se encuentran principalmente en el
 diseño del experimento y en la configuración de los electrodos, más que en la electrónica de
 medición. El sistema desarrollado, junto con la base de datos y las herramientas de análisis,
 constituye una plataforma adecuada para llevar adelante las evaluaciones propuestas.
 
-\paragraph{Recomendaciones para trabajos similares.} A partir de la experiencia de este proyecto, se
-recomienda a quienes encaren un trabajo similar definir la referencia contra la que se validará la
-señal, como el volumen orinado o una estimación ecográfica, antes de iniciar las mediciones, ya que
-sin ella no es posible interpretar la señal fisiológica. También conviene caracterizar en banco la
-deriva del equipo e incluir una medición de control desde el comienzo, mantener una única
-configuración de hardware durante toda la campaña de mediciones, para evitar conversiones entre
-placas, y asegurar el registro completo de las variables de cada sesión, ya que los datos faltantes
-reducen el tamaño efectivo de la muestra. Por último, versionar el código de análisis junto con los
-datos permite reproducir cada resultado a medida que el conjunto de datos crece.
 \newpage
 \printbibliography
 
@@ -3306,9 +3370,9 @@ y TL084 y los capacitores de desacoplamiento de 22~nF entre los rieles y la refe
 
 Este anexo reúne figuras complementarias de la Sección~\ref{sec:mediciones_voluntarios}.
 
-\begin{figure}[htbp]
+\begin{figure}[!ht]
     \centering
-    \includegraphics[width=0.8\textwidth]{figuras/EDA/01_faltantes.png}
+    \includegraphics[width=0.62\textwidth]{figuras/EDA/01_faltantes.png}
     \caption{Disponibilidad de las covariables en las 31 sesiones aptas. Entre paréntesis se indica
     la cantidad de sesiones con dato; la ingesta previa corresponde al registro de lo consumido en
     las horas anteriores, del que se obtuvo el consumo de cafeína.}
@@ -3370,6 +3434,23 @@ Este anexo reúne figuras complementarias de la Sección~\ref{sec:mediciones_vol
     ajustados, (b) gráfico cuantil--cuantil de los residuos y (c) caída observada frente a la
     ajustada, con la recta identidad. Los colores identifican al participante.}
     \label{fig:eda_diagnostico_m2}
+\end{figure}
+
+\FloatBarrier
+\clearpage
+\section{Presentación en la Jornada de Tecnología y Salud}
+\label{anexo:poster}
+
+Los avances del proyecto se presentaron en modalidad póster en la \textit{3.\textsuperscript{a}
+Jornada de Tecnología y Salud} del ITBA, en 2026. La Figura~\ref{fig:poster_jornada} muestra el
+póster expuesto junto con el prototipo.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figuras/poster_jornada.jpg}
+    \caption{Póster del proyecto presentado en la 3.\textsuperscript{a} Jornada de Tecnología y
+    Salud del ITBA, junto con el prototipo y la carcasa.}
+    \label{fig:poster_jornada}
 \end{figure}
 
 \end{document}
