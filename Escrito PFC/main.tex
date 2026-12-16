@@ -96,8 +96,8 @@ equipo. El sistema se evaluó mediante métricas de desempeño metrológico, est
 y utilidad predictiva, en laboratorio con cargas resistivas y en 40 sesiones de nueve voluntarios.
 
 El equipo cumplió los criterios evaluados con cargas resistivas: entrega una corriente de unos 118~$\mu$A
-eficaces, con una variación del 1,9~\% entre cargas, presenta una no linealidad del 1,9~\% y ocupa
-un 65~\% menos de superficie que el prototipo anterior. En las 31 sesiones aptas, la impedancia
+eficaces, con una variación del 1,9~\% entre cargas, presenta una no linealidad del 1,9~\%, una deriva de 0,04~\%/h sobre una carga fija
+y ocupa un 65~\% menos de superficie que el prototipo anterior. En las 31 sesiones aptas, la impedancia
 descendió en todos los participantes, con una caída mediana del 2,18~\% hasta el deseo miccional, y
 la velocidad del descenso mostró cierta consistencia individual. Combinada con el tiempo
 transcurrido, la impedancia redujo el error de la predicción en 4 de los 6 participantes evaluados,
@@ -2069,10 +2069,13 @@ corriente se mantiene dentro de ese margen en todo el intervalo ensayado, tambi�
 cambios de impedancia que produce el llenado.
 
 \paragraph{Deriva con carga fija.}
-La estabilidad en el tiempo se evalúa con el equipo conectado a una resistencia fija de
-120~$\Omega$, del orden de la impedancia medida sobre el cuerpo, y
-registrando de forma continua durante al menos 2~h, la duración máxima de una sesión del protocolo.
-Como la carga no cambia, cualquier tendencia en la impedancia medida corresponde al propio equipo.
+La estabilidad en el tiempo se evaluó con el equipo conectado a una carga resistiva fija de
+150~$\Omega$ nominales, formada por una resistencia de 100~$\Omega$ en serie con dos de
+100~$\Omega$ en paralelo, del orden de la impedancia basal medida sobre el cuerpo
+\textcolor{red}{(148,6~$\Omega$ medidos con el multímetro; valor a confirmar)}. Los cables de
+corriente y de tensión se conectaron directamente a la carga, sin electrodos, y se registró de forma
+continua durante al menos 1~h, con el equipo encendido al comienzo del registro para incluir su
+calentamiento. Como la carga no cambia, cualquier tendencia en la impedancia medida corresponde al propio equipo.
 La deriva se expresa en porcentaje de la impedancia por hora,
 \begin{equation}
     D = \frac{b_Z}{\bar{Z}}\times 100,
@@ -2082,7 +2085,11 @@ con el mismo procedimiento que la pendiente del llenado (Sección~\ref{sec:proce
 y $\bar{Z}$ es la impedancia media del registro. Una deriva del equipo se sumaría a la pendiente del
 llenado sin que fuera posible distinguirla, por lo que se exigió que sea al menos diez veces menor
 que la pendiente mediana del llenado, $|D|\le 0{,}1\,|m_{\mathrm{llenado}}|$, con el mismo criterio de
-relación señal--ruido adoptado para la resolución.
+relación señal--ruido adoptado para la resolución. Sobre el mismo registro se calcularon además, con
+las definiciones empleadas en las sesiones (Sección~\ref{sec:procesamiento_mediciones}), el
+asentamiento entre el primer minuto y el basal, el mayor cambio entre medianas de 60~s del registro
+y el ruido de corto plazo $\sigma_{\mathrm{r}}$. Estas magnitudes no tienen criterio de aceptación,
+pero permiten separar la contribución del equipo de la del cuerpo en las mediciones en voluntarios.
 
 \subsubsection{Confiabilidad}
 
@@ -2602,6 +2609,40 @@ cuerpo corresponden, según el ajuste de la Figura~\ref{fig:respuesta_cargas}a, 
 equivalente de aproximadamente 140~$\Omega$, que se encuentra dentro del intervalo lineal del
 equipo y lejos del límite de saturación.
 
+\subsection{Deriva con carga fija}
+\label{sec:deriva_carga_fija}
+
+El registro sobre la carga fija duró 68,8~min, con 15\,007 muestras y un único intervalo sin datos,
+de 2,5~s. La Figura~\ref{fig:deriva_carga_fija} muestra la variación porcentual de la impedancia
+respecto de la mediana del minuto que comienza a los 10~min, calculada igual que el basal de las
+sesiones. La pendiente, estimada con el mismo procedimiento que la del llenado, fue de
+$+0{,}04\%/\mathrm{h}$ (IC~95~\%: $+0{,}004$ a $+0{,}070\%/\mathrm{h}$): unas 70 veces menor que
+la pendiente mediana del llenado en voluntarios, de $-2{,}93\%/\mathrm{h}$, y de signo contrario
+(Sección~\ref{sec:mediciones_voluntarios}). Entre dos medianas de 60~s cualesquiera del registro,
+separadas entre 10 y 67~min, la impedancia no cambió más del 0,2~\%, alrededor de un décimo de la
+caída mediana a las ganas, del 2,18~\%. Las oscilaciones lentas que se observan, de hasta 0,15~\% y
+algunos minutos de duración (Figura~\ref{fig:deriva_carga_fija}b), no siguen una tendencia
+definida.
+
+Con el equipo encendido al comienzo del registro, la impedancia aumentó un 0,03~\% entre el primer
+minuto y el basal, mientras que en las mediciones sobre el cuerpo descendió en 27 de las 31
+sesiones, con una mediana del 1,02~\%. El equipo, por lo tanto, no presenta un transitorio de
+calentamiento que pueda confundirse con el asentamiento observado en voluntarios. Por último, el
+ruido de corto plazo sobre la carga fue de 0,018~$\Omega$ (0,012~\%), unas cuatro veces menor que
+la mediana de las sesiones, de 0,077~$\Omega$ (0,05~\%), por lo que la mayor parte del ruido medido
+sobre el cuerpo proviene del cuerpo y del contacto, y no de la electrónica.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/deriva_carga_fija.pdf}
+    \caption{Registro de 68,8~min sobre una carga fija de 150~$\Omega$ nominales. (a) Variación
+    porcentual de la impedancia respecto del basal ($\Delta Z$), en la misma escala que las sesiones
+    en voluntarios, junto con la recta de la pendiente mediana del llenado y su rango
+    intercuartílico. (b) Detalle de la misma curva: medianas de 10~s, mediana móvil de 60~s y recta
+    de la deriva estimada. La línea punteada vertical indica el comienzo del basal, a los 10~min.}
+    \label{fig:deriva_carga_fija}
+\end{figure}
+
 \subsection{Comparación con el prototipo anterior}
 \label{sec:comparacion_prototipo}
 
@@ -3030,7 +3071,7 @@ evalúan. La última columna indica la sección en la que se presenta y discute 
         \hline
         \multicolumn{5}{l}{\textit{Estabilidad}} \\
         Constancia de la corriente, $\mathrm{CV}_I$ & $\le 3~\%$ & 1,9~\% (cargas de 97 a 149~$\Omega$) & Sí & \ref{sec:verificacion_corriente} \\
-        Deriva con carga fija, $D$ & $\le 0{,}29~\%/\mathrm{h}$ (un décimo de la pendiente mediana del llenado) & Pendiente de medición & -- & -- \\
+        Deriva con carga fija, $D$ & $\le 0{,}29~\%/\mathrm{h}$ (un décimo de la pendiente mediana del llenado) & $+0{,}04~\%/\mathrm{h}$ (IC~95~\%: $+0{,}004$ a $+0{,}070$), en 68,8~min & Sí & \ref{sec:deriva_carga_fija} \\
         \hline
         \multicolumn{5}{l}{\textit{Confiabilidad}} \\
         Margen de seguridad, $\eta$ & $<100~\%$ de ambas referencias & 2,4~\% del límite IEC; 24~\% de la referencia de diseño & Sí & \ref{sec:verificacion_corriente} \\
@@ -3052,8 +3093,9 @@ impedancia se reconstruye con un error máximo del 3,6~\% en el intervalo abdomi
 queda limitada por el ruido y no por el conversor, ya que el paso de cuantificación es unas diez
 veces menor que el ruido mediano. El ruido cumple el criterio en la mediana de las sesiones, pero no
 en la más ruidosa, en la que es solo unas tres veces menor que la caída mediana. En estabilidad, la
-corriente se mantiene constante frente a la carga, con un coeficiente de variación del 1,9~\%;
-\textcolor{red}{resta evaluar la deriva con carga fija, cuya medición está pendiente.}
+corriente se mantiene constante frente a la carga, con un coeficiente de variación del 1,9~\%, y la
+deriva sobre una carga fija, de $+0{,}04\%/\mathrm{h}$, es unas 70 veces menor que la pendiente
+mediana del llenado.
 
 En confiabilidad, la corriente máxima representa el 2,4~\% del límite normativo, la autonomía
 teórica supera ampliamente la duración de una sesión y el registro fue prácticamente continuo en
@@ -3107,14 +3149,19 @@ la relación entre la señal medida y el llenado vesical.
 
 Esta evaluación tiene, sin embargo, tres salvedades. En primer lugar, el error de calibración se
 estimó con las mismas cargas utilizadas para ajustar la recta, por lo que su validación con un
-conjunto independiente de cargas sigue pendiente. En segundo lugar, la deriva con carga fija, que es la
-métrica que evalúa la estabilidad del equipo en el tiempo, todavía no se midió. Por último, uno de
+conjunto independiente de cargas sigue pendiente. En segundo lugar, la deriva se midió sobre una carga
+resistiva conectada directamente, sin electrodos, por lo que el ensayo no incluye la impedancia de
+contacto que la fuente encuentra sobre el cuerpo, en serie con el tejido, ni su variación durante la
+sesión. Por último, uno de
 los objetivos del rediseño era reducir el nivel de ruido respecto del prototipo anterior. Sin embargo,
 dado que la implementación de la nueva placa tiene diferencias significativas con la anterior, 
 en tanto al diseño y a la forma de tomar las mediciones, el ruido no puede compararse de forma directa. 
 La reducción se buscó a través del filtrado: la nueva cadena concentra
 su respuesta alrededor de la frecuencia de excitación y atenúa las componentes fuera de la banda
-con una pendiente de 40~dB por década, en lugar de 20, por lo que llega menos ruido al detector.
+con una pendiente de 40~dB por década, en lugar de 20, por lo que llega menos ruido al detector. Lo que sí puede compararse es el ruido
+de la placa actual sobre una carga fija con el medido sobre el cuerpo: el primero es unas cuatro
+veces menor (Sección~\ref{sec:deriva_carga_fija}), por lo que el ruido de las sesiones proviene
+principalmente del cuerpo y del contacto.
 
 \subsection{Comportamiento de la bioimpedancia durante el llenado}
 
@@ -3151,9 +3198,14 @@ durante la sesión, y su cola podría explicar una parte de la caída posterior 
 
 Con los datos disponibles no es posible separar ambos efectos, ya que no se registró una medición de
 control en una zona sin influencia de la vejiga ni una referencia independiente del volumen vesical.
-\textcolor{red}{La medición de la deriva con carga fija permitirá descartar al menos una tercera causa: si la impedancia
-medida sobre una resistencia fija no varía en el tiempo, el descenso no puede atribuirse al equipo,
-y la pregunta queda reducida a la interfaz o al llenado.}
+El ensayo sobre una carga fija permite, en cambio, descartar una tercera causa, la deriva del propio
+equipo: sobre la carga, la impedancia varió a razón de $+0{,}04\%/\mathrm{h}$, unas 70 veces menos
+que la pendiente mediana del llenado y en sentido contrario, y no cambió más del 0,2~\% en todo el
+registro (Sección~\ref{sec:deriva_carga_fija}). Además, con el equipo recién encendido no apareció
+ningún transitorio inicial, por lo que el asentamiento de los primeros minutos se origina en el
+contacto con la piel y no en el calentamiento de la electrónica. La pregunta queda reducida, por lo
+tanto, a la interfaz o al llenado, con la salvedad, señalada al discutir el desempeño del equipo, de
+que el ensayo se realizó sin electrodos.
 
 Además, la medición superficial no registra únicamente la vejiga, sino también la contribución
 eléctrica de la piel, la grasa, los músculos, otros órganos y los fluidos atravesados por la
@@ -3255,9 +3307,11 @@ permitirían cuantificar la deriva de la interfaz electrodo--piel.
 
 A partir de estos resultados se proponen varias líneas de trabajo:
 \begin{itemize}
-    \item \textbf{Separar el llenado de la deriva.} Completar la medición de la deriva con carga fija e
-    incorporar mediciones de control en una zona alejada de la vejiga, por ejemplo el muslo,
-    permitiría cuantificar la deriva del equipo y de la interfaz y corregirla.
+    \item \textbf{Separar el llenado de la deriva.} Descartada la deriva del equipo sobre una
+    carga fija, conviene repetir ese ensayo con una impedancia en serie con los electrodos de
+    corriente que represente el contacto con la piel, e incorporar mediciones de control en una zona
+    alejada de la vejiga, por ejemplo el muslo, que permitirían cuantificar la deriva de la interfaz
+    y corregirla.
     \item \textbf{Aumentar la sensibilidad al llenado.} Conviene evaluar arreglos con mayor
     separación entre los electrodos de medición, que aumenten la contribución de las estructuras
     profundas, manteniendo una colocación reproducible.
@@ -3314,7 +3368,8 @@ ampliarse en futuras etapas.
 aceptación justificados para el desempeño metrológico, la estabilidad, la confiabilidad y la
 utilidad predictiva del sistema. El equipo cumple todos los criterios evaluados con cargas resistivas, mientras
 que los que no se cumplen corresponden a la reproducibilidad de la señal fisiológica y a su
-capacidad predictiva. \textcolor{red}{La deriva con carga fija queda pendiente de medición.}
+capacidad predictiva. Sobre una carga fija, la deriva del equipo fue de $+0{,}04\%/\mathrm{h}$,
+unas 70 veces menor que la pendiente mediana del llenado.
 
 \paragraph{Estudio experimental y predicción.} La impedancia abdominal descendió durante el llenado
 en todos los participantes, con una caída mediana del 2,18~\% hasta el deseo miccional. Sin
@@ -3322,8 +3377,9 @@ embargo, la magnitud de esa caída varió tanto entre sesiones de una misma pers
 personas, y no se identificó un umbral, universal ni personal, que marque el deseo miccional. La
 velocidad del descenso mostró cierta consistencia dentro de cada persona, lo que la señala como la
 característica más prometedora para modelos personalizados. El descenso resultó prácticamente
-lineal y no se relacionó con el agua ingerida, por lo que no fue posible distinguir la contribución
-del llenado de una posible deriva de la interfaz electrodo--piel. El análisis mediante regresiones,
+lineal y no se relacionó con el agua ingerida. Como el equipo no deriva sobre una carga fija, ese
+descenso no se debe a la electrónica, pero no fue posible distinguir la contribución del llenado de
+una posible deriva de la interfaz electrodo--piel. El análisis mediante regresiones,
 modelos con efectos por participante y validación cruzada mostró que la impedancia reduce el error
 de la predicción del tiempo restante en algunos participantes, pero no supera de forma general a una
 estimación basada en la duración habitual del llenado de cada persona. Por lo tanto, el sistema en
