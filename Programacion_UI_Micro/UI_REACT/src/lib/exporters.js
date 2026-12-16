@@ -22,6 +22,17 @@ import { jsPDF } from 'jspdf';
 
 const ts = () => new Date().toISOString().slice(0, 10);
 
+/** Ningún export sale vacío: sin muestras, error en vez de un archivo con solo el encabezado. */
+export class ExportVacioError extends Error {
+  constructor() {
+    super('No hay muestras para exportar: el archivo saldría vacío.');
+    this.name = 'ExportVacioError';
+  }
+}
+function exigirMuestras(meas) {
+  if (!meas || meas.length === 0) throw new ExportVacioError();
+}
+
 function normMeasurements(rows) {
   return (rows || []).map((r) => ({
     t:    r.elapsed_time ?? r.x ?? 0,
@@ -153,6 +164,7 @@ export function exportPDF({
 } = {}) {
   const pdf = sanitizar(new jsPDF());
   const meas = normMeasurements(measurements);
+  exigirMuestras(meas);
   const evs  = normEvents(events);
   const coms = normComments(comments);
   let y = 22;
@@ -342,6 +354,7 @@ export function exportCSV({
   editada = false,      // agrega la columna `interpolado` (1 = punto rellenado)
 } = {}) {
   const meas = normMeasurements(measurements);
+  exigirMuestras(meas);
   const porMuestra = comentariosPorMuestra(meas, comments);
   const conComentarios = porMuestra.size > 0;
   let csv = 'tiempo_s,impedancia_ohm,tasa_ohm_min'
@@ -369,6 +382,7 @@ export function exportTXT({
   comments = null,
 } = {}) {
   const meas = normMeasurements(measurements);
+  exigirMuestras(meas);
   const evs  = normEvents(events);
   const coms = normComments(comments);
   const editada = meas.some((m) => m.interp) || version?.etiqueta === 'Editada';

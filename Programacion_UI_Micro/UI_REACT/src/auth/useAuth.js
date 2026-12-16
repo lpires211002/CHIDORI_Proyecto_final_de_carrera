@@ -1,5 +1,54 @@
 import { useCallback, useEffect, useState } from 'react';
-import { supabase, usernameToEmail } from '../supabaseClient';
+import { supabase, usernameToEmail, AUTH_LOCAL_DOMAIN } from '../supabaseClient';
+
+/**
+ * Errores de Supabase Auth → algo que un clínico entienda.
+ * Los textos originales están en inglés y algunos son de bajo nivel (cuando
+ * Supabase devuelve una página de error en vez de JSON sale "Unexpected
+ * token '<'…", que no dice nada).
+ */
+export function mensajeAuth(err, fallback = 'No se pudo completar la operación.') {
+  const m = String(err?.message || err || '');
+  const code = String(err?.code || '');
+  if (/unexpected token|not valid json|failed to fetch|networkerror|load failed|retryable/i.test(m)
+      || err?.name === 'AuthRetryableFetchError') {
+    return 'Supabase no está respondiendo (o no hay internet). Probá de nuevo en un minuto.';
+  }
+  if (/invalid login credentials/i.test(m)) return 'Usuario o contraseña incorrectos.';
+  if (/email not confirmed/i.test(m)) return 'El mail de esta cuenta todavía no está confirmado.';
+  if (/not authorized|email_address_not_authorized/i.test(m + code)) {
+    return 'Ese mail todavía no puede recibir códigos: por ahora Supabase solo manda mails a los miembros del equipo del proyecto. Falta configurar el envío de mails (SMTP).';
+  }
+  const espera = m.match(/after (\d+) seconds?/i);
+  if (espera) return `Esperá ${espera[1]} segundos antes de pedir otro código.`;
+  if (/rate limit|over_email_send_rate_limit|too many/i.test(m + code)) {
+    return 'Se mandaron demasiados mails en la última hora. Probá más tarde.';
+  }
+  if (/signups? not allowed|otp_disabled|user not found/i.test(m + code)) {
+    return 'No hay ninguna cuenta con ese mail.';
+  }
+  if (/expired|invalid.*token|token.*invalid|otp_expired/i.test(m + code)) {
+    return 'El código es incorrecto o ya venció. Pedí uno nuevo.';
+  }
+  if (/should be different|same_password/i.test(m + code)) {
+    return 'La contraseña nueva tiene que ser distinta de la anterior.';
+  }
+  if (/weak_password|at least 6|password should be/i.test(m + code)) {
+    return 'La contraseña tiene que tener al menos 6 caracteres.';
+  }
+  if (/already registered|user_already_exists/i.test(m + code)) return 'Ya existe una cuenta con ese usuario o mail.';
+  return m || fallback;
+}
+
+/** Mail real para recibir códigos, o el motivo por el que no sirve. */
+function mailParaCodigo(texto) {
+  const email = usernameToEmail(texto);
+  if (!email) return { error: 'Ingresá tu mail.' };
+  if (email.endsWith(`@${AUTH_LOCAL_DOMAIN}`)) {
+    return { error: 'Las cuentas con usuario no tienen un mail real donde recibir el código. Pedile a un administrador que te ponga una contraseña nueva.' };
+  }
+  return { email };
+}
 
 /**
  * Auth hook · expone session, profile (con role + is_approved) y acciones.
@@ -15,6 +64,9 @@ export default function useAuth() {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState(null);
+  // Entró con el código de "me olvidé la contraseña": tiene sesión, pero
+  // hasta elegir una contraseña nueva no pasa a la app.
+  const [recovery, setRecovery] = useState(false);
 
   /** Trae el profile del usuario actual desde la tabla `profiles` */
   const fetchProfile = useCallback(async (userId) => {
@@ -69,8 +121,10 @@ export default function useAuth() {
       setLoading(false);
     });
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, sess) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, sess) => {
       if (!mounted) return;
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true);
+      if (event === 'SIGNED_OUT') setRecovery(false);
       setSession(sess);
       if (sess?.user?.id) fetchProfile(sess.user.id);
       else setProfile(null);
@@ -92,9 +146,55 @@ export default function useAuth() {
     }
     const { error: err } = await supabase.auth.signInWithPassword({ email, password });
     if (err) {
-      setError(err.message || 'No se pudo iniciar sesión.');
+      setError(mensajeAuth(err, 'No se pudo iniciar sesión.'));
       return false;
     }
+    return true;
+  }, []);
+
+  /**
+   * Código de 6 dígitos al mail · para entrar sin contraseña o para
+   * recuperarla. Nunca crea cuentas: un mail sin cuenta da error.
+   *   tipo 'login'    → signInWithOtp
+   *   tipo 'recovery' → resetPasswordForEmail (la plantilla "Reset password"
+   *                     de Supabase tiene que mandar {{ .Token }})
+   */
+  const pedirCodigo = useCallback(async (texto, tipo = 'login') => {
+    setError(null);
+    const { email, error: e } = mailParaCodigo(texto);
+    if (e) { setError(e); return null; }
+    const { error: err } = tipo === 'recovery'
+      ? await supabase.auth.resetPasswordForEmail(email)
+      : await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+    if (err) { setError(mensajeAuth(err, 'No se pudo mandar el código.')); return null; }
+    return email;
+  }, []);
+
+  const verificarCodigo = useCallback(async (email, codigo, tipo = 'login') => {
+    setError(null);
+    const token = String(codigo || '').replace(/\D/g, '');
+    if (token.length < 6) { setError('El código tiene 6 dígitos.'); return false; }
+    // La marca va ANTES de verificar: la sesión nueva no tiene que mostrar
+    // la app ni un instante antes de elegir la contraseña.
+    if (tipo === 'recovery') setRecovery(true);
+    const { error: err } = await supabase.auth.verifyOtp({
+      email, token, type: tipo === 'recovery' ? 'recovery' : 'email',
+    });
+    if (err) {
+      if (tipo === 'recovery') setRecovery(false);
+      setError(mensajeAuth(err, 'No se pudo verificar el código.'));
+      return false;
+    }
+    return true;
+  }, []);
+
+  /** Contraseña nueva para el usuario con sesión (después del código de recuperación). */
+  const cambiarContrasena = useCallback(async (password) => {
+    setError(null);
+    if ((password || '').length < 6) { setError('La contraseña tiene que tener al menos 6 caracteres.'); return false; }
+    const { error: err } = await supabase.auth.updateUser({ password });
+    if (err) { setError(mensajeAuth(err, 'No se pudo cambiar la contraseña.')); return false; }
+    setRecovery(false);
     return true;
   }, []);
 
@@ -113,7 +213,7 @@ export default function useAuth() {
       options: { data: { display_name: displayName || username } },
     });
     if (err) {
-      setError(err.message || 'No se pudo crear la cuenta.');
+      setError(mensajeAuth(err, 'No se pudo crear la cuenta.'));
       return false;
     }
     // El trigger SQL crea automáticamente la fila en `profiles` con is_approved=false
@@ -123,6 +223,7 @@ export default function useAuth() {
   const signOut = useCallback(async () => {
     setError(null);
     await supabase.auth.signOut();
+    setRecovery(false);
     setProfile(null);
     setSession(null);
   }, []);
@@ -137,6 +238,7 @@ export default function useAuth() {
   let status = 'loading';
   if (!loading) {
     if (!session) status = 'anon';
+    else if (recovery) status = 'recovery';
     else if (!profile || profile.is_approved !== true) status = 'pending-approval';
     else status = 'ready';
   }
@@ -154,5 +256,8 @@ export default function useAuth() {
     signUp,
     signOut,
     refreshProfile,
+    pedirCodigo,
+    verificarCodigo,
+    cambiarContrasena,
   };
 }

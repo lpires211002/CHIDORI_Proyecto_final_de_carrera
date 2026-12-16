@@ -3824,3 +3824,22 @@ body:not(.light-theme) .button-primary:hover:not(:disabled) {
 @media (max-width: 760px) {
   .curve-editor .readout { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
+
+/* ──────────────────────────────────────────────────────────────────────
+ * LOGIN CON CÓDIGO (app 1.11.0)
+ * ───────────────────────────────────────────────────────────────────── */
+.auth-alt { font-size: var(--t-xs); }
+.auth-alt .link-button { font-size: var(--t-xs); }
+.field-hint .link-button { font-size: inherit; }
+.link-button:disabled { opacity: 0.5; cursor: default; text-decoration: none; }
+.code-input {
+  font-family: var(--font-data);
+  font-size: var(--t-xl);
+  letter-spacing: 0.35em;
+  text-align: center;
+  padding: 10px 12px;
+}
+
+/* Cambio de contraseña desde Cuentas */
+.pass-row { display: flex; gap: 8px; align-items: stretch; }
+.pass-row .input { flex: 1 1 auto; }

@@ -54,9 +54,30 @@ function idbDelete(localId) {
   }));
 }
 
-/** Encola una sesión medida offline para subirla más tarde. */
+/**
+ * Id de una sesión, generado en la app antes de subirla.
+ *
+ * Es lo que hace seguro reintentar: si un guardado se corta a la mitad (la
+ * sesión ya creada, las muestras no), el reintento encuentra ESA sesión y la
+ * completa, en vez de dejarla vacía y crear otra. Se genera una vez por
+ * medición y viaja con ella, también a la cola sin internet.
+ */
+export function nuevoIdSesion() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    return (c === 'x' ? r : ((r & 0x3) | 0x8)).toString(16);
+  });
+}
+
+/**
+ * Encola una sesión para subirla más tarde. Con `sessionId` la clave de la
+ * cola es ese id: guardar dos veces la misma medición sin internet la pisa
+ * en vez de encolarla dos veces (eran dos sesiones al subir).
+ */
 export async function queuePendingSession(payload) {
-  const localId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const localId = payload.sessionId
+    || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   await idbPut({ localId, queuedAt: Date.now(), ...payload });
   return localId;
 }
@@ -88,13 +109,39 @@ export async function contarSesionesPaciente(supabase, patientId) {
   return nube + cola;
 }
 
+/* Guardados en curso, por id de sesión: si el guardado en vivo y la cola
+ * intentan subir la misma medición a la vez, el segundo espera al primero en
+ * vez de borrar e insertar en paralelo. */
+const enCurso = new Map();
+
 /**
  * Commit de UNA sesión a Supabase: sessions → measurements (en chunks) →
  * session_events. Lanza si algo falla (p.ej. sin internet). Reutilizado por
  * el guardado en vivo y por el re-sync de la cola.
+ *
+ * Con `payload.sessionId` es idempotente: si esa sesión ya existe (un intento
+ * anterior la creó y se cortó, o subió y se perdió la respuesta), se borran
+ * sus muestras y eventos y se vuelven a subir completos. Nunca quedan una
+ * sesión vacía y su copia. Al final controla que en la base estén TODAS las
+ * muestras; si no, lanza, y el reintento las completa.
  */
 export async function commitSession(supabase, payload) {
-  const { userId, patientPayload, stats, measurements, events, calibration } = payload;
+  const sid = payload.sessionId;
+  if (sid && enCurso.has(sid)) return enCurso.get(sid);
+  const p = commitSessionUnaVez(supabase, payload).then(async (id) => {
+    // Si esta medición también esperaba en la cola, ya no hace falta
+    if (sid) { try { await idbDelete(sid); } catch { /* sin IndexedDB */ } }
+    return id;
+  });
+  if (sid) {
+    enCurso.set(sid, p);
+    p.catch(() => {}).finally(() => enCurso.delete(sid));
+  }
+  return p;
+}
+
+async function commitSessionUnaVez(supabase, payload) {
+  const { userId, patientPayload, stats, measurements, events, calibration, sessionId } = payload;
 
   const sessionRow = {
     user_id:           userId,
@@ -109,6 +156,29 @@ export async function commitSession(supabase, payload) {
     v_detector_firmware: calibration?.vdet ?? null,
   };
 
+  // ¿Un intento anterior ya creó esta sesión?
+  let existente = false;
+  if (sessionId) {
+    const { data: ya, error: qErr } = await supabase
+      .from('sessions').select('id').eq('id', sessionId).maybeSingle();
+    if (qErr) throw qErr;
+    existente = Boolean(ya);
+  }
+
+  if (existente) {
+    // Se completa la MISMA sesión: datos al día, muestras y eventos de cero
+    const { user_id: _u, k_cal_firmware: _k, v_detector_firmware: _v, ...cambios } = sessionRow;   // eslint-disable-line no-unused-vars
+    const { error: uErr } = await supabase.from('sessions').update(cambios).eq('id', sessionId);
+    if (uErr) throw uErr;
+    const { error: dmErr } = await supabase.from('measurements').delete().eq('session_id', sessionId);
+    if (dmErr) throw dmErr;
+    const { error: deErr } = await supabase.from('session_events').delete().eq('session_id', sessionId);
+    if (deErr) throw deErr;
+    await subirMuestrasYEventos(supabase, sessionId, measurements, events);
+    return sessionId;
+  }
+
+  if (sessionId) sessionRow.id = sessionId;
   let { data: newSession, error: sErr } = await supabase
     .from('sessions').insert(sessionRow).select().single();
 
@@ -126,7 +196,11 @@ export async function commitSession(supabase, payload) {
   if (sErr) throw sErr;
 
   const sId = newSession.id;
+  await subirMuestrasYEventos(supabase, sId, measurements, events);
+  return sId;
+}
 
+async function subirMuestrasYEventos(supabase, sId, measurements, events) {
   const CHUNK = 500;
   // Fallback: si la base todavia no corrio el PASO 4 de sql/calibracion.sql,
   // la columna voltage_v no existe y el insert falla. Preferimos guardar la
@@ -168,7 +242,12 @@ export async function commitSession(supabase, payload) {
     if (eErr) throw eErr;
   }
 
-  return sId;
+  // Control final: en la base tienen que estar todas las muestras
+  const { count, error: cErr } = await supabase
+    .from('measurements').select('id', { count: 'exact', head: true }).eq('session_id', sId);
+  if (!cErr && count != null && count !== measurements.length) {
+    throw new Error(`Subieron ${count} de ${measurements.length} muestras`);
+  }
 }
 
 /**
@@ -198,10 +277,17 @@ export async function flushPendingSessions(supabase) {
     let synced = 0;
     for (const item of list) {
       try {
-        const pid = item.patientPayload?.patient_id;
+        // Sesiones encoladas por versiones anteriores, sin id propio: se les
+        // da uno y se guarda, así sus reintentos también completan la misma.
+        let conId = item;
+        if (!item.sessionId) {
+          conId = { ...item, sessionId: nuevoIdSesion() };
+          try { await idbPut(conId); } catch { /* se reintenta igual */ }
+        }
+        const pid = conId.patientPayload?.patient_id;
         const arreglado = esLocal(pid)
-          ? { ...item, patientPayload: { ...item.patientPayload, patient_id: mapaPacientes[pid] ?? null } }
-          : item;
+          ? { ...conId, patientPayload: { ...conId.patientPayload, patient_id: mapaPacientes[pid] ?? null } }
+          : conId;
 
         // El paciente local todavía no subió: se deja la sesión para el
         // próximo intento en vez de guardarla sin atribuir.

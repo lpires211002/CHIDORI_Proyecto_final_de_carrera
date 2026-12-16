@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
-# Release de Chidori v1.10.0 · correr ESTE script en la terminal de la Mac.
+# Release de Chidori v1.11.0 · correr ESTE script en la terminal de la Mac.
 #
 #   cd ~/Desktop/TESIS/CHIDORI-Proyecto-final-de-carrera
-#   bash release_v1.10.0.sh
+#   bash release_v1.11.0.sh
 #
 # Hace, en orden:
-#   1. chequeo previo (sql/edicion_sesiones.sql corrido)
-#   2. versión 1.10.0, código de la app sin cambios sueltos y .env.local real
-#   3. tag v1.10.0 y push  → GitHub Actions compila el .exe y lo adjunta al
+#   1. chequeo previo (sql/cuentas_contrasenas.sql y plantillas de mail)
+#   2. versión 1.11.0, código de la app sin cambios sueltos y .env.local real
+#   3. tag v1.11.0 y push  → GitHub Actions compila el .exe y lo adjunta al
 #      release solo (~10 min)
 #   4. build del .dmg en la Mac
 #   5. si está `gh`, crea/actualiza el release y sube el .dmg
@@ -18,7 +18,7 @@
 
 set -euo pipefail
 
-VERSION="1.10.0"
+VERSION="1.11.0"
 TAG="v${VERSION}"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UI_DIR="${REPO_DIR}/Programacion_UI_Micro/UI_REACT"
@@ -33,13 +33,16 @@ echo
 cat <<'AVISO'
 ⚠  Antes de seguir, confirmá:
 
-   1. Corriste sql/edicion_sesiones.sql en Supabase. Al final muestra una
-      tabla con session_edits, measurements_edited, session_review y
-      session_comments, todas con rls = t y 1 política.
+   1. Corriste sql/cuentas_contrasenas.sql en Supabase (botón "Contraseña"
+      del panel). Si no, ese botón avisa que falta; el resto anda igual.
+   2. Para el código por mail: en Supabase → Authentication → Emails, las
+      plantillas "Magic link" y "Reset password" mandan {{ .Token }}
+      (ver "MD releases/RELEASE_v1.11.0.md"). Sin eso el mail llega con un
+      link y sin código.
 
 AVISO
-read -r -p "¿Corriste sql/edicion_sesiones.sql? [s/N] " ok
-[[ "$ok" =~ ^[sS]$ ]] || { echo "Cortado. Corrélo y volvé."; exit 1; }
+read -r -p "¿Listo lo de arriba? [s/N] " ok
+[[ "$ok" =~ ^[sS]$ ]] || { echo "Cortado. Hacelo y volvé."; exit 1; }
 if [ ! -f "$NOTES" ]; then
   echo "❌ No encuentro las notas del release: $NOTES"
   exit 1

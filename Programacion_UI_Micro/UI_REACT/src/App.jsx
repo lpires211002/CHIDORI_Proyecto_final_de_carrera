@@ -3,6 +3,7 @@ import useAuth             from './auth/useAuth';
 import AuthSplash          from './auth/AuthSplash';
 import LoginScreen         from './auth/LoginScreen';
 import PendingApproval     from './auth/PendingApproval';
+import NuevaContrasena     from './auth/NuevaContrasena';
 import AdminView           from './admin/AdminView';
 import Dashboard           from './Dashboard';
 import { withViewTransition } from './lib/viewTransition';
@@ -13,6 +14,7 @@ import { withViewTransition } from './lib/viewTransition';
  * Estados:
  *   loading            → AuthSplash
  *   anon               → LoginScreen
+ *   recovery           → NuevaContrasena (entró con el código de "me olvidé")
  *   pending-approval   → PendingApproval
  *   ready + clinician  → Dashboard
  *   ready + admin      → Dashboard | AdminView (toggle persistente)
@@ -24,6 +26,7 @@ export default function App() {
   const {
     status, session, profile, isAdmin, error, setError,
     signIn, signUp, signOut, refreshProfile,
+    pedirCodigo, verificarCodigo, cambiarContrasena,
   } = useAuth();
 
   // Modo activo del admin: 'panel' (AdminView) | 'dashboard' (medición)
@@ -49,6 +52,21 @@ export default function App() {
       <LoginScreen
         onSignIn={signIn}
         onSignUp={signUp}
+        onPedirCodigo={pedirCodigo}
+        onVerificarCodigo={verificarCodigo}
+        error={error}
+        setError={setError}
+      />
+    );
+  }
+
+  // Entró con el código de recuperación: primero la contraseña nueva
+  if (status === 'recovery') {
+    return (
+      <NuevaContrasena
+        email={session?.user?.email}
+        onCambiar={cambiarContrasena}
+        onSignOut={signOut}
         error={error}
         setError={setError}
       />

@@ -3,7 +3,7 @@ import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import {
   Shield, ShieldOff, LogOut, X, UserCheck, UserX, RefreshCw, Search, ChevronRight,
   Activity, Pencil, Trash2, Download, FileText, Table, FileType2, Save, Menu,
-  ChevronDown, PenLine, Eye, EyeOff,
+  ChevronDown, PenLine, Eye, EyeOff, KeyRound,
 } from 'lucide-react';
 import { supabase, emailToUsername } from '../supabaseClient';
 import ConfirmModal from '../components/ConfirmModal';
@@ -16,6 +16,7 @@ import CurveEditor from './CurveEditor';
 import DynamicFields from '../components/DynamicFields';
 import { fetchFields, coerceValues, updatePatient, patientLabel } from '../lib/patients';
 import { renderChartPNG } from '../lib/chartImage';
+import { mensajeAuth } from '../auth/useAuth';
 import {
   cargarEdicion, cargarRevision, cargarComentarios, guardarRevision, eventosDeEdicion,
   resumenesDeSesiones, AVISO_SQL,
@@ -71,6 +72,8 @@ export default function AdminView({ profile, onSignOut, onSwitchToDashboard }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   // Cambio de rol pendiente de confirmación: { account, nextRole } | null
   const [roleChange, setRoleChange] = useState(null);
+  // Cuenta a la que se le pone contraseña nueva | null
+  const [passAccount, setPassAccount] = useState(null);
 
   const loadAccounts = useCallback(async () => {
     setBusy(true); setError(null);
@@ -391,9 +394,17 @@ export default function AdminView({ profile, onSignOut, onSwitchToDashboard }) {
             onApprove={(id) => setApproval(id, true)}
             onRevoke={(id) => setApproval(id, false)}
             onRequestRoleChange={(account, nextRole) => setRoleChange({ account, nextRole })}
+            onSetPassword={(account) => setPassAccount(account)}
           />
         )}
       </main>
+
+      {passAccount && (
+        <ContrasenaModal
+          account={passAccount}
+          onClose={() => setPassAccount(null)}
+        />
+      )}
 
       <ConfirmModal
         open={Boolean(roleChange)}
@@ -439,7 +450,7 @@ export default function AdminView({ profile, onSignOut, onSwitchToDashboard }) {
 
 /* ──────────────────────────────────────────────────────────────────── */
 
-function AccountsPanel({ accounts, busy, selfId, onReload, onApprove, onRevoke, onRequestRoleChange }) {
+function AccountsPanel({ accounts, busy, selfId, onReload, onApprove, onRevoke, onRequestRoleChange, onSetPassword }) {
   const pending  = accounts.filter((a) => !a.is_approved);
   const approved = accounts.filter((a) => a.is_approved);
   const admins   = accounts.filter((a) => a.role === ROLE_ADMIN);
@@ -534,6 +545,15 @@ function AccountsPanel({ accounts, busy, selfId, onReload, onApprove, onRevoke, 
 
               {/* Acciones */}
               <div className="row" style={{ gap: 8, justifyContent: 'flex-end' }}>
+                <button
+                  type="button"
+                  className="button button-ghost button-sm"
+                  title="Ponerle una contraseña nueva a esta cuenta"
+                  onClick={() => onSetPassword(a)}
+                >
+                  <KeyRound size={13} />
+                  Contraseña
+                </button>
                 {/* Promover / quitar admin · solo cuentas aprobadas, nunca sobre uno mismo */}
                 {a.is_approved && !isSelf && (
                   isAdminAcc ? (
@@ -579,6 +599,118 @@ function AccountsPanel({ accounts, busy, selfId, onReload, onApprove, onRevoke, 
         })}
       </div>
     </section>
+  );
+}
+
+/**
+ * El admin le pone una contraseña nueva a una cuenta (sql/cuentas_contrasenas.sql).
+ * Sirve sobre todo para las cuentas de usuario (@chidori.local), que no
+ * tienen mail donde recibir el código de recuperación.
+ */
+function ContrasenaModal({ account, onClose }) {
+  const [pass, setPass] = useState('');
+  const [ver, setVer] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const [listo, setListo] = useState(false);
+  const nombre = account.display_name || emailToUsername(account.email);
+
+  const generar = () => {
+    // Sin caracteres que se confunden al dictarla (0/O, 1/l/I)
+    const abc = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    const r = new Uint32Array(10);
+    globalThis.crypto.getRandomValues(r);
+    setPass(Array.from(r, (x) => abc[x % abc.length]).join(''));
+    setVer(true);
+  };
+
+  const guardar = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    setError(null);
+    if (pass.length < 6) { setError('Mínimo 6 caracteres.'); return; }
+    setBusy(true);
+    try {
+      const { error: err } = await supabase.rpc('admin_set_password', { p_user: account.id, p_password: pass });
+      if (err) {
+        const falta = /admin_set_password|could not find the function|PGRST202/i.test(`${err.message} ${err.code}`);
+        throw new Error(falta
+          ? 'Falta correr sql/cuentas_contrasenas.sql en Supabase.'
+          : err.message);
+      }
+      setListo(true);
+    } catch (e2) {
+      setError(e2.message || 'No se pudo cambiar la contraseña.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="modal-veil" onClick={busy ? undefined : onClose}>
+      <div className="modal-card" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 460 }}>
+        <div className="modal-head">
+          <h3>Contraseña nueva · {nombre}</h3>
+          <button type="button" className="icon-button" onClick={onClose} aria-label="Cerrar" disabled={busy}>
+            <X size={16} />
+          </button>
+        </div>
+        <form className="modal-body stack-md" onSubmit={guardar}>
+          {listo ? (
+            <>
+              <div className="auth-feedback ok" role="status">
+                Listo. {nombre} ya puede entrar con la contraseña nueva.
+              </div>
+              <span className="field-hint">
+                Pasásela por un canal privado. Puede cambiarla después con “Me olvidé la contraseña”
+                si su cuenta tiene un mail real.
+              </span>
+              <div className="row" style={{ justifyContent: 'flex-end' }}>
+                <button type="button" className="button button-primary" onClick={onClose}>Cerrar</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <span className="field-hint">
+                Cuenta: <code>{account.email}</code>. La contraseña actual deja de valer; si ya tiene
+                la app abierta en alguna compu, sigue adentro hasta que cierre sesión.
+              </span>
+              <div className="field">
+                <label className="field-label" htmlFor="adm-pass">Contraseña nueva</label>
+                <div className="pass-row">
+                  <input
+                    id="adm-pass"
+                    className="input"
+                    type={ver ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    value={pass}
+                    onChange={(e) => setPass(e.target.value)}
+                    minLength={6}
+                    required
+                    autoFocus
+                  />
+                  <button type="button" className="icon-button" onClick={() => setVer((v) => !v)}
+                    title={ver ? 'Ocultar' : 'Mostrar'} aria-label={ver ? 'Ocultar contraseña' : 'Mostrar contraseña'}>
+                    {ver ? <EyeOff size={15} /> : <Eye size={15} />}
+                  </button>
+                </div>
+                <span className="field-hint">
+                  Mínimo 6 caracteres.{' '}
+                  <button type="button" className="link-button" onClick={generar}>Generar una</button>
+                </span>
+              </div>
+              {error && <div className="auth-feedback err" role="alert">{error}</div>}
+              <div className="row" style={{ justifyContent: 'flex-end', gap: 8 }}>
+                <button type="button" className="button button-ghost" onClick={onClose} disabled={busy}>Cancelar</button>
+                <button type="submit" className="button button-primary" disabled={busy}>
+                  <KeyRound size={14} /> {busy ? 'Guardando…' : 'Guardar contraseña'}
+                </button>
+              </div>
+            </>
+          )}
+        </form>
+      </div>
+    </div>
   );
 }
 
@@ -757,17 +889,39 @@ const hasLegacy = (s) => LEGACY_COLS.some(([k]) => s[k] !== null && s[k] !== und
  * `build()` tiene que devolver una consulta nueva en cada llamada: los query
  * builders de supabase-js se consumen al ejecutarse.
  */
-async function fetchAllRows(build, { page = 1000, max = 500000, onProgress } = {}) {
+async function fetchAllRows(build, { page = 1000, max = 500000, onProgress, intentos = 3 } = {}) {
   const out = [];
   for (let from = 0; from < max; from += page) {
-    const { data, error } = await build().range(from, from + page - 1);
-    if (error) throw error;
+    // Cada página se reintenta: un tropiezo de la red o de Supabase en la
+    // página 9 de 15 no tiene que tirar abajo toda la descarga. Un error de
+    // la consulta en sí (columna que no existe, permisos) no se reintenta.
+    let data;
+    for (let k = 1; ; k++) {
+      const r = await build().range(from, from + page - 1);
+      if (!r.error) { data = r.data; break; }
+      const definitivo = /^(42|PGRST1|PGRST2)/.test(String(r.error.code || ''));
+      if (definitivo || k >= intentos) throw r.error;
+      await new Promise((ok) => setTimeout(ok, 600 * k));
+    }
     if (!data || data.length === 0) break;
     out.push(...data);
     onProgress?.(out.length);
     if (data.length < page) break;   // última página
   }
   return out;
+}
+
+/** Cuántas muestras tiene la sesión según la base (null si no se pudo saber). */
+async function contarMuestras(sessionId) {
+  try {
+    const { count, error } = await supabase
+      .from('measurements')
+      .select('id', { count: 'exact', head: true })
+      .eq('session_id', sessionId);
+    return error ? null : count;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -795,7 +949,10 @@ function SessionDetailModal({ session, onClose, onSessionUpdated, onSessionDelet
   const [fields, setFields]             = useState([]);
   const [busy, setBusy]                 = useState(true);
   const [loaded, setLoaded]             = useState(0);      // progreso de descarga
+  const [esperadas, setEsperadas]       = useState(null);   // muestras según la base
   const [loadError, setLoadError]       = useState(null);
+  const [intento, setIntento]           = useState(0);      // "Reintentar" vuelve a cargar
+  const [avisoDescarga, setAvisoDescarga] = useState(null);
   const chartRef                        = useRef(null);
   const [mode, setMode]                 = useState('view'); // view | edit | curva
   const [saving, setSaving]             = useState(false);
@@ -861,7 +1018,9 @@ function SessionDetailModal({ session, onClose, onSessionUpdated, onSessionDelet
     (async () => {
       setBusy(true);
       setLoaded(0);
+      setEsperadas(null);
       setLoadError(null);
+      setAvisoDescarga(null);
 
       // Los eventos se piden con tipo y volumen; si la base todavía no tiene
       // esas columnas (sesiones anteriores al protocolo) se reintenta con el
@@ -913,6 +1072,8 @@ function SessionDetailModal({ session, onClose, onSessionUpdated, onSessionDelet
       };
 
       try {
+        const total = await contarMuestras(session.id);
+        if (!cancelled) setEsperadas(total);
         const [m, e, f] = await Promise.all([
           muestras(),
           eventos(),
@@ -920,18 +1081,24 @@ function SessionDetailModal({ session, onClose, onSessionUpdated, onSessionDelet
           cargarExtras(),
         ]);
         if (cancelled) return;
+        // Control de integridad: lo que llegó tiene que ser lo que hay en la
+        // base. Si no, no se muestra como si fuera la sesión entera.
+        if (total != null && m.length !== total) {
+          throw new Error(`Llegaron ${m.length.toLocaleString('es-AR')} de ${total.toLocaleString('es-AR')} muestras`);
+        }
         setMeasurements(m);
         setEvents(e);
         setFields(f || []);
       } catch (err) {
         if (cancelled) return;
-        setLoadError(err.message || 'No se pudieron cargar las mediciones.');
+        setMeasurements([]);
+        setLoadError(mensajeAuth(err, 'No se pudieron cargar las mediciones.'));
       } finally {
         if (!cancelled) setBusy(false);
       }
     })();
     return () => { cancelled = true; };
-  }, [session.id, cargarExtras]);
+  }, [session.id, cargarExtras, intento]);
 
   const fmt = (n, d = 2) => (n == null ? '—' : Number(n).toFixed(d));
 
@@ -1166,38 +1333,58 @@ function SessionDetailModal({ session, onClose, onSessionUpdated, onSessionDelet
 
   const descargar = (formato, v) => {
     setElegirVersion(null);
+    setAvisoDescarga(null);
     const d = datosVersion(v);
+    // Nunca un archivo vacío: si no hay muestras cargadas, se avisa y no se baja nada
+    if (!d.measurements || d.measurements.length === 0) {
+      setAvisoDescarga(busy
+        ? 'Todavía se están cargando las muestras: esperá a que aparezca la curva.'
+        : 'No hay muestras cargadas para descargar.');
+      return;
+    }
     const nombre = `chidori_${safeSlug()}${d.sufijo}`;
-    if (formato === 'pdf') {
-      exportPDF({
-        filename: `${nombre}.pdf`,
-        patient: buildPatient(d.events),
-        stats: d.stats,
-        measurements: d.measurements,
-        events: d.events,
-        calibration: calibracionDelReporte(session),
-        // El gráfico se re-rinde en paleta clara: el canvas de pantalla es
-        // transparente y de tema oscuro, ilegible sobre una hoja blanca.
-        chartImage: renderChartPNG({ measurements: d.measurements, events: d.events, comments: d.comments }),
-        version: d.version,
-        comments: d.comments,
-      });
-    } else if (formato === 'csv') {
-      exportCSV({ filename: `${nombre}.csv`, measurements: d.measurements, comments: d.comments, editada: d.editada });
-    } else {
-      exportTXT({
-        filename: `${nombre}.txt`,
-        patient: buildPatient(d.events),
-        stats: d.stats,
-        measurements: d.measurements,
-        events: d.events,
-        version: d.version,
-        comments: d.comments,
-      });
+    try {
+      if (formato === 'pdf') {
+        exportPDF({
+          filename: `${nombre}.pdf`,
+          patient: buildPatient(d.events),
+          stats: d.stats,
+          measurements: d.measurements,
+          events: d.events,
+          calibration: calibracionDelReporte(session),
+          // El gráfico se re-rinde en paleta clara: el canvas de pantalla es
+          // transparente y de tema oscuro, ilegible sobre una hoja blanca.
+          chartImage: renderChartPNG({ measurements: d.measurements, events: d.events, comments: d.comments }),
+          version: d.version,
+          comments: d.comments,
+        });
+      } else if (formato === 'csv') {
+        exportCSV({ filename: `${nombre}.csv`, measurements: d.measurements, comments: d.comments, editada: d.editada });
+      } else {
+        exportTXT({
+          filename: `${nombre}.txt`,
+          patient: buildPatient(d.events),
+          stats: d.stats,
+          measurements: d.measurements,
+          events: d.events,
+          version: d.version,
+          comments: d.comments,
+        });
+      }
+    } catch (err) {
+      setAvisoDescarga(err?.message || 'No se pudo generar el archivo.');
     }
   };
   // Con edición se pregunta cuál; sin edición se baja la única que hay
   const pedirDescarga = (formato) => (edicion ? setElegirVersion(formato) : descargar(formato, 'original'));
+
+  // Se descarga solo con la sesión entera en memoria (y la edición, si hay)
+  const motivoSinDescarga = busy || edicionInfo.cargando
+    ? `Cargando muestras${loaded > 0 ? ` · ${loaded.toLocaleString('es-AR')}${esperadas ? ` de ${esperadas.toLocaleString('es-AR')}` : ''}` : ''}…`
+    : loadError ? 'No se pudieron leer todas las muestras: tocá Reintentar'
+      : measurements.length === 0 ? 'Esta sesión no tiene muestras guardadas'
+        : null;
+  const puedeDescargar = motivoSinDescarga == null;
 
   const puedeEditarCurva = !busy && !edicionInfo.cargando && edicionInfo.disponible
     && !edicionInfo.error && !loadError && conVadc && measurements.length >= 2;
@@ -1290,7 +1477,8 @@ function SessionDetailModal({ session, onClose, onSessionUpdated, onSessionDelet
                     type="button"
                     className={`button button-ghost button-sm${elegirVersion === 'pdf' ? ' is-pressed' : ''}`}
                     onClick={() => pedirDescarga('pdf')}
-                    title="Descargar reporte PDF"
+                    disabled={!puedeDescargar}
+                    title={motivoSinDescarga || 'Descargar reporte PDF'}
                   >
                     <FileText size={13} /> PDF
                   </button>
@@ -1298,7 +1486,8 @@ function SessionDetailModal({ session, onClose, onSessionUpdated, onSessionDelet
                     type="button"
                     className={`button button-ghost button-sm${elegirVersion === 'csv' ? ' is-pressed' : ''}`}
                     onClick={() => pedirDescarga('csv')}
-                    title="Descargar datos (CSV)"
+                    disabled={!puedeDescargar}
+                    title={motivoSinDescarga || 'Descargar datos (CSV)'}
                   >
                     <Table size={13} /> CSV
                   </button>
@@ -1306,7 +1495,8 @@ function SessionDetailModal({ session, onClose, onSessionUpdated, onSessionDelet
                     type="button"
                     className={`button button-ghost button-sm${elegirVersion === 'txt' ? ' is-pressed' : ''}`}
                     onClick={() => pedirDescarga('txt')}
-                    title="Descargar texto plano"
+                    disabled={!puedeDescargar}
+                    title={motivoSinDescarga || 'Descargar texto plano'}
                   >
                     <FileType2 size={13} /> TXT
                   </button>
@@ -1358,9 +1548,21 @@ function SessionDetailModal({ session, onClose, onSessionUpdated, onSessionDelet
               <div className="auth-feedback err">{savingError}</div>
             )}
             {loadError && (
+              <div className="auth-feedback err" style={{ justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                <span>
+                  {loadError.replace(/\.\s*$/, '')}. No se muestran ni se descargan muestras hasta tenerlas todas.
+                </span>
+                <button type="button" className="button button-sm" onClick={() => setIntento((n) => n + 1)}>
+                  <RefreshCw size={13} /> Reintentar
+                </button>
+              </div>
+            )}
+            {avisoDescarga && !loadError && (
+              <div className="auth-feedback err">{avisoDescarga}</div>
+            )}
+            {!busy && !loadError && measurements.length === 0 && mode === 'view' && (
               <div className="auth-feedback err">
-                {loadError} · Se muestran {measurements.length.toLocaleString('es-AR')} muestras
-                de las descargadas hasta el corte.
+                Esta sesión no tiene muestras guardadas en la base: no hay nada para graficar ni descargar.
               </div>
             )}
             {edicionInfo.error && (
@@ -1439,6 +1641,7 @@ function SessionDetailModal({ session, onClose, onSessionUpdated, onSessionDelet
                   titulo={edicion ? 'Curva editada' : 'Curva de la sesión'}
                   busy={busy || edicionInfo.cargando}
                   loaded={loaded}
+                  esperadas={esperadas}
                   accesorio={edicion ? (
                     <button
                       type="button"

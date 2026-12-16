@@ -32,7 +32,7 @@ import usePendingSync    from './components/usePendingSync';
 import usePatientsPrefetch from './components/usePatientsPrefetch';
 
 import { supabase, emailToUsername } from './supabaseClient';
-import { commitSession, queuePendingSession, contarSesionesPaciente } from './lib/sessionSync';
+import { commitSession, queuePendingSession, contarSesionesPaciente, nuevoIdSesion } from './lib/sessionSync';
 import { conteoGuardado } from './lib/patients';
 import {
   trendAt, robustRate, sigmaFromResiduals, isArtifact, sessionStats, median,
@@ -194,6 +194,10 @@ export default function Dashboard({ session, profile, onSignOut, isAdmin = false
    * Esto evita guardar mediciones erróneas o sesiones de prueba.
    * ─────────────────────────────────────────────────────────────────── */
   const [persistedSessionId, setPersistedSessionId] = useState(null);
+  // Id de la sesión en la base, fijo para esta medición desde el primer
+  // intento de guardado: los reintentos (en vivo o desde la cola) completan
+  // la misma sesión en vez de crear otra.
+  const sessionUuidRef = useRef(null);
   const cloud = useCloudSync(supabase);
 
   /* ── Simulator ────────────────────────────────────────────────────── */
@@ -468,6 +472,9 @@ export default function Dashboard({ session, profile, onSignOut, isAdmin = false
         // los respaldos viejos no lo traen y se leen igual (queda undefined).
         events: (events || []).map((e) => [e.id, r3(e.time), r3(e.value), e.change == null ? null : r3(e.change), e.kind || 'mark', e.amount ?? null, e.lost ?? null]),
         lostSamples: lostTotalRef.current,
+        // Si ya se intentó guardar, el id viaja: al restaurar y guardar se
+        // completa esa sesión en vez de crear otra
+        sessionId: sessionUuidRef.current,
       };
       localStorage.setItem(SESSION_BACKUP_KEY, JSON.stringify(payload));
     } catch (err) {
@@ -497,6 +504,7 @@ export default function Dashboard({ session, profile, onSignOut, isAdmin = false
       ...(lost == null ? {} : { lost }),
     })));
     setEventCount(b.eventCount || 0);
+    sessionUuidRef.current = b.sessionId || null;
     lostTotalRef.current = b.lostSamples || 0;
     setLostSamples(b.lostSamples || 0);
     setInitialValue(b.initialValue ?? null);
@@ -1250,6 +1258,7 @@ export default function Dashboard({ session, profile, onSignOut, isAdmin = false
     setAlarmFired(false);
     setAlarmArmed(true);
     setPersistedSessionId(null);
+    sessionUuidRef.current = null;
     simulatedZRef.current = 150.0;
     setConfirmReset(false);
     setConfirmHome(false);
@@ -1348,7 +1357,9 @@ export default function Dashboard({ session, profile, onSignOut, isAdmin = false
       voltage_v:    p.v ?? null,   // crudo de A0 · requiere PASO 4 de sql/calibracion.sql
       rate:         rateData[i]?.y ?? 0,
     }));
+    if (!sessionUuidRef.current) sessionUuidRef.current = nuevoIdSesion();
     const payload = {
+      sessionId: sessionUuidRef.current,
       userId,
       patientPayload,
       stats: { initialZ: initialValue, finalZ, elapsedStr: elapsedTime, eventCount },
@@ -1371,7 +1382,7 @@ export default function Dashboard({ session, profile, onSignOut, isAdmin = false
       try {
         await queuePendingSession(payload);
         await pendingSync.refresh();
-        toast('Sin internet: la sesión quedó en cola y se subirá sola al reconectar.', 'info');
+        toast('No se pudo subir (sin internet o Supabase no responde): la sesión quedó en cola y se sube sola. Si volvés a guardar, se completa la misma.', 'info');
       } catch (qerr) {
         console.error('[queue pending]', qerr);
         toast('No se pudo guardar en la nube ni encolar. Exportá el CSV local como respaldo.', 'warn');

@@ -127,33 +127,48 @@ export default function ExportModal({
   };
 
   const handleExportPDF = () => {
-    exportPDF({
-      patient:      buildPatient(),
-      stats:        buildStats(),
-      measurements: buildMeasurements(),
-      events,
-      chartImage:   getChartImage(),
-      calibration,
-    });
+    try {
+      exportPDF({
+        patient:      buildPatient(),
+        stats:        buildStats(),
+        measurements: buildMeasurements(),
+        events,
+        chartImage:   getChartImage(),
+        calibration,
+      });
+    } catch (err) {
+      onShowAlert(err?.message || 'No se pudo generar el archivo', 'warn');
+      return;
+    }
     onShowAlert('Reporte PDF generado', 'success');
     fireCloudSave();
     onClose();
   };
 
   const handleExportCSV = () => {
-    exportCSV({ measurements: buildMeasurements() });
+    try {
+      exportCSV({ measurements: buildMeasurements() });
+    } catch (err) {
+      onShowAlert(err?.message || 'No se pudo generar el archivo', 'warn');
+      return;
+    }
     onShowAlert('Datos exportados en CSV', 'success');
     fireCloudSave();
     onClose();
   };
 
   const handleExportTXT = () => {
-    exportTXT({
-      patient:      buildPatient(),
-      stats:        buildStats(),
-      measurements: buildMeasurements(),
-      events,
-    });
+    try {
+      exportTXT({
+        patient:      buildPatient(),
+        stats:        buildStats(),
+        measurements: buildMeasurements(),
+        events,
+      });
+    } catch (err) {
+      onShowAlert(err?.message || 'No se pudo generar el archivo', 'warn');
+      return;
+    }
     onShowAlert('Archivo de texto generado', 'success');
     fireCloudSave();
     onClose();

@@ -35,7 +35,7 @@ const VACIO = [];
 
 const SessionChart = forwardRef(function SessionChart(
   {
-    measurements = VACIO, events = VACIO, height = 260, busy = false, loaded = 0,
+    measurements = VACIO, events = VACIO, height = 260, busy = false, loaded = 0, esperadas = null,
     comments = VACIO,          // comentarios anclados, en la base de tiempo de `measurements`
     fondo = null,           // curva original en gris detrás (sesión editada)
     titulo = 'Curva de la sesión',
@@ -111,7 +111,7 @@ const SessionChart = forwardRef(function SessionChart(
       <div className="surface surface-pad" style={{ marginBottom: 18 }}>
         <span className="section-label">Curva de la sesión</span>
         <span className="field-hint" style={{ display: 'block', marginTop: 6 }}>
-          Descargando muestras{loaded > 0 ? ` · ${n(loaded)}` : ''}…
+          Descargando muestras{loaded > 0 ? ` · ${n(loaded)}${esperadas ? ` de ${n(esperadas)}` : ''}` : ''}…
         </span>
       </div>
     );
