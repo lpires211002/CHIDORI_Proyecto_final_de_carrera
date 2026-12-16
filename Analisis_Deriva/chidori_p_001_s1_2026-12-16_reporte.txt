@@ -1,0 +1,49 @@
+==============================================================
+RESULTADOS DEL TEST DE DERIVA
+==============================================================
+Muestras: 15007   Duración: 4127 s (68.8 min)   Ts mediano: 0.27 s
+
+-- Estadística --
+Media:            148.0669 Ω
+Mediana:          148.0610 Ω
+Desvío estándar:  0.0666 Ω
+Mín / Máx:        147.8930 / 148.2780 Ω
+Pico a pico:      0.3850 Ω (0.260 % de la media)
+
+-- Exactitud --
+Error vs nominal (150 Ω): -1.9331 Ω (-1.289 %)
+Banda de tolerancia del componente: 142.50 – 157.50 Ω -> media DENTRO
+Error vs real (148.6 Ω):     -0.5331 Ω (-0.359 %)
+
+-- Deriva --
+Pendiente lineal:       +0.0749 Ω/h (+504 ppm/h)
+Deriva lineal total:    +0.0859 Ω en el test
+Desvío del residuo (ondulación no lineal): 0.0618 Ω
+Deriva máx. en ventana de 60 min (señal suavizada): 0.3691 Ω (2484 ppm)
+
+-- Ruido --
+Ruido muestra a muestra (estimado): 0.0021 Ω
+Desvío sin filtrar:                 0.0666 Ω
+Desvío con media móvil (N=15):     0.0660 Ω (pico a pico 0.3691 Ω)
+
+-- Desviación de Allan (τ [s] : σ [Ω]) --
+       0.3 : 0.0021
+       0.5 : 0.0038
+       0.8 : 0.0054
+       1.4 : 0.0081
+       2.2 : 0.0109
+       3.5 : 0.0132
+       5.4 : 0.0133
+       8.4 : 0.0148
+      13.2 : 0.0150
+      20.5 : 0.0172
+      31.6 : 0.0205
+      48.6 : 0.0233
+      75.1 : 0.0255
+     116.1 : 0.0266
+     179.0 : 0.0293
+     275.9 : 0.0291
+     425.8 : 0.0360
+     656.6 : 0.0407
+    1012.8 : 0.0498
+  (el mínimo indica el tiempo de promediado óptimo antes de que domine la deriva)
