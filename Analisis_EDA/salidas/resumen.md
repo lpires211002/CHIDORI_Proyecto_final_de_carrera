@@ -1,6 +1,6 @@
 # Chidori · EDA etapa III · inventario
 
-Extracción: 2026-12-11T13:29:46 · 40 sesiones · 9 sujetos · 472518 muestras
+Extracción: 2026-12-20T18:26:35 · 41 sesiones · 10 sujetos · 487525 muestras
 
 **Aptas para el EDA: 31 sesiones de 9 sujetos** (abdomen; los controles en otro sitio van aparte).
 
@@ -10,9 +10,9 @@ Extracción: 2026-12-11T13:29:46 · 40 sesiones · 9 sujetos · 472518 muestras
 
 | motivo | excluye | sesiones |
 |---|---|---|
+| sin_tomas_registradas | aviso | 10 |
 | cal_no_confirmada | aviso | 10 |
-| sin_tomas_registradas | aviso | 9 |
-| app:no_apta | sí | 8 |
+| app:no_apta | sí | 9 |
 | escalones | aviso | 3 |
 | fin_con_artefactos | aviso | 3 |
 | llenado_corto | aviso | 3 |
@@ -36,6 +36,7 @@ Origen probable: `commitSession` sube sesión, mediciones y eventos en pasos sep
 
 | sujeto | sesiones | aptas |
 |---|---|---|
+| P-001 | 1 | 0 |
 | P-002 | 5 | 4 |
 | P-003 | 9 | 7 |
 | P-004 | 7 | 5 |

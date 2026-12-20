@@ -95,14 +95,15 @@ de segundo orden, junto con una aplicación de escritorio que se comunica de for
 equipo. El sistema se evaluó mediante métricas de desempeño metrológico, estabilidad, confiabilidad
 y utilidad predictiva, en laboratorio con cargas resistivas y en 40 sesiones de nueve voluntarios.
 
-El equipo cumplió los criterios evaluados con cargas resistivas: entrega una corriente de unos 118~$\mu$A
-eficaces, con una variación del 1,9~\% entre cargas, presenta una no linealidad del 1,9~\%, una deriva de 0,04~\%/h sobre una carga fija
-y ocupa un 65~\% menos de superficie que el prototipo anterior. En las 31 sesiones aptas, la impedancia
-descendió en todos los participantes, con una caída mediana del 2,18~\% hasta el deseo miccional, y
-la velocidad del descenso mostró cierta consistencia individual. Combinada con el tiempo
-transcurrido, la impedancia redujo el error de la predicción en 4 de los 6 participantes evaluados,
-pero en conjunto no superó a una estimación basada en la duración habitual del llenado. Las próximas
-mejoras deberán orientarse a la configuración de los electrodos y al protocolo de medición.
+El equipo cumplió todos los criterios evaluados en laboratorio: ocupa un 65~\% menos de superficie
+que el prototipo anterior, su autonomía teórica es unas 13 veces mayor y la ganancia medida de la
+cadena difiere un 5~\% de la calculada, frente al 76~\% del prototipo anterior. En las sesiones con
+voluntarios, la impedancia descendió durante el llenado en todos los participantes. Combinada con el
+tiempo transcurrido, redujo el error de la predicción del deseo miccional en 4 de los 6 participantes
+evaluados, con una mejora de alrededor del 15~\% en los 2 en que fue distinguible de cero, aunque en
+conjunto no superó a una estimación basada en la duración habitual del llenado. Estos resultados
+sugieren que el método tiene potencial, pero se necesitan mejoras en la configuración de los
+electrodos y en el protocolo de medición, así como estudios con más participantes, para confirmarlo.
 
 \vspace{0.5cm}
 \noindent\textbf{Palabras clave:} bioimpedancia eléctrica, incontinencia urinaria, llenado vesical,
@@ -154,6 +155,119 @@ monitoreo no invasivo, fuente de Howland, predicción del deseo miccional.
     SQL & Lenguaje de consulta estructurado (\textit{Structured Query Language}) \\
     THT & Tecnología de montaje pasante (\textit{Through-Hole Technology}) \\
     VP & Verdaderos positivos \\
+\end{longtable}
+}
+\addtocounter{table}{-1} % longtable incrementa el contador de tablas
+
+\clearpage
+\section*{Glosario de símbolos}
+\label{sec:glosario_simbolos}
+
+Los símbolos se agrupan por tema y se indica entre corchetes su unidad cuando corresponde. Los
+subíndices $i$, $j$, $k$, $a$ y $b$ se usan como índices y su significado se aclara en cada
+ecuación. Salvo que se indique otra cosa, el tiempo $t$ se mide en minutos desde el basal.
+
+{\linespread{1.0}\selectfont
+\begin{longtable}{@{}p{3.0cm}p{12.5cm}@{}}
+    \multicolumn{2}{@{}l}{\textbf{Impedancia y señal medida}} \\[2pt]
+    $Z$, $|Z|$ & Impedancia y su módulo [$\Omega$] \\
+    $Z(t)$ & Impedancia medida en el instante $t$, tomada de la tendencia (mediana móvil de 60~s) [$\Omega$] \\
+    $\tilde{Z}_i$ & Tendencia de la impedancia en la muestra $i$ [$\Omega$] \\
+    $Z_0$ & Impedancia basal: mediana de la tendencia entre los 10 y 11~min del registro [$\Omega$] \\
+    $Z_f$ & Impedancia final: mediana entre 90 y 30~s antes de la marca \textit{M} o del fin del registro [$\Omega$] \\
+    $\Delta Z(t)$ & Variación porcentual de la impedancia respecto del basal, $100\,[Z(t)-Z_0]/Z_0$; negativa cuando la impedancia desciende [\%] \\
+    $C$ & Caída porcentual a las ganas, $100\,(Z_0-Z_f)/Z_0$; positiva cuando la impedancia desciende [\%] \\
+    $\tilde{C}$ & Mediana de $C$ en las sesiones aptas [\%] \\
+    $\delta_k(\theta)$ & Respuesta a la toma $k$: variación de $\Delta Z$ a $\theta$~min de la toma respecto de su mediana en los 2~min previos [puntos porcentuales] \\
+    $\theta$ & Tiempo relativo al instante de una toma de agua [min] \\
+    $Z_T$, $Z_B$ & Impedancia estimada con la configuración tetrapolar y bipolar [$\Omega$] \\
+    $Z_{\mathrm{tejido}}$ & Impedancia del tejido entre los electrodos [$\Omega$] \\
+    $Z_{c1}$, $Z_{c2}$ & Impedancias de contacto electrodo--piel [$\Omega$] \\
+    $Z_{\mathrm{basal}}$, $Z_{\mathrm{umbral}}$ & Impedancia basal y umbral de alarma fijados en el asistente de la interfaz [$\Omega$] \\[6pt]
+
+    \multicolumn{2}{@{}l}{\textbf{Tiempos y predicción del deseo miccional}} \\[2pt]
+    $t$ & Tiempo transcurrido desde el basal [min]; en el ajuste del asentamiento, desde el inicio del registro \\
+    $T$ & Duración registrada del llenado, entre el basal y la marca \textit{M} [min] \\
+    $\bar{T}$ & Duración media del llenado en las otras sesiones de la persona (reloj personal) [min] \\
+    $t_{\mathrm{r}}(t)$ & Tiempo restante hasta las ganas, $T-t$ [min] \\
+    $\hat{t}_{\mathrm{r}}(t)$ & Tiempo restante predicho por un modelo [min] \\
+    $\alpha_p$ & Intercepto propio del participante $p$ en la predicción en línea [min] \\
+    $\lambda_t$, $\lambda_Z$ & Coeficientes comunes de la predicción en línea para el tiempo transcurrido [min/min] y para $\Delta Z$ [min/\%] \\
+    \textit{A}, \textit{E}, \textit{M} & Marcas de la interfaz: toma de líquido, evento especial o reacomodo y deseo miccional \\[6pt]
+
+    \multicolumn{2}{@{}l}{\textbf{Tejido e interfaz electrodo--piel}} \\[2pt]
+    $\varepsilon'$, $\sigma'$ & Permitividad relativa y conductividad del tejido \\
+    $R_o$, $R_i$, $C_{in}$ & Resistencias extracelular e intracelular y capacidad de membrana del modelo de tejido [$\Omega$, F] \\
+    $E_{\mathrm{hc}}$ & Potencial de media celda del electrodo [V] \\
+    $R_{\mathrm{d}}$, $C_{\mathrm{d}}$ & Resistencia de transferencia de carga y capacidad de doble capa de la interfaz [$\Omega$, F] \\
+    $R_{\mathrm{s}}$ & Resistencia del gel o electrolito [$\Omega$] \\[6pt]
+
+    \multicolumn{2}{@{}l}{\textbf{Circuito de medición}} \\[2pt]
+    $v(t)$, $I_0$, $\omega_0$, $\phi$ & Tensión registrada, amplitud de la corriente, frecuencia angular de excitación y fase de la impedancia \\
+    $V_{\mathrm{med}}$, $I_{\mathrm{iny}}$ & Tensión medida y corriente inyectada en la medición tetrapolar [V, A] \\
+    $V_{\mathrm{in}}$, $I_{\mathrm{out}}$, $R_1$ & Tensión de entrada, corriente de salida y resistencia que fija la corriente en la fuente de Howland [V, A, $\Omega$] \\
+    $R_{\mathrm{in}}$, $R_f$, $C_f$ & Resistencia de entrada, resistencia y capacitor de realimentación de una etapa [$\Omega$, F] \\
+    $Z_f(s)$ & Impedancia de la red de realimentación [$\Omega$] \\
+    $H_i(s)$ & Función de transferencia de la etapa $i$ \\
+    $H_{\mathrm{ac}}(s)$ & Transferencia de la cadena posterior al amplificador de instrumentación, $\prod_i H_i(s)$ \\
+    $G$ & Ganancia de una etapa \\
+    $V_p$, $V_{\mathrm{pp}}$, $V_{\mathrm{rms}}$ & Amplitud de pico, de pico a pico y eficaz de una tensión [V] \\
+    $I_{\mathrm{pp}}$, $I_{\mathrm{rms}}$ & Corriente de pico a pico y eficaz [A] \\
+    $V_{\mathrm{det}}$ & Tensión continua a la salida del detector de pico [V] \\
+    $V_F$ & Caída directa del diodo del detector [V] \\[6pt]
+
+    \multicolumn{2}{@{}l}{\textbf{Métricas del equipo}} \\[2pt]
+    $I_{\mathrm{nom}}$, $\bar{I}_{\mathrm{med}}$, $s_I$ & Corriente nominal de diseño, promedio y desviación estándar de las corrientes medidas [A] \\
+    $\varepsilon_I$ & Error relativo de la corriente respecto del valor nominal [\%] \\
+    $\mathrm{CV}_I$ & Coeficiente de variación de la corriente entre cargas [\%] \\
+    $R_{\mathrm{carga}}$ & Resistencia de carga de prueba [$\Omega$] \\
+    $V_{\mathrm{det},k}$ & Tensión del detector con la carga $k$ [V] \\
+    $S_{\mathrm{det}}$, $b_{\mathrm{det}}$ & Pendiente [V/$\Omega$] y ordenada al origen [V] de la recta entre $V_{\mathrm{det}}$ y $R_{\mathrm{carga}}$ \\
+    $\hat{R}_k$, $\varepsilon_R$ & Resistencia estimada con la recta para la carga $k$ [$\Omega$] y su error relativo [\%] \\
+    $V_{\mathrm{lin}}$ & Tensión del detector predicha por el ajuste lineal [V] \\
+    $\mathrm{NL}_{\%}$ & No linealidad: máxima desviación respecto de $V_{\mathrm{lin}}$, referida al rango de salida [\%] \\
+    $G_k$, $\bar{G}$, $s_G$ & Ganancia entre la salida final y la del amplificador de instrumentación con la carga $k$, su promedio y desviación estándar \\
+    $\mathrm{CV}_G$ & Coeficiente de variación de la ganancia entre cargas [\%] \\
+    $V_{\mathrm{LSB}}$, $V_{\mathrm{FS}}$, $B$ & Paso de cuantificación, tensión de fondo de escala [V] y número de bits del conversor \\
+    $N_{\mathrm{prom}}$ & Cantidad de lecturas promediadas por muestra \\
+    $\Delta Z_q$ & Resolución por cuantificación expresada en impedancia [$\Omega$] \\
+    $r_i$ & Residuo de la muestra $i$ respecto de la tendencia, $Z_i-\tilde{Z}_i$ [$\Omega$] \\
+    $\mathrm{MAD}$ & Mediana de las desviaciones absolutas de los residuos respecto de su mediana (Ecuación~\ref{eq:mad}) [$\Omega$] \\
+    $\hat{\sigma}$, $\sigma_{\mathrm{r}}$ & Desvío estándar robusto de los residuos, $1{,}4826\cdot\mathrm{MAD}$ [$\Omega$] \\
+    $\sigma_{\mathrm{r},\%}$ & $\sigma_{\mathrm{r}}$ en porcentaje de $Z_0$ [\%] \\
+    $D$ & Deriva sobre carga fija, en porcentaje de la impedancia media por hora [\%/h] \\
+    $b_Z$, $\bar{Z}$ & Pendiente de la impedancia sobre carga fija [$\Omega$/h] e impedancia media del registro [$\Omega$] \\
+    $m_{\mathrm{llenado}}$ & Pendiente mediana del llenado [\%/h] \\
+    $\eta$ & Margen de seguridad: corriente eficaz máxima en porcentaje de la referencia [\%] \\
+    $I_{\mathrm{ef},\max}$, $I_{\mathrm{ref}}$ & Corriente eficaz máxima medida y corriente de referencia [A] \\
+    $T_{\mathrm{aut}}$, $C_{\mathrm{bat}}$, $I_{\mathrm{cons}}$ & Autonomía [h], capacidad de la batería [mAh] y consumo medio [mA] \\
+    $\mathrm{IT}$ & Integridad temporal del registro [\%] \\
+    $t_{\mathrm{perdido}}$, $t_{\mathrm{total}}$ & Tiempo sin recepción de datos y duración total del registro \\
+    $\mathrm{ICC}(1)$ & Coeficiente de correlación intraclase \\
+    $\mathrm{MS}_{\mathrm{B}}$, $\mathrm{MS}_{\mathrm{W}}$, $k_0$ & Cuadrados medios entre y dentro de participantes y número efectivo de sesiones por participante \\[6pt]
+
+    \multicolumn{2}{@{}l}{\textbf{Métricas de utilidad predictiva}} \\[2pt]
+    $\mathrm{MAE}$ & Error absoluto medio del tiempo restante predicho (Ecuación~\ref{eq:mae}) [min] \\
+    $\Delta\mathrm{MAE}_{\%}$ & Ganancia predictiva: reducción porcentual del MAE respecto del reloj personal [\%] \\
+    $\mathrm{AUC}_{10\,\mathrm{min}}$ & Área bajo la curva ROC al separar los últimos 10~min antes de las ganas del resto \\
+    $x_a^{+}$, $x_b^{-}$, $n_{+}$, $n_{-}$ & Valores y cantidad de minutos de los últimos 10~min y del resto \\
+    $\mathbf{1}(\cdot)$ & Función indicadora: vale 1 si se cumple la condición y 0 si no \\
+    VP, FP, FN & Sesiones con aviso a tiempo, con aviso temprano y sin aviso de la alarma simulada \\[6pt]
+
+    \multicolumn{2}{@{}l}{\textbf{Análisis de la señal y modelos poblacionales}} \\[2pt]
+    $c$, $A$, $\tau$ & Nivel final [\%], amplitud [\%] y constante de tiempo [min] del ajuste exponencial del asentamiento \\
+    $\beta_0$, $\beta_1$, $\beta_2$ & Coeficientes de la parábola ajustada al llenado; el signo de $\beta_2$ indica curvatura \\
+    $C_i$, $T_i$, $I_i$ & Caída a las ganas, duración registrada y tasa de ingesta de la sesión $i$ en el modelo principal [\%, min, 100~mL/h] \\
+    $\beta_T$, $\beta_I$, $\varepsilon_i$ & Coeficientes de duración y de tasa de ingesta, y residuo del modelo principal \\
+    $W_L(t)$ & Volumen estimado que llegó a la vejiga con retardo medio $L$ [L] \\
+    $V_k$, $t_k$ & Volumen [L] e instante [min] de la toma $k$ \\
+    $G_L(s)$ & Fracción de una toma que llegó a la vejiga al cabo de un tiempo $s$ \\
+    $L$, $m$ & Retardo medio [min] y forma de la gamma del modelo de rezago hídrico \\
+    $\alpha_s$, $\gamma_s$, $\gamma$ & Nivel propio de la sesión $s$ [\%] y pendiente de la deriva, propia o común [\%/h] \\
+    $\beta_W$ & Coeficiente del agua: cambio de $\Delta Z$ por litro llegado a la vejiga [\%/L] \\
+    $R^2$ & Coeficiente de determinación \\
+    $\rho$ & Coeficiente de correlación de Spearman \\
+    $p$, $q_{\mathrm{BH}}$ & Valor $p$ y valor ajustado por Benjamini--Hochberg \\
 \end{longtable}
 }
 \addtocounter{table}{-1} % longtable incrementa el contador de tablas
@@ -892,7 +1006,15 @@ se ajustan a partir de datos experimentales.
 El problema puede plantearse de distintas maneras según el uso previsto. En un enfoque de regresión,
 el modelo estima el volumen de orina, o una magnitud relacionada, a partir de la señal. Cuando no se
 dispone de una medición de referencia del volumen y el punto final es el deseo miccional, la
-magnitud natural a estimar es el tiempo restante hasta ese evento. En un enfoque de clasificación,
+magnitud natural a estimar es el tiempo restante hasta ese evento. Si $T$ es el instante del deseo
+miccional y $t$ el tiempo transcurrido desde un instante de referencia, el tiempo restante es
+$t_{\mathrm{r}}(t)=T-t$, y un modelo produce una estimación $\hat{t}_{\mathrm{r}}(t)$ a partir de
+la señal disponible hasta $t$. El error de esa estimación suele resumirse con el error
+absoluto medio sobre los $n$ instantes evaluados,
+\begin{equation}
+    \mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}\left|\hat{t}_{\mathrm{r}}(t_i)-t_{\mathrm{r}}(t_i)\right|.
+    \label{eq:mae}
+\end{equation} En un enfoque de clasificación,
 en cambio, el modelo decide si corresponde emitir un aviso, por ejemplo cuando estima que el deseo
 miccional se producirá en los minutos siguientes. Para una aplicación orientada a anticipar la
 micción, este segundo planteo puede resultar suficiente, ya que no requiere conocer el volumen
@@ -905,7 +1027,7 @@ de orina mediante regresión lineal a partir de las mediciones de un arreglo de 
 \cite{noyori2021device}, mientras que Dheman et al. combinaron la medición tetrapolar con algoritmos de
 aprendizaje automático para suprimir artefactos y estimar el volumen \cite{dheman2023bladder}. En
 ambos casos, los modelos se alimentan con variaciones de la impedancia más que con su valor absoluto.
-Expresar la señal respecto de un valor basal, por ejemplo como $\Delta Z/Z_0$, reduce la influencia de
+Expresar la señal respecto de un valor basal, por ejemplo como la variación relativa $[Z(t)-Z_0]/Z_0$, reduce la influencia de
 las diferencias entre sujetos y entre sesiones en la impedancia inicial.
 
 La variabilidad entre personas también plantea la elección entre un modelo general, ajustado con
@@ -1567,6 +1689,7 @@ la carcasa tiene salidas para los cables de inyección y adquisición de la señ
 \subsection{Interfaz de usuario, registro de sesiones y base de datos}
 
 \subsubsection{Interfaz de usuario}
+\label{sec:interfaz_usuario}
 Otra de las mejoras introducidas en esta versión es la nueva interfaz de usuario, que permite visualizar en tiempo real la curva de impedancia, junto con su tasa de cambio y la tensión medida por el microcontrolador, y registrar eventos de interés durante la medición. La interfaz está desarrollada con \textit{React} (JavaScript) y se comunica con el microcontrolador (mediante \textit{WebSocket}). Para ejecutarla como aplicación de escritorio se utiliza \textit{Electron}, un entorno que empaqueta el motor de navegación \textit{Chromium} junto con la aplicación y genera instaladores para Windows (\texttt{.exe}) y macOS (\texttt{.dmg}). Esta elección no responde solo a la portabilidad entre sistemas operativos: al cargarse desde el propio equipo y no desde un servidor, la aplicación puede abrir la conexión \textit{WebSocket} sin cifrar (\texttt{ws://}) con el microcontrolador, que los navegadores bloquean cuando la página se sirve por HTTPS, y funciona sin acceso a internet, condición habitual mientras la computadora está enlazada a la red WiFi que genera el equipo.
 
 \begin{figure}[htbp]
@@ -1602,7 +1725,7 @@ Cada evento queda asociado al instante y al valor de impedancia en que se regist
 \end{enumerate}
 A partir de ese momento, la alarma se activa cuando la impedancia desciende hasta el umbral registrado en el tercer paso. Si el participante cambia de postura o se reacomodan los electrodos y la impedancia de reposo se modifica, el basal puede actualizarse sin repetir el asistente, ya sea con la mediana de los últimos 60~s o ingresando un valor manualmente. Este basal es el que utiliza la interfaz durante la medición y no debe confundirse con la impedancia basal $Z_0$ empleada en el análisis posterior de las sesiones (Sección~\ref{sec:procesamiento_mediciones}).
 
-\paragraph{Indicador de llenado.} A partir de la caída de impedancia respecto del basal, expresada en dB, la interfaz presenta un indicador de llenado vesical. Su escala se basa en la hipótesis de trabajo de que el deseo miccional aparece con una caída de 1,5~dB, por lo que debe interpretarse como una estimación a validar y no como una medición de volumen. El valor de 1,5~dB surge del trabajo previo realizado con el prototipo anterior, en el que la caída media entre el inicio de la medición y el momento previo a la micción fue de 1,43~dB en diez mediciones sobre una misma persona \cite{informe_grupo2_2025}.
+\paragraph{Indicador de llenado.} A partir de la caída de impedancia respecto del basal, expresada en dB, la interfaz presenta un indicador de llenado vesical. Su escala toma como referencia una caída de 1,5~dB en el momento del deseo miccional, valor que surge del trabajo previo con el prototipo anterior (Sección~\ref{sec:comparacion_prototipo}), por lo que debe interpretarse como una referencia provisoria y no como una medición de volumen.
 
 \paragraph{Exportación.} Cada sesión puede exportarse como informe en PDF, con los datos del paciente, la curva de impedancia y la lista de eventos, o como archivo de datos (CSV) para su análisis posterior.
 
@@ -1659,20 +1782,22 @@ Para que los registros obtenidos en distintas sesiones y participantes sean comp
 mediciones se realizaron siguiendo un protocolo común. Este protocolo define la preparación del
 participante, la colocación de los electrodos, la postura durante el registro y la secuencia de
 ingesta de líquidos, junto con los criterios de finalización de cada sesión. Participaron
-nueve voluntarios adultos, con quienes se realizaron entre dos y nueve sesiones de medición por
-persona, con un total de 40 sesiones.
+nueve voluntarios adultos jóvenes y sanos, sin patologías urológicas ni renales conocidas, de entre 23 y 25 años (media $23{,}7\pm0{,}7$), cinco hombres y
+cuatro mujeres, con un índice de masa corporal de $22{,}8\pm3{,}2$~kg/m$^2$. Con ellos se realizaron
+entre dos y nueve sesiones de medición por persona, con un total de 40 sesiones.
 
 \paragraph{Preparación del participante.}
-Se solicitó a cada participante que asistiera con la zona púbica rasurada y, preferentemente,
-con la piel limpia. La presencia de vello y de residuos sobre la piel dificulta la adhesión de los
-electrodos y aumenta la impedancia de la interfaz electrodo--piel, lo que puede introducir
-variaciones en la tensión medida que no se relacionan con el llenado vesical.
+Se solicitó a cada participante que asistiera con la zona púbica rasurada y la piel limpia, ya que
+el vello y los residuos dificultan la adhesión de los electrodos y aumentan la impedancia de la
+interfaz electrodo--piel.
 
 \paragraph{Colocación de los electrodos.}
 El propio participante se colocó los electrodos, dispuestos de manera consecutiva y con una separación estandarizada
 de 1,5~cm entre los bordes de electrodos adyacentes. Los cuatro electrodos se alinearon horizontalmente a la
 altura del punto medio entre el ombligo y la sínfisis del pubis, en forma simétrica respecto de la
-línea media. Siguiendo la configuración tetrapolar, los electrodos de inyección de corriente
+línea media. Un integrante del equipo marcaba sobre la piel esa altura de referencia y el
+participante pegaba los electrodos a partir de la marca, guiado por el esquema de la
+Figura~\ref{fig:electrodos_posicion}. Siguiendo la configuración tetrapolar, los electrodos de inyección de corriente
 (I$+$ e I$-$) se ubicaron en los extremos y los de medición de tensión (V$+$ y V$-$) entre ellos,
 como se muestra en la Figura~\ref{fig:electrodos_posicion}.
 
@@ -1693,20 +1818,18 @@ que el propio participante coloque los electrodos de forma reproducible.
     \label{fig:electrodos_posicion}
 \end{figure}
 
-Antes de iniciar el registro se verificó que cada electrodo
-quedara bien adherido, con un contacto uniforme en toda su superficie y sin bordes despegados.
-Un contacto deficiente modifica la distribución de corriente bajo el electrodo y favorece la
-aparición de artefactos durante la sesión, especialmente ante movimientos del participante.
+Antes de iniciar el registro se verificó que cada electrodo quedara bien adherido y sin bordes
+despegados, para disminuir la aparición de artefactos, en particular de movimiento.
 
 \paragraph{Encuesta inicial.}
-Antes de la medición, cada participante respondió una encuesta sobre su ingesta habitual de
-líquidos y alimentos, y sobre la ingesta realizada durante el día de la sesión. Esta información se incorpora
-como variable contextual al registro de la sesión y permite considerar el estado de hidratación
-previo al interpretar la evolución de la impedancia.
+Antes de la medición, cada participante describió en texto libre los alimentos y bebidas que había
+consumido en las 24~h previas. Se trata de un autorreporte aproximado, sin cantidades medidas, que se
+incorpora al registro como variable contextual y se utilizó solo como referencia del estado de
+hidratación previo.
 
 \paragraph{Postura y condiciones iniciales.}
-Durante toda la medición, el participante permaneció sentado, en la misma postura de referencia
-para todas las sesiones, ya que los cambios de postura modifican la geometría abdominal y la
+Durante toda la medición, el participante permaneció sentado, en una postura de referencia común
+a todas las sesiones y a todos los participantes, ya que los cambios de postura modifican la geometría abdominal y la
 distribución de corriente. Antes de iniciar el registro, el participante orinó, de modo que la medición comenzara con la
 vejiga aproximadamente vacía.
 
@@ -1718,15 +1841,20 @@ La sesión se organizó en las siguientes etapas:
     toma al final de este intervalo, como se describe en la
     Sección~\ref{sec:procesamiento_mediciones}.
     \item \textbf{Ingesta de líquido.} Durante toda la sesión, el participante bebió agua
-    libremente, en la cantidad y en el momento que deseara.
+    libremente, en la cantidad y en el momento que deseara. Cada toma se midió con un vaso graduado.
     \item \textbf{Finalización.} La sesión finalizó cuando el participante manifestó un deseo fuerte
-    de orinar, que se registró en la interfaz con la marca de deseo miccional. No se midió el
+    de orinar, que se registró en la interfaz con la marca de deseo miccional (\textit{M}). No se midió el
     volumen orinado.
 \end{enumerate}
 
+Cada sesión corresponde así a un único llenado vesical, desde la micción previa al inicio del
+registro hasta el deseo miccional.
+
 Cada toma de líquido se marcó en la interfaz como un evento, junto con el volumen ingerido, de modo
-que quedara asociada al instante y al valor de impedancia correspondientes. Cualquier otra situación
-relevante, como un cambio de postura o un electrodo despegado, se registró como evento especial.
+que quedara asociada al instante y al valor de impedancia correspondientes. Cualquier otra situación que
+pudiera alterar el contacto, como un cambio de postura, un movimiento brusco o un electrodo que se
+despegaba y se volvía a presionar, se registró con la marca de evento especial (\textit{E}) de la
+interfaz, denominada en adelante marca de reacomodo.
 
 \paragraph{Mediciones repetidas.}
 Cada participante completó varias sesiones siguiendo el mismo protocolo, y en cada registro se dejó
@@ -1744,94 +1872,132 @@ versionado junto con el código, de modo que todo el procesamiento puede reprodu
 base de datos.
 
 \paragraph{Configuraciones de hardware y escala común.}
-Las mediciones en voluntarios se realizaron en paralelo con el desarrollo del hardware, por lo que
-no todas se adquirieron con la misma placa. Las sesiones registradas hasta el 26/10/2026 se midieron
-con una placa anterior (placa~1), en la que el 27/09/2026 se reemplazó la resistencia R9 de la etapa
-final de 2,2 a 1,2~k$\Omega$, lo que aumentó la ganancia de esa etapa en un factor de
-aproximadamente 1,85. A partir del 26/10/2026 se utilizó la placa caracterizada en las
-Secciones~\ref{sec:verificacion_corriente} a~\ref{sec:respuesta_cargas}. Para expresar todas las
-sesiones en una misma escala, la tensión leída por el conversor se convirtió a impedancia mediante la
-recta de calibración obtenida con cargas resistivas (Sección~\ref{sec:respuesta_cargas}), y las
-sesiones previas al cambio de R9 se corrigieron además por la relación de ganancias medida. Este
-procedimiento supone que el detector de ambas placas se comporta de la misma manera.
+Las mediciones en voluntarios se realizaron en paralelo con el desarrollo del hardware, con tres
+configuraciones distintas: 11 sesiones se midieron con una placa anterior en su versión original
+(configuración~A); 16, con esa misma placa tras reemplazar la resistencia R9 de la etapa final de 2,2
+a 1,2~k$\Omega$, lo que aumentó la ganancia de esa etapa en un factor de aproximadamente 1,85
+(configuración~B); y 13, con la placa caracterizada en las
+Secciones~\ref{sec:verificacion_corriente} a~\ref{sec:respuesta_cargas} (configuración~C). De las 31
+sesiones aptas, 6, 15 y 10 corresponden, respectivamente, a cada configuración. Para expresar todas
+las sesiones en una misma escala, la tensión leída por el conversor se convirtió a impedancia mediante
+la recta de calibración obtenida con cargas resistivas (Sección~\ref{sec:respuesta_cargas}), y las
+sesiones de la configuración~A se corrigieron además por la relación de ganancias medida.
 
 \paragraph{Criterios de inclusión.}
-Una sesión se consideró apta para el análisis si estaba asociada a un participante, contaba con
-mediciones suficientes y duraba al menos 10~min, condición necesaria para disponer de la impedancia
-basal. Se excluyeron además las copias duplicadas de una misma medición, originadas por reintentos
-en la carga de datos a la base, y las sesiones marcadas como no aptas durante la revisión manual en
-la aplicación. En esa revisión se excluyó también toda sesión con más de cinco escalones durante el
-llenado, ya que en ella la caída medida refleja principalmente cambios de contacto y no el llenado.
-Otras condiciones, como la presencia de pocos escalones o un llenado menor a 15~min, no excluyeron
-la sesión, pero se registraron como avisos. Estos avisos definen un criterio estricto,
-más restrictivo, que se utilizó para evaluar la sensibilidad de los resultados.
-
-\paragraph{Revisión de las sesiones.}
-Antes del análisis, las sesiones se revisaron en la aplicación, que permite editar una copia de la
-serie sin modificar el registro original, para interpolar los tramos con picos muy marcados,
-suavizar la señal y marcar eventos que no se habían registrado durante la medición.
+De las 39 sesiones distintas de la base, se consideraron aptas las que duraban al menos 10~min,
+condición necesaria para disponer de la impedancia basal, y superaban la revisión manual en la
+aplicación, que descartó 7 sesiones, entre ellas la única de menos de 10~min. Se excluyó además toda
+sesión con más de cinco escalones durante el llenado (definidos más adelante), ya que en ella la
+caída medida refleja principalmente cambios de contacto y no el llenado. Este umbral solo excluyó a
+\texttt{P-004}~s1, con 12 escalones: entre las sesiones aptas, 23 no presentaron escalones y las 8
+restantes, entre uno y tres. Quedaron así 31 sesiones aptas, de entre 2 y 7 por participante (media
+$3{,}4\pm1{,}7$), con una duración registrada del llenado de entre 9,0 y 87,6~min (mediana 48,6~min).
+Condiciones como un llenado menor a 15~min no excluyeron la sesión, pero se registraron como
+avisos; las 29 sesiones sin avisos forman un subconjunto estricto, que se utilizó para evaluar la
+sensibilidad de los resultados.
 
 \paragraph{Detección de artefactos y tendencia.}
-Sobre la serie de impedancia de cada sesión se calculó una tendencia mediante una mediana móvil
-centrada de 60~s. Una muestra se consideró artefacto cuando su diferencia con la tendencia superaba
-el mayor de dos valores: cinco veces la dispersión robusta de los residuos,
-$\sigma=1{,}4826\cdot\mathrm{MAD}$, o el 0,7~\% de la tendencia. Las muestras situadas a menos de
-2~s de un artefacto también se descartaron, y la tendencia se recalculó sin ellas. Si los últimos
-minutos del registro se apartaban más de un 10~\% del nivel previo, como ocurre al despegar los
-electrodos, ese tramo final se recortó.
+El análisis se realizó sobre la serie de cada sesión tal como quedó tras la revisión en la
+aplicación, que permite interpolar los tramos con picos muy marcados y corregir los eventos sin
+modificar el registro original. Sobre esa serie se calculó una tendencia mediante una mediana móvil
+centrada de 60~s, es decir, en cada instante se tomó la mediana de las muestras comprendidas entre
+30~s antes y 30~s después. Una muestra se consideró artefacto cuando su diferencia con la tendencia
+superaba el mayor de dos umbrales. El primero es cinco veces el desvío estándar de los residuos
+$r_i$, estimado de forma robusta como
+\begin{equation}
+    \hat{\sigma}=1{,}4826\cdot\mathrm{MAD},\qquad
+    \mathrm{MAD}=\operatorname{mediana}_i\bigl(\lvert r_i-\operatorname{mediana}_j(r_j)\rvert\bigr),
+    \label{eq:mad}
+\end{equation}
+donde la constante 1,4826 hace que $\hat{\sigma}$ coincida con el desvío estándar cuando los
+residuos tienen distribución normal \cite{leys2013detecting}. El segundo es un piso relativo del
+0,7~\% de la tendencia, que evita marcar como artefacto el ruido de las sesiones con muy poca
+dispersión y no depende de la escala de cada configuración. En las 31 sesiones aptas, $5\hat{\sigma}$
+resultó siempre menor que ese piso (mediana del 0,025~\% de $Z_0$), por lo que el umbral efectivo fue
+el 0,7~\%, unas siete veces mayor que el cambio mediano que produce el llenado en 2~min. Las muestras
+situadas a menos de 2~s de un artefacto también se descartaron, y la tendencia se recalculó sin
+ellas. La Figura~\ref{fig:eda_preproceso} (Anexo~\ref{anexo:participantes}) muestra el resultado de
+este procesamiento en cuatro sesiones representativas.
 
 A continuación, cada sesión se llevó a una grilla temporal uniforme de 10~s, tomando en cada
-intervalo la mediana de las muestras sin artefactos. Se denominó escalón a todo salto de la
-tendencia mayor que el 1~\% de la impedancia basal entre los instantes $t-60$~s y $t+60$~s. Este
-umbral es mucho mayor que el cambio que produce el llenado en ese intervalo, por lo que los escalones
-identifican cambios bruscos de contacto o de postura.
+intervalo la mediana de las muestras sin artefactos. A diferencia de un artefacto, que es una
+muestra aislada que se aparta de la tendencia, un escalón es un cambio sostenido del nivel de la
+propia tendencia: se denominó así a todo salto de la tendencia mayor que el 1~\% de $Z_0$ entre los
+instantes $t-60$~s y $t+60$~s. Según la pendiente de cada sesión apta, en esos 2~min el llenado
+produce un cambio mediano del 0,10~\% y como máximo del 0,38~\%, por lo que los escalones
+identifican cambios bruscos de contacto o de postura y no el llenado.
 
 \paragraph{Impedancia basal, final y variables de desenlace.}
-La impedancia basal $Z_0$ se definió como la mediana del minuto que comienza a los 10~min del
+La impedancia basal $Z_0$ se definió como la mediana de la tendencia entre los 10 y los 11~min del
 inicio del registro. Se eligió este instante, y no el comienzo de la sesión, para excluir el
 asentamiento inicial del contacto electrodo--piel, cuya magnitud se presenta en la
-Sección~\ref{sec:mediciones_voluntarios}. El final del llenado se fijó en la marca de deseo
-miccional (\textit{M}) o, en su ausencia, en el final del registro, y la impedancia final $Z_f$ se
+Sección~\ref{sec:mediciones_voluntarios}. El final del llenado se fijó en la marca \textit{M} o, en su ausencia, en el final del registro, y la impedancia final $Z_f$ se
 calculó como la mediana entre 90 y 30~s antes de ese instante, para excluir el movimiento del
 participante al incorporarse. A partir de estos valores se definieron:
 \begin{itemize}
     \item la variación porcentual respecto del basal, $\Delta Z(t)=100\,[Z(t)-Z_0]/Z_0$;
-    \item la caída porcentual a las ganas, $100\,(Z_0-Z_f)/Z_0$, positiva cuando la impedancia
+    \item la caída porcentual a las ganas, $C=100\,(Z_0-Z_f)/Z_0$, positiva cuando la impedancia
     disminuye;
     \item la pendiente del llenado, estimada en $\%$/h mediante el estimador robusto de
-    Theil--Sen sobre medianas de 30~s;
-    \item la duración del llenado, entre el basal y la marca de deseo miccional;
+    Theil--Sen \cite{theil1950rank,sen1968estimates} sobre medianas de 30~s;
+    \item la duración registrada del llenado, $T$, entre el basal y la marca \textit{M}. Como el
+    registro comenzó menos de 5~min después de la micción previa y el basal se toma a los 10~min,
+    el llenado real es entre 10 y 15~min más largo; la duración registrada se utiliza como medida
+    relativa, comparable entre sesiones porque esa diferencia es similar en todas ellas;
+    \item el tiempo transcurrido desde el basal, $t$, y el tiempo restante hasta las ganas,
+    $t_{\mathrm{r}}(t)=T-t$ (Sección~\ref{sec:modelos_predictivos}), ambos en minutos;
     \item el asentamiento, como la variación de la impedancia antes del basal.
 \end{itemize}
 
 \paragraph{Análisis de la señal.}
 La consistencia del descenso se evaluó con una prueba de signos unilateral sobre la mediana de cada
-participante, de modo que la unidad de análisis fuera la persona y no la sesión.
+participante, de modo que la unidad de análisis fuera la persona y no la sesión: las sesiones de un
+mismo participante no son independientes, y tratarlas como tales sobrestimaría la evidencia. Con la
+sesión como unidad la conclusión no cambia, ya que la impedancia descendió en 30 de las 31 sesiones,
+pero el valor $p$ resulta artificialmente menor.
 
 Tras la colocación de los electrodos, la impedancia de contacto disminuye a medida que el gel
 hidrata la capa córnea de la piel, hasta alcanzar un valor estable \cite{grimnes2015bioimpedance}.
 Este transitorio inicial se aproximó con una función exponencial de primer orden,
-$\Delta Z(t)=c+A\,e^{-t/\tau}$, ajustada sobre los primeros 15~min de cada registro, donde $A$ es la
+$\Delta Z(t)=c+A\,e^{-t/\tau}$, ajustada por mínimos cuadrados sobre los primeros 15~min de cada registro, donde $A$ es la
 amplitud del transitorio, $\tau$ su constante de tiempo y $c$ el nivel al que tiende. El ajuste se
 consideró satisfactorio cuando su coeficiente de determinación superaba en más de 0,05 al de una
 recta ajustada sobre el mismo intervalo; en caso contrario, el tramo inicial no presenta la forma de
-un transitorio y $\tau$ no se estimó. Con los parámetros obtenidos se calculó la cola remanente del
+un transitorio y $\tau$ no se estimó (Figuras~\ref{fig:eda_ajuste_asentamiento}
+y~\ref{fig:eda_asentamiento}). Con los parámetros obtenidos se calculó la cola remanente del
 asentamiento, es decir, la parte del transitorio que continúa decayendo entre el basal y la marca de
 deseo miccional.
 
-La forma de la curva durante el llenado se evaluó de dos maneras. En primer lugar, se ajustó una
-parábola $\Delta Z(t)=a+b\,t+c\,t^2$ sobre cada sesión: un coeficiente $c<0$ indica que la caída se
-acelera, como se esperaría si la vejiga se llenara cada vez más rápido, y $c>0$, que se frena, como
-se esperaría si predominara la cola del asentamiento. La proporción de sesiones con cada signo se
+La forma de la curva durante el llenado, entre el basal y la marca \textit{M}, se evaluó de dos
+maneras. En primer lugar, se ajustó por mínimos cuadrados una parábola
+$\Delta Z(t)=\beta_0+\beta_1 t+\beta_2 t^2$ sobre cada sesión, con $t$ medido desde el basal. El
+signo de $\beta_2$ resume la curvatura global del tramo: $\beta_2<0$ indica que la caída tiende a
+acelerarse, como se esperaría si la vejiga se llenara cada vez más rápido, y $\beta_2>0$, que tiende
+a frenarse, como se esperaría si predominara la cola del asentamiento. Este resumen es aproximado,
+ya que las curvas no son estrictamente monótonas y una única parábola no capta los cambios locales
+de pendiente, por lo que se complementó con el modelo por tramos que se describe a continuación. La proporción de sesiones con cada signo se
 evaluó con una prueba de signos. En segundo lugar, sobre medianas de 1~min se comparó una recta
 única con dos rectas unidas en un quiebre, buscado en todo el registro con tramos de al menos
 5~min, y se eligió el modelo de menor criterio de información bayesiano (BIC), exigiendo una
-diferencia mayor que 2 para preferir el quiebre.
+diferencia mayor que 2 para preferir el quiebre. Cuando se prefirió el quiebre, la comparación de las
+pendientes indica si la caída se acelera, con una pendiente posterior más negativa que la anterior,
+o se frena. Por último, como verificación robusta de la curvatura, se estimó la pendiente local de
+cada sesión con el estimador de Theil--Sen en ventanas centradas de 10~min, desplazadas cada 1~min, y
+la curvatura como la pendiente de Theil--Sen de esa pendiente local frente al tiempo, es decir, una
+segunda derivada robusta. Se calculó en las sesiones con al menos 30~min de llenado, se repitió con
+ventanas de 5 y 15~min, y un valor negativo indica que la caída se acelera.
 
-Para
-evaluar el efecto inmediato de la ingesta, se calculó $\Delta Z$ entre $-5$ y $+30$~min alrededor
-de cada toma, referido a los 2~min previos, y se lo comparó con el mismo cálculo en 30 instantes al
-azar de las mismas sesiones, de modo que la deriva de fondo afectara por igual a ambas
+Para evaluar el efecto inmediato de cada toma de agua, realizada en el instante $t_k$, se calculó
+la respuesta
+\begin{equation}
+    \delta_k(\theta)=\Delta Z(t_k+\theta)-\operatorname{mediana}_{-2\le\theta'\le0}\,\Delta Z(t_k+\theta'),
+    \qquad -5\le\theta\le30~\text{min},
+\end{equation}
+es decir, la variación de $\Delta Z$, en puntos porcentuales, respecto de su nivel mediano en los
+2~min previos a la toma. Se utilizó la mediana de esos 2~min, y no el valor en el instante de la
+toma, para que la referencia no dependa del ruido de una sola muestra; el tramo entre $-5$ y
+$-2$~min muestra la tendencia previa. La misma respuesta se calculó en 30 instantes al azar de las
+mismas sesiones, de modo que la deriva de fondo afectara por igual a ambas
 comparaciones. Las respuestas se promediaron primero dentro de cada sesión y luego entre sesiones,
 y sus intervalos de confianza del 95~\% se obtuvieron por \textit{bootstrap} de sesiones. El efecto de las marcas de reacomodo se cuantificó como la diferencia entre la
 mediana de $\Delta Z$ en $[+1,+3]$~min y en $[-3,-1]$~min respecto de la marca.
@@ -1842,9 +2008,15 @@ correlación intraclase $\mathrm{ICC}(1)$, definido en la Sección~\ref{sec:meto
 exploraron con el coeficiente de correlación de Spearman y con regresiones lineales de una a tres
 variables, cuyos intervalos de confianza del 95~\% se obtuvieron por \textit{bootstrap} de
 participantes (2000 remuestreos de participantes completos), de modo que los sujetos con más
-sesiones no tuvieran mayor peso. El modelo multivariable principal, denominado $M_2$, relaciona la
-caída porcentual con la duración del llenado y con la tasa de ingesta, expresada en unidades de
-100~mL/h. Para controlar las comparaciones múltiples se aplicó la corrección de
+sesiones no tuvieran mayor peso. El modelo multivariable principal relaciona la caída porcentual a las ganas de cada sesión, $C_i$,
+con la duración registrada del llenado, $T_i$, en minutos, y con la tasa de ingesta, $I_i$, definida
+como el volumen total de las tomas registradas dividido por la duración registrada del llenado y
+expresada en unidades de 100~mL/h:
+\begin{equation}
+    C_i=\beta_0+\beta_T\,T_i+\beta_I\,I_i+\varepsilon_i.
+\end{equation}
+Se ajustó por mínimos cuadrados ordinarios, sin términos de interacción, en las 25 sesiones aptas
+con tomas registradas. Para controlar las comparaciones múltiples se aplicó la corrección de
 Benjamini--Hochberg, cuyo valor ajustado se indica como $q_{\mathrm{BH}}$. La capacidad predictiva
 se evaluó mediante validación cruzada dejando un participante afuera \cite{hastie2009elements},
 con el índice
@@ -1864,67 +2036,114 @@ con un retardo medio $L$:
 \begin{equation}
     W_L(t)=\sum_k V_k\,G_L(t-t_k),
 \end{equation}
-donde $V_k$ es el volumen de la toma $k$, realizada en el instante $t_k$, y $G_L$ es la función de
-distribución acumulada de una gamma de forma 3 y media $L$, que reparte la llegada de cada toma
-alrededor de ese retardo. Como el retardo real es desconocido, se evaluaron valores de $L$ entre 0,
-llegada inmediata, y 120~min.
+donde $V_k$ es el volumen de la toma $k$, realizada en el instante $t_k$, y $G_L(s)$ es la fracción
+de esa toma que llegó a la vejiga al cabo de un tiempo $s$. Esa fracción se representó con la forma
+de la función de distribución acumulada de una gamma de forma $m=3$ y media $L$:
+\begin{equation}
+    G_L(s)=
+    \begin{cases}
+        0, & s<0,\\[2pt]
+        1-e^{-3s/L}\left[1+\dfrac{3s}{L}+\dfrac{1}{2}\left(\dfrac{3s}{L}\right)^{2}\right], & s\ge0,
+    \end{cases}
+\end{equation}
+y, para $L=0$, un escalón: toda la toma llega en el instante en que se ingiere. Una gamma de forma
+entera $m$ es la respuesta de $m$ compartimentos de primer orden en serie, el modelo de compartimentos
+de tránsito con que se suele describir el retardo de absorción \cite{savic2007transit}. Con $m=3$, la
+llegada de cada toma comienza de forma gradual, alcanza su máxima velocidad cerca de $L$ y se completa
+después, lo que representa de manera simplificada el paso por el tubo digestivo, la sangre y los
+riñones; una exponencial ($m=1$) supondría, en cambio, que la llegada es máxima en el mismo instante
+de la toma. El valor $m=3$ no se ajustó, sino que se fijó como elección del análisis, porque con estas
+sesiones no es posible estimarlo junto con $L$. Existen modelos compartimentales más completos de la
+producción de orina, que ajustan los parámetros fisiológicos de cada persona a partir de diarios
+miccionales de varios días \cite{andreev2023dynamic}; aquí se utilizó una versión simplificada, con un
+único parámetro, acorde con la duración de las sesiones. El retardo $L$ se estimó por búsqueda en
+una grilla de valores entre 0 y 120~min, eligiendo, para cada variante del modelo, el que maximizó el
+ajuste.
 
-Para cada $L$ se ajustaron cuatro variantes sobre medianas de 1~min de $\Delta Z$, que permiten
-separar el efecto del agua del descenso lento y aproximadamente constante de la señal, denominado
-deriva: (c) una recta propia de cada sesión, sin agua, que sirve de referencia; (a) esa misma recta
-más el término de agua, para evaluar si el agua explica algo que la recta no explica; (b) el término
-de agua sin recta, para evaluar si el agua por sí sola reproduce la curva; y (d) una recta común a
-todas las sesiones más el término de agua, como situación intermedia. El ajuste se cuantificó con el
-$R^2$ dentro de la sesión, es decir, la fracción de la variación de cada curva alrededor de su propio
-nivel medio que explica el modelo, y el efecto del agua, con su coeficiente, expresado como cambio
-porcentual de la impedancia por litro llegado a la vejiga, con un intervalo de confianza del 95~\%
-obtenido por \textit{bootstrap} de participantes en el retardo de mejor ajuste de cada variante.
+La variable dependiente es $\Delta Z$ en medianas de 1~min. Para cada $L$ se ajustaron por mínimos
+cuadrados cuatro variantes, que permiten separar el efecto del agua del descenso lento y
+aproximadamente constante de la señal, denominado deriva. Con $s$ indicando la sesión, $\alpha_s$
+su nivel propio, $\gamma_s$ o $\gamma$ la pendiente de la deriva y $\beta_W$ el coeficiente del agua:
+\begin{itemize}
+    \item (c) referencia, una recta propia de cada sesión, sin agua: $\Delta Z=\alpha_s+\gamma_s t$;
+    \item (a) esa misma recta más el término de agua, para evaluar si el agua explica algo que la
+    recta no explica: $\Delta Z=\alpha_s+\gamma_s t+\beta_W W_L(t)$;
+    \item (b) el término de agua sin recta, para evaluar si el agua por sí sola reproduce la curva:
+    $\Delta Z=\alpha_s+\beta_W W_L(t)$;
+    \item (d) una recta común a todas las sesiones más el término de agua, como situación intermedia:
+    $\Delta Z=\alpha_s+\gamma t+\beta_W W_L(t)$.
+\end{itemize}
+En todas las variantes, $\beta_W$ y $L$ son comunes a todas las sesiones, mientras que el nivel
+$\alpha_s$ es propio de cada una. La variante (c) se presenta primero porque es la referencia contra la
+que se comparan las demás. El ajuste se cuantificó con el $R^2$ dentro de la sesión, es decir, la
+fracción de la variación de cada curva alrededor de su propio nivel medio que explica el modelo, y el
+efecto del agua, con $\beta_W$, expresado como cambio porcentual de la impedancia por litro llegado a
+la vejiga, con un intervalo de confianza del 95~\% obtenido por \textit{bootstrap} de participantes en
+el retardo de mejor ajuste de cada variante.
 
 \paragraph{Modelos personalizados.}
-Los modelos por participante se evaluaron en quienes contaban con al menos tres sesiones aptas,
-prediciendo cada sesión con un modelo calibrado con las demás sesiones de la misma persona. Como
-referencia se utilizó el reloj personal, es decir, la duración media del llenado en las otras
-sesiones de la persona. Se compararon con él:
+Los modelos por participante se evaluaron en los seis participantes con al menos tres sesiones
+aptas (\texttt{P-002}, \texttt{P-003}, \texttt{P-004}, \texttt{P-005}, \texttt{P-007} y
+\texttt{P-008}), mediante validación cruzada dejando una sesión afuera: cada sesión se predijo con
+un modelo calibrado con las demás sesiones de la misma persona, sin utilizar la sesión predicha.
+Como referencia se utilizó el reloj personal, que no usa la señal y predice a partir de la duración
+registrada del llenado $T$ de las otras sesiones de la persona. Como también excluye la sesión
+predicha, el reloj y los modelos disponen de la misma información, salvo la impedancia. Se evaluaron
+tres enfoques:
 \begin{itemize}
-    \item un umbral personal, que predice las ganas cuando la curva cruza el nivel calibrado con las
-    otras sesiones, en cuatro variantes: caída porcentual respecto del basal, caída porcentual
-    respecto del primer minuto, caída en ohms e impedancia absoluta. Cuando las ganas se presentaron
-    antes de que la curva alcanzara el umbral, el instante de cruce se estimó prolongando la curva
-    con la pendiente de sus últimos 15~min, y el error se limitó a un máximo de 120~min para los
-    casos en que la curva desciende muy lentamente o no desciende. Como referencia adicional se evaluó el agua acumulada, que predice las
-    ganas cuando el volumen ingerido alcanza el promedio de las otras sesiones;
-    \item una predicción en línea, que cada 5~min estima el tiempo restante hasta las ganas a partir
-    del tiempo transcurrido y de la caída de impedancia en ese instante, con efectos comunes a todos
-    los participantes y un intercepto propio para cada uno. En este caso, el reloj estima el tiempo
-    restante restando el tiempo transcurrido a la duración media de las otras sesiones de la
-    persona que superaron ese tiempo;
+    \item un umbral personal, el enfoque más simple y el mismo en que se basa el indicador de la
+    interfaz: se toma como umbral la caída media a las ganas en las otras sesiones de la persona, y
+    se predice que las ganas llegan en el primer instante en que la curva de la sesión lo cruza. El
+    umbral se expresó de cuatro maneras, que difieren solo en cómo se mide la caída: en porcentaje
+    respecto del basal, en porcentaje respecto del primer minuto, en ohms e impedancia absoluta. El
+    error es la diferencia entre el instante de cruce y el de las ganas. Cuando las ganas se
+    presentaron antes de que la curva alcanzara el umbral, el instante de cruce se estimó prolongando
+    la curva con la pendiente de sus últimos 15~min, y el error se limitó a 120~min cuando la curva
+    desciende muy lentamente o no desciende. En este enfoque, el reloj predice las ganas en la
+    duración media $\bar{T}$ de las otras sesiones. Como referencia adicional se evaluó el agua
+    acumulada, que predice las ganas cuando el volumen ingerido alcanza el promedio de las otras
+    sesiones;
+    \item una predicción en línea, que plantea el problema en sentido inverso: en lugar de fijar un
+    nivel de la señal, usa la señal como variable de entrada para estimar el tiempo restante. Cada
+    5~min a partir de $t=5$~min se estima
+    \begin{equation}
+        \hat{t}_{\mathrm{r}}(t)=\max\bigl(0,\;\alpha_p+\lambda_t\,t+\lambda_Z\,\Delta Z(t)\bigr),
+    \end{equation}
+    donde $\alpha_p$ es un intercepto propio del participante $p$, y los coeficientes $\lambda_t$ y
+    $\lambda_Z$, comunes a todos los participantes, se ajustaron por mínimos cuadrados con las sesiones de
+    los demás participantes y las otras sesiones de la persona. Para separar el aporte de la
+    impedancia, el mismo modelo se ajustó también sin el término $\lambda_Z\,\Delta Z$. En este enfoque,
+    el reloj estima el tiempo restante como el promedio de $T-t$ en las otras sesiones de la
+    persona que duraron más que $t$; si ninguna duró tanto, predice 5~min;
     \item un análisis de discriminación, que evalúa si la caída permite reconocer que las ganas
-    están cerca. Para cada participante se tomaron todos los minutos de sus sesiones, se separaron
-    los que pertenecen a los últimos 10~min antes de las ganas del resto, y se evaluó qué tan bien
-    los separa la caída, y como referencia el tiempo transcurrido, con un único umbral para todas
-    las sesiones de la persona. Este análisis no requiere ajustar ningún modelo.
+    están cerca sin ajustar ningún modelo. Para cada participante se reunieron los minutos de todas
+    sus sesiones, se separaron los que pertenecen a los últimos 10~min antes de las ganas
+    ($t_{\mathrm{r}}\le10$~min) del resto, y se evaluó qué tan bien los ordena la caída y, como
+    referencia, el tiempo transcurrido $t$.
 \end{itemize}
-El desempeño se cuantificó con el error absoluto medio (MAE) por sesión, y la mejora respecto del
-reloj se evaluó sesión por sesión, con intervalos de confianza por \textit{bootstrap}. Por último,
-se simuló una alarma que se activa cuando el tiempo restante predicho es menor o igual a 10~min, y
-se consideró un acierto cuando el aviso se producía entre 0 y 20~min antes de las ganas. Las
-métricas con las que se evalúan estas predicciones se definen en la
+El desempeño de la predicción en línea se cuantificó con el MAE de cada sesión
+(Ecuación~\ref{eq:mae}), y la mejora respecto del reloj, con la diferencia de MAE entre ambos en
+cada sesión. Para cada participante, el intervalo de confianza del 95~\% de la diferencia media se
+obtuvo por \textit{bootstrap} sobre sus sesiones, con 5000 remuestreos. Las métricas con las que se
+evalúan estas predicciones, incluida la alarma simulada, se definen en la
 Sección~\ref{sec:metodo_metricas}.
 
 \subsection{Métricas de evaluación del sistema}
 \label{sec:metodo_metricas}
 
-Para validar el sistema de forma cuantitativa se definieron métricas para cada uno de los aspectos
-presentados en el marco teórico: el desempeño metrológico, la estabilidad y la confiabilidad, a los
-que se suma la utilidad predictiva de la señal. Las métricas se calculan a partir de los ensayos de laboratorio con cargas resistivas
-y de las mediciones en voluntarios descriptos en las secciones anteriores.
+Las métricas se organizaron en dos grupos con propósitos distintos. El primero corresponde a la
+validación del equipo de medición: el desempeño metrológico, la estabilidad y la confiabilidad,
+presentados en el marco teórico y evaluados con los ensayos de laboratorio con cargas resistivas y
+con las mediciones en voluntarios. Son requisitos que el equipo debe cumplir para que sus mediciones
+sean válidas, por lo que cada métrica tiene un criterio de aceptación. Cuando existe una referencia
+externa, como el límite normativo de corriente o la clasificación del coeficiente de correlación
+intraclase, el criterio se tomó de ella; en el resto de los casos se derivó de lo que la medición
+necesita para cumplir su función, y se indica el razonamiento seguido.
 
-Para cada métrica se fijó un criterio de aceptación. Cuando existe una referencia externa, como el
-límite normativo de corriente o la clasificación del coeficiente de correlación intraclase, el
-criterio se tomó de ella; en el resto de los casos se derivó de lo que la medición necesita para
-cumplir su función, y se indica el razonamiento seguido. Las métricas de utilidad predictiva no
-tienen un umbral absoluto, sino que se comparan con el reloj personal, ya que la impedancia solo
-aporta información si predice mejor que esa referencia (Sección~\ref{sec:modelos_predictivos}).
+El segundo grupo corresponde a la utilidad predictiva de la señal, es decir, a la pregunta
+exploratoria de si la impedancia permite anticipar el deseo miccional. Estas métricas no tienen un
+umbral absoluto, sino que se comparan con el reloj personal, ya que la impedancia solo aporta
+información si predice mejor que esa referencia (Sección~\ref{sec:modelos_predictivos}).
 
 \subsubsection{Desempeño metrológico}
 
@@ -2021,16 +2240,14 @@ un paso de cuantificación, de modo que las lecturas promediadas no repiten siem
 
 El segundo límite se evaluó en las mediciones sobre el cuerpo, donde la menor variación de
 impedancia distinguible queda determinada por el ruido de corto plazo de cada sesión. Este se
-estimó como la dispersión robusta de los residuos $r_i = Z_i - \tilde{Z}_i$ entre cada muestra de
-impedancia $Z_i$ y la tendencia $\tilde{Z}_i$ dada por la mediana móvil de 60~s
-(Sección~\ref{sec:procesamiento_mediciones}):
+estimó como el desvío estándar robusto $\sigma_{\mathrm{r}}=1{,}4826\cdot\mathrm{MAD}$ de los
+residuos $r_i = Z_i - \tilde{Z}_i$ entre cada muestra de impedancia $Z_i$ y la tendencia
+$\tilde{Z}_i$ dada por la mediana móvil de 60~s, definido en la Ecuación~\ref{eq:mad}
+(Sección~\ref{sec:procesamiento_mediciones}), y se expresó también en porcentaje de la impedancia
+basal $Z_0$ de la sesión:
 \begin{equation}
-    \sigma_{\mathrm{r}} = 1{,}4826\cdot\operatorname{mediana}_i\left|r_i-\operatorname{mediana}_j(r_j)\right|,
-    \qquad
-    \sigma_{\mathrm{r},\%} = \frac{\sigma_{\mathrm{r}}}{Z_0}\times 100,
-\end{equation}
-donde el factor 1,4826 hace que la mediana de las desviaciones absolutas coincida con la desviación
-estándar en el caso de ruido gaussiano, y $Z_0$ es la impedancia basal de la sesión. A diferencia
+    \sigma_{\mathrm{r},\%} = \frac{\sigma_{\mathrm{r}}}{Z_0}\times 100.
+\end{equation} A diferencia
 del resto del análisis, este cálculo se realizó sobre las series originales, sin las ediciones
 realizadas en la aplicación, ya que el suavizado y la interpolación reducen artificialmente el
 ruido.
@@ -2038,7 +2255,8 @@ ruido.
 Se fijaron dos criterios. El primero, $\Delta Z_q<\sigma_{\mathrm{r}}$, verifica que la
 resolución esté limitada por el ruido y no por el conversor. El segundo exige que la caída asociada
 al llenado pueda distinguirse del ruido con una relación señal--ruido de al menos 10, es decir,
-$\sigma_{\mathrm{r},\%}\le 0{,}1$ veces la caída porcentual mediana a las ganas. Este criterio se
+$\sigma_{\mathrm{r},\%}\le 0{,}1\,\tilde{C}$, donde $\tilde{C}$ es la mediana de la caída porcentual a
+las ganas $C$ en las sesiones aptas. Este criterio se
 expresa respecto de la caída y no como un valor fijo porque la resolución necesaria depende de la
 magnitud del cambio que se quiere detectar.
 
@@ -2155,13 +2373,9 @@ información sobre el llenado, el modelo que la incorpora debería predecir mejo
 \paragraph{Ganancia predictiva.}
 En la predicción en línea, cada 5~min el modelo estima cuánto tiempo falta hasta las ganas. Una vez
 terminada la sesión se conoce el tiempo que efectivamente faltaba en cada uno de esos instantes, y
-el error de la predicción se resume con el error absoluto medio, es decir, el promedio de las
-diferencias, sin signo, entre el tiempo restante predicho y el real:
-\begin{equation}
-    \mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}\left|\hat{t}_i - t_i\right|,
-\end{equation}
-donde $t_i$ es el tiempo restante real en el instante $i$, $\hat{t}_i$ el predicho y $n$ la
-cantidad de instantes evaluados. El MAE se expresa en minutos y se calcula para el reloj personal y
+el error de la predicción de cada sesión se resume con el MAE de la Ecuación~\ref{eq:mae}, es
+decir, el promedio de las diferencias, sin signo, entre el tiempo restante predicho
+$\hat{t}_{\mathrm{r}}(t_i)$ y el real $t_{\mathrm{r}}(t_i)$. El MAE se expresa en minutos y se calcula para el reloj personal y
 para el modelo que incorpora la caída de impedancia. La ganancia predictiva expresa,
 para cada participante, en qué porcentaje se reduce el error al incorporar la caída:
 \begin{equation}
@@ -2169,7 +2383,10 @@ para cada participante, en qué porcentaje se reduce el error al incorporar la c
 \end{equation}
 Por ejemplo, si el reloj se equivoca en promedio por 20~min y el modelo con la caída por 17~min,
 la ganancia predictiva es del 15~\%. Un valor positivo indica que la impedancia mejora la
-predicción, y uno negativo, que la empeora. El criterio es $\Delta\mathrm{MAE}_{\%}>0$.
+predicción, y uno negativo, que la empeora. La hipótesis que se pone a prueba es que la impedancia
+mejora la predicción, $\Delta\mathrm{MAE}_{\%}>0$; en cada participante, la mejora se considera
+distinguible de cero cuando el intervalo de confianza del 95~\% de la diferencia media de MAE no
+incluye el cero.
 
 \paragraph{Discriminación de los últimos minutos.}
 Además de estimar cuánto falta para las ganas, interesa saber si la señal permite reconocer que
@@ -2192,14 +2409,19 @@ caída mayor:
 donde $x_a^{+}$ son los $n_{+}$ valores de los últimos 10~min, $x_b^{-}$ los $n_{-}$ valores
 restantes y $\mathbf{1}(\cdot)$ vale 1 si se cumple la condición y 0 en caso contrario. Un valor de
 0,5 indica que la caída no separa los grupos mejor que el azar, y uno de 1, que los separa por
-completo. Como referencia, el mismo cálculo se repite usando el tiempo transcurrido en lugar
-de la caída. Esta referencia ya separa bastante bien los dos grupos, porque los últimos 10~min de
-cada sesión son también sus minutos más tardíos. La caída solo aporta información si los separa
-mejor que el tiempo, por lo que el criterio es que su área sea mayor que la obtenida con el tiempo
-transcurrido.
+completo. Como referencia, el mismo cálculo se repite usando el tiempo transcurrido $t$ en lugar de la
+caída. Si todas las sesiones de una persona duraran lo
+mismo, el tiempo separaría los dos grupos por completo. Como la duración varía, un mismo instante,
+por ejemplo $t=40$~min, puede caer en los últimos 10~min de una sesión corta y lejos de las ganas en
+una larga, por lo que el área del tiempo queda por debajo de 1. La caída aporta información solo si
+su área supera a la del tiempo. El corte de 10~min se eligió para que coincida con el horizonte de
+la alarma; como todo corte, es arbitrario, pero afecta por igual a ambas variables.
 
 \paragraph{Desempeño de la alarma.}
-El desempeño de la alarma simulada se cuantificó con la sensibilidad y la precisión,
+Con la predicción en línea, evaluada en este caso minuto a minuto, se simuló una alarma que se
+activa la primera vez que el tiempo restante predicho es menor o igual a 10~min, y se consideró un
+acierto cuando el aviso se producía entre 0 y 20~min antes de las ganas. Su desempeño se cuantificó
+con la sensibilidad y la precisión,
 \begin{equation}
     \mathrm{Sens.}=\frac{\mathrm{VP}}{\mathrm{VP}+\mathrm{FN}}\times 100,
     \qquad
@@ -2648,6 +2870,14 @@ corresponden a diseños y tensiones de alimentación distintos: en cada caso, la
 dimensiona para que la señal aproveche el rango disponible antes del detector. Las diferencias
 más relevantes entre ambos diseños se encuentran en la alimentación y en el filtrado de la señal.
 
+\paragraph{Referencia de caída al deseo miccional.}
+Con el prototipo anterior, la caída media de la impedancia entre el inicio de la medición y el
+momento previo a la micción fue de 1,43~dB en diez mediciones sobre una misma persona
+\cite{informe_grupo2_2025}. Ese resultado dio origen a la referencia de 1,5~dB con que se construyó
+el indicador de llenado de la interfaz (Sección~\ref{sec:interfaz_usuario}). En las mediciones de
+este trabajo la caída mediana a las ganas fue mucho menor, de unos 0,19~dB; las posibles causas de
+esa diferencia se discuten en la Sección~\ref{sec:discusion_prediccion}.
+
 \paragraph{Alimentación.}
 El prototipo anterior se alimentaba con dos baterías de 9~V, con referencia en el punto medio,
 y utilizaba un regulador lineal L7805 para obtener los 5~V del microcontrolador ESP8266. Este
@@ -2737,8 +2967,9 @@ separado, ya que la cadena de acondicionamiento también se modificó entre amba
 Se registraron 40 sesiones en nueve participantes, con entre dos y nueve sesiones por persona,
 siguiendo el protocolo de la Sección~\ref{sec:protocolo_medicion}. Estas mediciones permitieron
 verificar el funcionamiento integral del sistema en condiciones reales de uso, desde la adquisición
-hasta el registro sincronizado de las tomas de líquido (\textit{A}), los reacomodos o incidencias
-(\textit{E}) y el deseo miccional (\textit{M}). Para preservar su anonimato, cada participante se
+hasta el registro sincronizado de las marcas de la interfaz (Sección~\ref{sec:interfaz_usuario}):
+las tomas de líquido (\textit{A}), los reacomodos o incidencias (\textit{E}) y el deseo miccional
+(\textit{M}). Para preservar su anonimato, cada participante se
 identifica con un código correlativo (\texttt{P-002}, \texttt{P-003}, \dots), ya que el código
 \texttt{P-001} correspondió a un registro de prueba, y cada sesión, con su número de orden para ese
 participante.
@@ -2781,8 +3012,13 @@ El descenso es, además, aproximadamente lineal. En las 25 sesiones con tomas re
 propia de cada sesión explica el 90,7~\% de la variabilidad de la curva ($R^2=0{,}907$), y la forma
 de la curva no muestra un frenado ni una aceleración consistentes: al ajustar una parábola, la caída
 se frena en 17 de las 30 sesiones con datos suficientes y se acelera en las 13 restantes
-($p=0{,}59$), y el modelo de dos rectas unidas por un quiebre, que mejora a la recta única en 22 de
-las 31 sesiones, indica una aceleración posterior al quiebre en 9 y un frenado en 13.
+($p=0{,}58$), y el modelo de dos rectas unidas por un quiebre, que mejora a la recta única en 22 de
+las 31 sesiones, indica una aceleración posterior al quiebre en 9 y un frenado en 13. La curvatura
+robusta, calculada a partir de la pendiente local, lleva a la misma conclusión: la caída se acelera
+en 15 de las 25 sesiones con llenado suficiente ($p=0{,}42$), la mediana de cada participante es
+negativa en 6 de los 9 ($p=0{,}51$) y el signo coincide con el de la parábola en 23 de esas 25
+sesiones. Con ventanas de 5 y 15~min, la caída se acelera en 12 de 30 y en 11 de 20 sesiones,
+respectivamente (Figura~\ref{fig:eda_curvatura}).
 
 Antes del basal, la impedancia descendió durante los primeros 10~min en 27 de las 31 sesiones, con
 una mediana de 1,02~\%, y en 10 de ellas ese descenso fue mayor que toda la caída posterior. Este
@@ -2827,16 +3063,16 @@ cercanos.
     \centering
     \includegraphics[width=\textwidth]{figuras/EDA/08_targets_por_sujeto.png}
     \caption{Distribución por participante de (a) la caída porcentual a las ganas, (b) la pendiente
-    del llenado y (c) la duración del llenado. Cada punto corresponde a una sesión; las líneas negras
+    del llenado y (c) la duración registrada del llenado. Cada punto corresponde a una sesión; las líneas negras
     indican la mediana de cada participante y los números superiores de (a), la cantidad de sesiones
     aptas.}
     \label{fig:eda_targets_sujeto}
 \end{figure}
 
-Entre las covariables, la duración del llenado es la única que se asocia con la caída de forma
+Entre las covariables, la duración registrada del llenado es la única que se asocia con la caída de forma
 robusta. En una regresión simple sobre las 31 sesiones, la caída aumenta a razón de
 $0{,}032\%/\mathrm{min}$ (IC~95~\%: 0,023 a 0,045; $q_{\mathrm{BH}}=0{,}037$), y el efecto se mantiene
-al ajustar por la tasa de ingesta en el modelo $M_2$ ($0{,}038\%/\mathrm{min}$; $p=0{,}002$), aunque
+al ajustar por la tasa de ingesta en el modelo principal ($0{,}038\%/\mathrm{min}$; $p=0{,}002$), aunque
 ese modelo explica poco de la variabilidad ($R^2=0{,}20$). El número de tomas también se asocia con
 la caída ($q_{\mathrm{BH}}=0{,}009$), pero las sesiones más largas acumulan más tomas, por lo que no
 aporta evidencia independiente de un efecto del agua; la humedad ambiente y el IMC no superan la
@@ -3105,12 +3341,13 @@ otro. Por este motivo, el valor absoluto de la impedancia no sirve como referenc
 personas ni entre sesiones, y la caída se expresó respecto del basal de cada sesión.
 
 \subsection{Implicancias para la predicción del deseo miccional}
+\label{sec:discusion_prediccion}
 
 La caída a las ganas varió tanto entre sesiones de una misma persona como entre personas, y no se
 encontró un umbral personal de impedancia que marque el deseo miccional. Esto tiene una consecuencia
 directa sobre la interfaz desarrollada, cuyo indicador de llenado supone que el deseo aparece con una
 caída de 1,5~dB, equivalente a un descenso del 15,9~\% de la impedancia. La caída mediana observada,
-de 2,18~\%, corresponde a unos 0,19~dB, por lo que esa hipótesis no se sostiene con la configuración
+de 2,18~\%, corresponde a unos 0,19~dB, por lo que esa referencia no se sostiene con la configuración
 actual y el indicador debería recalibrarse. La diferencia con los 1,43~dB obtenidos con el prototipo
 anterior \cite{informe_grupo2_2025} puede deberse a que aquel valor surgió de diez mediciones sobre
 una única persona, con otro equipo, con el basal tomado al inicio del registro, que incluye el
@@ -3153,7 +3390,7 @@ de confianza amplios, y algunos resultados son sensibles a sesiones individuales
 considerarse, por lo tanto, exploratorios. Además, la hidratación fue libre y las tomas se
 distribuyeron a lo largo de las sesiones, lo que hace que el agua acumulada y el tiempo transcurrido
 estén muy correlacionados y dificulta separar sus efectos. Por la misma razón, las covariables
-asociadas con la caída tras la corrección por comparaciones múltiples, la duración del llenado y el
+asociadas con la caída tras la corrección por comparaciones múltiples, la duración registrada del llenado y el
 número de tomas, están relacionadas entre sí, y no es posible separar sus efectos.
 
 El protocolo de medición también tiene limitaciones que podrían ajustarse en trabajos futuros. Es
@@ -3180,6 +3417,8 @@ escasa variabilidad de edades impide evaluar el efecto de esa variable.
 
 Por último, las mediciones se realizaron con dos placas y dos configuraciones de ganancia, y su
 conversión a una escala común supone que el detector de ambas placas se comporta de igual manera.
+La duración del llenado se midió desde el basal y no desde la micción previa, por lo que subestima
+en 10 a 15~min la duración real del llenado.
 Asimismo, no se realizaron mediciones de control en una zona sin influencia de la vejiga, que
 permitirían cuantificar la deriva de la interfaz electrodo--piel.
 
@@ -3198,6 +3437,16 @@ A partir de estos resultados se proponen varias líneas de trabajo:
     \item \textbf{Contar con una referencia del volumen.} Sesiones con ingesta controlada y registro
     del volumen orinado, o con estimación ecográfica del volumen vesical, permitirían relacionar la
     impedancia con el volumen y no solo con una sensación subjetiva.
+    \item \textbf{Intervenir sobre la ingesta.} Con hidratación libre, la ingesta y el deseo miccional
+    se influyen mutuamente: quien siente más ganas tiende a beber menos, lo que puede producir
+    asociaciones engañosas entre el agua y el deseo. Sesiones en las que se fije el volumen y el
+    momento de las tomas, a modo de intervención, permitirían estimar el efecto causal del agua
+    sobre la impedancia y sobre el deseo; con los datos actuales, ese efecto solo puede aproximarse
+    condicionando el análisis en el tiempo transcurrido.
+    \item \textbf{Cuantificar cuántas sesiones requiere la calibración.} En los participantes con
+    más sesiones, calibrar los modelos personalizados con una, dos, tres o más sesiones y medir
+    cómo cambia el error permitiría estimar cuántos registros previos necesita una persona para que
+    la predicción sea útil, un dato clave para el uso del dispositivo.
     \item \textbf{Ampliar el conjunto de datos.} Más participantes y más sesiones por persona
     permitirían estimar con mayor precisión la variabilidad dentro de cada sujeto y entrenar modelos
     personalizados, en particular basados en la velocidad de descenso, que fue la característica
@@ -3312,6 +3561,32 @@ Este anexo reúne figuras complementarias de la Sección~\ref{sec:mediciones_vol
 
 \begin{figure}[htbp]
     \centering
+    \includegraphics[width=\textwidth]{figuras/EDA/17_ajuste_asentamiento.png}
+    \caption{Ajuste del asentamiento inicial en dos sesiones. Se muestra la tendencia de $\Delta Z$
+    durante los primeros 15~min, con la exponencial $\Delta Z(t)=c+A\,e^{-t/\tau}$ y una recta ajustadas
+    por mínimos cuadrados. (a) En \texttt{P-005}~s1 la exponencial supera a la recta en más de 0,05 de
+    $R^2$ y el ajuste se considera satisfactorio. (b) En \texttt{P-007}~s1 la constante de tiempo llega
+    al límite de 60~min, la exponencial equivale a una recta y $\tau$ no se estima. La franja indica la
+    ventana del basal.}
+    \label{fig:eda_ajuste_asentamiento}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/EDA/16_curvatura_llenado.png}
+    \caption{Forma de la curva durante el llenado. (a, b) Medianas de 1~min de $\Delta Z$ entre el
+    basal y la marca \textit{M} en una sesión en la que la caída se acelera (\texttt{P-007}~s4) y en
+    otra en la que se frena (\texttt{P-008}~s3), con la parábola y el modelo de dos rectas; la línea de
+    puntos marca el quiebre. (c) Pendiente local de esas dos sesiones, estimada con Theil--Sen en
+    ventanas de 10~min. (d) Curvatura robusta de las 25 sesiones con al menos 30~min de llenado,
+    agrupadas por participante; las líneas horizontales son las medianas de cada participante y los
+    puntos de color, las dos sesiones de los paneles superiores. Un valor negativo indica que la caída
+    se acelera.}
+    \label{fig:eda_curvatura}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
     \includegraphics[width=0.72\textwidth]{figuras/EDA/07_marcas.png}
     \caption{Variación de la impedancia en las 20 marcas de reacomodo registradas durante el
     llenado, con signo y en valor absoluto, comparada con la caída total de las 31 sesiones aptas.
@@ -3359,7 +3634,7 @@ Este anexo reúne figuras complementarias de la Sección~\ref{sec:mediciones_vol
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{figuras/EDA/13_diagnostico_M2.png}
-    \caption{Diagnóstico del modelo $M_2$ ($n=25$, $R^2=0{,}20$): (a) residuos frente a valores
+    \caption{Diagnóstico del modelo principal ($n=25$, $R^2=0{,}20$): (a) residuos frente a valores
     ajustados, (b) gráfico cuantil--cuantil de los residuos y (c) caída observada frente a la
     ajustada, con la recta identidad. Los colores identifican al participante.}
     \label{fig:eda_diagnostico_m2}

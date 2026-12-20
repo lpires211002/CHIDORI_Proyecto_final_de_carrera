@@ -1,4 +1,5 @@
 session_id,paciente,nro_sesion,fecha,protocolo,sitio,apta,motivo_manual,fin_sesion,t_basal_s,notas_analisis,auto_protocolo,auto_apta,auto_motivos,auto_fin_sesion
+e37d9f51-b128-4ef5-8f80-4e373f9ed533,P-001,1,2026-12-16,,,,,,,,libre,si,sin_tomas_registradas,ganas
 a0fbf72f-a9fb-41bf-b0b5-ce43bacd0cf8,P-002,1,2026-08-02,,,,,,,,libre,si,escalones;fin_con_artefactos;posible_prueba;adc_lineal;cal_no_confirmada,ganas
 120878ab-8c2c-46b5-9122-46ee4540ab59,P-002,2,2026-08-31,,,,,,,,libre,si,sin_tomas_registradas;cal_no_confirmada,ganas
 f9907666-3603-4faa-a4bf-677e94b35c05,P-002,3,2026-10-02,,,,,,,,libre,si,,ganas
