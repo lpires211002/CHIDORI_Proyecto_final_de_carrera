@@ -1975,8 +1975,9 @@ signo de $\beta_2$ resume la curvatura global del tramo: $\beta_2<0$ indica que 
 acelerarse, como se esperaría si la vejiga se llenara cada vez más rápido, y $\beta_2>0$, que tiende
 a frenarse, como se esperaría si predominara la cola del asentamiento. Este resumen es aproximado,
 ya que las curvas no son estrictamente monótonas y una única parábola no capta los cambios locales
-de pendiente, por lo que se complementó con el modelo por tramos que se describe a continuación. La proporción de sesiones con cada signo se
-evaluó con una prueba de signos. En segundo lugar, sobre medianas de 1~min se comparó una recta
+de pendiente, por lo que se complementó con el modelo por tramos que se describe a continuación. En cada sesión se evaluó si $\beta_2$ difiere de
+cero, sobre medianas de 1~min y con errores estándar robustos a la autocorrelación de los residuos
+(Newey--West, con 5 rezagos) \cite{newey1987simple}. En segundo lugar, sobre medianas de 1~min se comparó una recta
 única con dos rectas unidas en un quiebre, buscado en todo el registro con tramos de al menos
 5~min, y se eligió el modelo de menor criterio de información bayesiano (BIC), exigiendo una
 diferencia mayor que 2 para preferir el quiebre. Cuando se prefirió el quiebre, la comparación de las
@@ -2061,7 +2062,7 @@ una grilla de valores entre 0 y 120~min, eligiendo, para cada variante del model
 ajuste.
 
 La variable dependiente es $\Delta Z$ en medianas de 1~min. Para cada $L$ se ajustaron por mínimos
-cuadrados cuatro variantes, que permiten separar el efecto del agua del descenso lento y
+cuadrados cuatro variantes, con las que se buscó separar el efecto del agua del descenso lento y
 aproximadamente constante de la señal, denominado deriva. Con $s$ indicando la sesión, $\alpha_s$
 su nivel propio, $\gamma_s$ o $\gamma$ la pendiente de la deriva y $\beta_W$ el coeficiente del agua:
 \begin{itemize}
@@ -2977,15 +2978,16 @@ participante.
 Con los criterios de la Sección~\ref{sec:procesamiento_mediciones} se excluyeron 9 sesiones, 8 en la
 revisión manual y 1 copia duplicada de otra sesión, por lo que el conjunto analizado quedó formado
 por 31 sesiones aptas de los nueve participantes, de las cuales 29 cumplen además el criterio
-estricto. El registro inalámbrico fue prácticamente continuo, con una integridad temporal mediana del
-100~\% y mínima del 93,3~\%. El ruido de corto plazo $\sigma_{\mathrm{r}}$, calculado sobre las
+estricto. El registro inalámbrico fue prácticamente continuo, con una integridad temporal media del
+99,1~\%, mediana del 100~\% y mínima del 93,3~\%. El ruido de corto plazo $\sigma_{\mathrm{r}}$, calculado sobre las
 series originales, tuvo una mediana de 0,077~$\Omega$, equivalente al 0,05~\% de la impedancia
 basal, y alcanzó 1,05~$\Omega$, el 0,78~\%, en la sesión más ruidosa. La impedancia basal de un
 mismo participante medida con las distintas configuraciones de hardware difirió en menos del 13~\%,
 lo que respalda la conversión a una escala común. Las variables de impedancia, duración, edad, índice
 de masa corporal (IMC) y altura están disponibles en las 31 sesiones; el volumen ingerido y el número
 de tomas, en 25; la temperatura y la humedad ambiente, en 24; y el consumo de cafeína, en 20
-(Anexo~\ref{anexo:eda}).
+(Anexo~\ref{anexo:eda}). Estas variables se utilizaron como covariables en las asociaciones con la
+caída y la pendiente que se presentan más adelante en esta sección.
 
 \subsubsection{Comportamiento de la señal}
 
@@ -3009,16 +3011,15 @@ positiva en los 9 (prueba de signos unilateral, $p=0{,}002$), y la pendiente med
 \end{figure}
 
 El descenso es, además, aproximadamente lineal. En las 25 sesiones con tomas registradas, una recta
-propia de cada sesión explica el 90,7~\% de la variabilidad de la curva ($R^2=0{,}907$), y la forma
-de la curva no muestra un frenado ni una aceleración consistentes: al ajustar una parábola, la caída
-se frena en 17 de las 30 sesiones con datos suficientes y se acelera en las 13 restantes
-($p=0{,}58$), y el modelo de dos rectas unidas por un quiebre, que mejora a la recta única en 22 de
-las 31 sesiones, indica una aceleración posterior al quiebre en 9 y un frenado en 13. La curvatura
-robusta, calculada a partir de la pendiente local, lleva a la misma conclusión: la caída se acelera
-en 15 de las 25 sesiones con llenado suficiente ($p=0{,}42$), la mediana de cada participante es
-negativa en 6 de los 9 ($p=0{,}51$) y el signo coincide con el de la parábola en 23 de esas 25
-sesiones. Con ventanas de 5 y 15~min, la caída se acelera en 12 de 30 y en 11 de 20 sesiones,
-respectivamente (Figura~\ref{fig:eda_curvatura}).
+propia de cada sesión explica el 90,7~\% de la variabilidad de la curva ($R^2=0{,}907$). Al agregar
+a cada sesión un término cuadrático, $\beta_2$ resulta distinto de cero en 17 de las 30 sesiones con
+datos suficientes, pero con signos opuestos: la caída se frena en 8 y se acelera en 9, y la mejora
+mediana del $R^2$ es de solo 0,02. Es decir, algunas curvas se doblan, pero no en un sentido
+consistente. Lo mismo indican el modelo de dos rectas, que mejora a la recta única en 22 de las 31
+sesiones, con una aceleración posterior al quiebre en 9 y un frenado en 13, y la curvatura robusta,
+negativa en 15 de las 25 sesiones con llenado suficiente ($p=0{,}42$) y en la mediana de 6 de los 9
+participantes ($p=0{,}51$), con resultados similares para ventanas de 5 y 15~min
+(Figura~\ref{fig:eda_curvatura}).
 
 Antes del basal, la impedancia descendió durante los primeros 10~min en 27 de las 31 sesiones, con
 una mediana de 1,02~\%, y en 10 de ellas ese descenso fue mayor que toda la caída posterior. Este
@@ -3069,29 +3070,32 @@ cercanos.
     \label{fig:eda_targets_sujeto}
 \end{figure}
 
-Entre las covariables, la duración registrada del llenado es la única que se asocia con la caída de forma
-robusta. En una regresión simple sobre las 31 sesiones, la caída aumenta a razón de
+Entre las covariables, la duración registrada del llenado y el número de tomas son las que se
+asocian con la caída. En una regresión simple sobre las 31 sesiones, la caída aumenta a razón de
 $0{,}032\%/\mathrm{min}$ (IC~95~\%: 0,023 a 0,045; $q_{\mathrm{BH}}=0{,}037$), y el efecto se mantiene
 al ajustar por la tasa de ingesta en el modelo principal ($0{,}038\%/\mathrm{min}$; $p=0{,}002$), aunque
-ese modelo explica poco de la variabilidad ($R^2=0{,}20$). El número de tomas también se asocia con
-la caída ($q_{\mathrm{BH}}=0{,}009$), pero las sesiones más largas acumulan más tomas, por lo que no
-aporta evidencia independiente de un efecto del agua; la humedad ambiente y el IMC no superan la
+ese modelo explica poco de la variabilidad ($R^2=0{,}20$). El número de tomas se asocia con la caída
+incluso con más fuerza ($q_{\mathrm{BH}}=0{,}009$), pero está correlacionado con la duración
+($\rho=0{,}48$ en las 25 sesiones con tomas), ya que las sesiones más largas acumulan más tomas. Con
+hidratación libre, estos datos no permiten separar el efecto del tiempo del efecto del agua; la humedad ambiente y el IMC no superan la
 corrección por comparaciones múltiples. La pendiente no se relaciona con la cantidad ni con la tasa
 de agua ingerida, e incluso es más pronunciada en las sesiones sin tomas registradas que en las
-sesiones con tomas ($-4{,}68$ frente a $-2{,}93\%/\mathrm{h}$). Su asociación con la edad
-($q_{\mathrm{BH}}=0{,}076$) refleja diferencias entre unas pocas personas y no un efecto de la edad,
-ya que todos los participantes tienen entre 23 y 25 años. Las correlaciones y el diagnóstico de los
+sesiones con tomas ($-4{,}68$ frente a $-2{,}93\%/\mathrm{h}$). Las correlaciones y el diagnóstico de los
 modelos se presentan en el Anexo~\ref{anexo:eda}.
 
-El modelo de rezago hídrico confirma que el agua no explica la forma de la curva. Sobre las 25
+El modelo de rezago hídrico tampoco permite separar el efecto del agua de la deriva. Sobre las 25
 sesiones con tomas registradas, agregar el agua con retardo a la recta propia de cada sesión no
 mejora el ajuste: el $R^2$ dentro de la sesión pasa de 0,907 a 0,908 como máximo, y en el retardo de
 mejor ajuste el intervalo de confianza del coeficiente del agua incluye el cero. Sin una recta
 propia, el agua sola explica una parte de la curva, con un $R^2$ que desciende de 0,58 a 0,35 al
-aumentar el retardo, pero solo porque las tomas se distribuyen a lo largo de toda la sesión y el
-término de agua resulta casi proporcional al tiempo ($\rho=0{,}77$). Dentro de cada sesión, por lo
-tanto, la impedancia desciende de forma aproximadamente lineal y no sigue el ritmo de las tomas
-(Anexo~\ref{anexo:eda}, Figuras~\ref{fig:eda_rezago_agua} y~\ref{fig:eda_rezago_ajustes}).
+aumentar el retardo. La razón es que, con tomas repartidas a lo largo de toda la sesión y llegadas
+graduales a la vejiga, el término de agua crece de forma casi lineal con el tiempo: dentro de cada
+sesión, el cuadrado de la correlación entre $W_L(t)$ y $t$ tiene una mediana de 0,89 sin retardo,
+0,93 con 30~min y 0,84 con 90~min ($\rho=0{,}77$ al reunir todas las sesiones). Una curva que
+desciende de forma aproximadamente lineal es, por lo tanto, compatible tanto con una deriva como con
+el llenado producido por el agua, y este protocolo no permite distinguirlos; para hacerlo se
+necesitan tomas concentradas en momentos conocidos, que produzcan un término de agua claramente no
+lineal (Anexo~\ref{anexo:eda}, Figuras~\ref{fig:eda_rezago_agua} y~\ref{fig:eda_rezago_ajustes}).
 
 \subsubsection{Modelos personalizados}
 \label{sec:res_personalizados}
@@ -3226,7 +3230,8 @@ alarma basada en la caída es algo más precisa que la del reloj, del 83 frente 
 sensible, del 43 frente al 50~\%, es decir, detecta a tiempo el deseo miccional en menos sesiones.
 
 En conjunto, los criterios que no se cumplen corresponden a la señal fisiológica y a su uso para
-predecir, y no al equipo: la medición es exacta, lineal y segura, pero la caída que produce el
+predecir, y no al equipo: en laboratorio, el equipo cumple los criterios de exactitud, linealidad
+y seguridad, pero la caída que produce el
 llenado varía entre sesiones de una misma persona y aporta a la predicción solo en algunos
 participantes.
 
@@ -3298,6 +3303,7 @@ probablemente a costa de la sensibilidad al llenado.
 El resultado que más condiciona la interpretación es que el descenso es prácticamente lineal y no
 se relaciona con el agua ingerida durante el protocolo. En las 25 sesiones con tomas registradas, una recta propia de
 cada sesión explica el 91~\% de la curva, agregar el agua con cualquier retardo no mejora el ajuste,
+en parte porque el término de agua crece casi linealmente con el tiempo,
 las tomas no producen un cambio distinguible de la deriva de fondo y las sesiones sin tomas
 registradas descienden incluso más rápido. Este comportamiento admite dos lecturas. Por un lado, la
 producción de orina es un proceso continuo, que no depende de manera inmediata de cada toma, por lo

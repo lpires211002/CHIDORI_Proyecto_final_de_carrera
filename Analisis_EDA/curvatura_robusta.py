@@ -111,6 +111,22 @@ for W in (5, 10, 15):
     print(f"Curvatura robusta W = {W} min: se acelera en {ka} de {len(v)} sesiones "
           f"(p = {stats.binomtest(ka, len(v), .5).pvalue:.2f}); mediana negativa en {pa} de {len(med)} "
           f"participantes (p = {stats.binomtest(pa, len(med), .5).pvalue:.2f})")
+import statsmodels.api as sm  # noqa: E402  test de β2 con errores robustos a la autocorrelación
+
+sig = []
+for s in A["session_id"]:
+    t, y = minuto(s)
+    if len(t) < 10:
+        continue
+    th = t / 60
+    ml = sm.OLS(y, sm.add_constant(th)).fit()
+    mq = sm.OLS(y, sm.add_constant(np.column_stack([th, th ** 2]))).fit(cov_type="HAC", cov_kwds={"maxlags": 5})
+    sig.append((mq.params[2], mq.pvalues[2], mq.rsquared - ml.rsquared))
+sig = np.array(sig)
+m = sig[:, 1] < 0.05
+print(f"β2 ≠ 0 (Newey-West, 5 rezagos) en {int(m.sum())} de {len(sig)} sesiones: se frena en "
+      f"{int((m & (sig[:, 0] > 0)).sum())} y se acelera en {int((m & (sig[:, 0] < 0)).sum())}; "
+      f"mejora mediana del R² al agregar el término cuadrático = {np.median(sig[:, 2]):.3f}")
 ambos = A[["beta2", "kap10"]].dropna()
 print(f"Signo de la parábola y de la curvatura robusta (W = 10) coincide en "
       f"{int((np.sign(ambos['beta2']) == np.sign(ambos['kap10'])).sum())} de {len(ambos)}")
