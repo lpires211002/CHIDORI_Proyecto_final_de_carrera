@@ -99,7 +99,9 @@ y utilidad predictiva, en laboratorio con cargas resistivas y en 40 sesiones de 
 El equipo cumplió todos los criterios evaluados en laboratorio: ocupa un 65~\% menos de superficie
 que el prototipo anterior, su autonomía teórica es unas 13 veces mayor y la ganancia medida de la
 cadena difiere un 5~\% de la calculada, frente al 76~\% del prototipo anterior. En las sesiones con
-voluntarios, la impedancia descendió durante el llenado en todos los participantes. Combinada con el
+voluntarios, la impedancia descendió durante el llenado en todos los participantes, mientras que un
+registro de control en el muslo mostró una deriva unas 20 veces menor y de signo contrario, lo que
+indica que la caída no se debe a la interfaz electrodo--piel. Combinada con el
 tiempo transcurrido, redujo el error de la predicción del deseo miccional en 4 de los 6 participantes
 evaluados, con una mejora de alrededor del 15~\% en los 2 en que fue distinguible de cero, aunque en
 conjunto no superó a una estimación basada en la duración habitual del llenado. Estos resultados
@@ -237,7 +239,7 @@ ecuación. Salvo que se indique otra cosa, el tiempo $t$ se mide en minutos desd
     $\mathrm{MAD}$ & Mediana de las desviaciones absolutas de los residuos respecto de su mediana (Ecuación~\ref{eq:mad}) [$\Omega$] \\
     $\hat{\sigma}$, $\sigma_{\mathrm{r}}$ & Desvío estándar robusto de los residuos, $1{,}4826\cdot\mathrm{MAD}$ [$\Omega$] \\
     $\sigma_{\mathrm{r},\%}$ & $\sigma_{\mathrm{r}}$ en porcentaje de $Z_0$ [\%] \\
-    $D$ & Deriva sobre carga fija, en porcentaje de la impedancia media por hora [\%/h] \\
+    $D$ & Deriva sobre carga fija o en la zona de control, en porcentaje de la impedancia media por hora [\%/h] \\
     $b_Z$, $\bar{Z}$ & Pendiente de la impedancia sobre carga fija [$\Omega$/h] e impedancia media del registro [$\Omega$] \\
     $m_{\mathrm{llenado}}$ & Pendiente mediana del llenado [\%/h] \\
     $\eta$ & Margen de seguridad: corriente eficaz máxima en porcentaje de la referencia [\%] \\
@@ -2351,6 +2353,19 @@ asentamiento entre el primer minuto y el basal, el mayor cambio entre medianas d
 y el ruido de corto plazo $\sigma_{\mathrm{r}}$. Estas magnitudes no tienen criterio de aceptación,
 pero permiten separar la contribución del equipo de la del cuerpo en las mediciones en voluntarios.
 
+\paragraph{Deriva sobre el cuerpo en una zona de control.}
+El ensayo con carga fija descarta la deriva del equipo, pero no la de la interfaz electrodo--piel,
+ya que se realizó sin electrodos. Para evaluarla se registró la impedancia con los electrodos
+colocados sobre una zona sin influencia de la vejiga y con pocos cambios de posición de los órganos
+o de la musculatura: la cara anterior del muslo, a unos siete traveses de dedo por debajo del pliegue
+inguinal. Se utilizaron el mismo tipo de electrodos y la misma separación de 1,5~cm entre bordes que
+en el protocolo de la Sección~\ref{sec:protocolo_medicion}, con el participante sentado en una
+posición similar a la de las mediciones sobre el abdomen. Se analizó el tramo en el que la pierna
+permaneció quieta, sobre la serie original, y la deriva se calculó con la misma definición $D$ y el
+mismo criterio que sobre la carga fija, $|D|\le 0{,}1\,|m_{\mathrm{llenado}}|$. Si la caída
+observada en el abdomen se debiera a la interfaz, por la hidratación de la piel bajo el gel, la
+transpiración o la temperatura, debería aparecer también en este registro.
+
 \subsubsection{Confiabilidad}
 
 \paragraph{Margen de seguridad.}
@@ -2907,6 +2922,32 @@ sobre el cuerpo proviene del cuerpo y del contacto, y no de la electrónica.
     \label{fig:deriva_carga_fija}
 \end{figure}
 
+\subsection{Deriva en una zona de control}
+\label{sec:control_muslo}
+
+El registro de control en el muslo se realizó en un participante (\texttt{P-003}) y no forma parte de
+las 40 sesiones del estudio. El tramo analizado, con la pierna quieta, duró 62,8~min, con 13\,705
+muestras. La Figura~\ref{fig:control_muslo} muestra la variación porcentual de la impedancia
+respecto de la mediana del primer minuto del tramo. La deriva fue de $+0{,}14\%/\mathrm{h}$
+(IC~95~\%: $+0{,}09$ a $+0{,}19\%/\mathrm{h}$): unas 21 veces menor que la pendiente mediana del
+llenado, de $-2{,}93\%/\mathrm{h}$, y de signo contrario, mientras que en el abdomen la impedancia
+descendió en 30 de las 31 sesiones aptas. El cambio neto entre el primer y el último minuto fue de
+$+0{,}19~\%$, y la mediana móvil de 60~s se mantuvo entre $-0{,}14$ y $+0{,}31~\%$. A esa
+velocidad, en la duración mediana de un llenado, de 48,6~min, la deriva produciría un cambio de
+alrededor de 0,1~\%, cerca del 5~\% de la caída mediana a las ganas. El ruido de corto plazo fue de
+0,034~$\Omega$ (0,023~\%), del orden del de las sesiones sobre el abdomen.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/control_muslo.pdf}
+    \caption{Registro de control de 62,8~min con los electrodos en la cara anterior del muslo, con
+    la pierna quieta. (a) Variación porcentual de la impedancia respecto del primer minuto
+    ($\Delta Z$), en la misma escala que las sesiones en voluntarios, junto con la recta de la
+    pendiente mediana del llenado y su rango intercuartílico. (b) Detalle de la misma curva: medianas
+    de 10~s, mediana móvil de 60~s y recta de la deriva estimada.}
+    \label{fig:control_muslo}
+\end{figure}
+
 \subsection{Comparación con el prototipo anterior}
 \label{sec:comparacion_prototipo}
 
@@ -3140,7 +3181,9 @@ graduales a la vejiga, el término de agua crece de forma casi lineal con el tie
 sesión, el cuadrado de la correlación entre $W_L(t)$ y $t$ tiene una mediana de 0,89 sin retardo,
 0,93 con 30~min y 0,84 con 90~min ($\rho=0{,}77$ al reunir todas las sesiones). Una curva que
 desciende de forma aproximadamente lineal es, por lo tanto, compatible tanto con una deriva como con
-el llenado producido por el agua, y este protocolo no permite distinguirlos; para hacerlo se
+el llenado producido por el agua, y este protocolo no permite distinguirlos, aunque el registro de
+control en el muslo indica que la deriva de la interfaz es mucho menor que la caída
+(Sección~\ref{sec:control_muslo}); para hacerlo se
 necesitan tomas concentradas en momentos conocidos, que produzcan un término de agua claramente no
 lineal (Anexo~\ref{anexo:eda}, Figuras~\ref{fig:eda_rezago_agua} y~\ref{fig:eda_rezago_ajustes}).
 
@@ -3282,6 +3325,7 @@ evalúan. La última columna indica la sección en la que se presenta y discute 
         \multicolumn{5}{l}{\textit{Estabilidad}} \\
         Constancia de la corriente, $\mathrm{CV}_I$ & $\le 3~\%$ & 1,9~\% (cargas de 97 a 149~$\Omega$) & Sí & \ref{sec:verificacion_corriente} \\
         Deriva con carga fija, $D$ & $\le 0{,}29~\%/\mathrm{h}$ (un décimo de la pendiente mediana del llenado) & $+0{,}04~\%/\mathrm{h}$ (IC~95~\%: $+0{,}004$ a $+0{,}070$), en 68,8~min & Sí & \ref{sec:deriva_carga_fija} \\
+        Deriva sobre el cuerpo en una zona de control, $D$ & $\le 0{,}29~\%/\mathrm{h}$ & $+0{,}14~\%/\mathrm{h}$ (IC~95~\%: $+0{,}09$ a $+0{,}19$), en 62,8~min & Sí & \ref{sec:control_muslo} \\
         \hline
         \multicolumn{5}{l}{\textit{Confiabilidad}} \\
         Margen de seguridad, $\eta$ & $<100~\%$ de ambas referencias & 2,4~\% del límite IEC; 24~\% de la referencia de diseño & Sí & \ref{sec:verificacion_corriente} \\
@@ -3410,16 +3454,21 @@ piel bajo el gel, la transpiración o la temperatura, produciría una curva de f
 asentamiento observado en los primeros minutos muestra que la interfaz efectivamente evoluciona
 durante la sesión, y su cola podría explicar una parte de la caída posterior al basal.
 
-Con los datos disponibles no es posible separar ambos efectos, ya que no se registró una medición de
-control en una zona sin influencia de la vejiga ni una referencia independiente del volumen vesical.
-El ensayo sobre una carga fija permite, en cambio, descartar una tercera causa, la deriva del propio
-equipo: sobre la carga, la impedancia varió a razón de $+0{,}04\%/\mathrm{h}$, unas 70 veces menos
+El registro de control en el muslo permite separar en parte ambos efectos. Con los mismos electrodos
+y la misma separación, sobre una zona sin influencia de la vejiga la impedancia varió a razón de
+$+0{,}14\%/\mathrm{h}$, unas 21 veces menos que en el abdomen y en sentido contrario
+(Sección~\ref{sec:control_muslo}). Una deriva de la interfaz de la magnitud necesaria para explicar
+la caída abdominal debería haber aparecido también allí. El ensayo sobre una carga fija descarta,
+además, una tercera causa, la deriva del propio equipo: sobre la carga, la impedancia varió a razón de $+0{,}04\%/\mathrm{h}$, unas 70 veces menos
 que la pendiente mediana del llenado y en sentido contrario, y no cambió más del 0,2~\% en todo el
 registro (Sección~\ref{sec:deriva_carga_fija}). Además, con el equipo recién encendido no apareció
 ningún transitorio inicial, por lo que el asentamiento de los primeros minutos se origina en el
-contacto con la piel y no en el calentamiento de la electrónica. La pregunta queda reducida, por lo
-tanto, a la interfaz o al llenado, con la salvedad, señalada al discutir el desempeño del equipo, de
-que el ensayo se realizó sin electrodos.
+contacto con la piel y no en el calentamiento de la electrónica. En conjunto, ambos ensayos indican
+que la caída medida en el abdomen no se explica por la deriva del instrumento ni por la de la
+interfaz, y la atribuyen al tejido abdominal, de manera compatible con el llenado vesical. Esta
+conclusión se apoya, sin embargo, en un único registro de control de una persona, y el tejido del
+muslo difiere del abdominal; tampoco se contó con una referencia independiente del volumen
+vesical.
 
 Además, la medición superficial no registra únicamente la vejiga, sino también la contribución
 eléctrica de la piel, la grasa, los músculos, otros órganos y los fluidos atravesados por la
@@ -3520,18 +3569,18 @@ Por último, las mediciones se realizaron con dos placas y dos configuraciones d
 conversión a una escala común supone que el detector de ambas placas se comporta de igual manera.
 La duración del llenado se midió desde el basal y no desde la micción previa, por lo que subestima
 en 10 a 15~min la duración real del llenado.
-Asimismo, no se realizaron mediciones de control en una zona sin influencia de la vejiga, que
-permitirían cuantificar la deriva de la interfaz electrodo--piel.
+Asimismo, el control en una zona sin influencia de la vejiga se limitó a un registro de un
+participante en el muslo, cuyo tejido difiere del abdominal, por lo que no permite estimar la
+variabilidad de la deriva de la interfaz entre personas y sesiones.
 
 \section{Perspectivas futuras}
 
 A partir de estos resultados se proponen varias líneas de trabajo:
 \begin{itemize}
-    \item \textbf{Separar el llenado de la deriva.} Descartada la deriva del equipo sobre una
-    carga fija, conviene repetir ese ensayo con una impedancia en serie con los electrodos de
-    corriente que represente el contacto con la piel, e incorporar mediciones de control en una zona
-    alejada de la vejiga, por ejemplo el muslo, que permitirían cuantificar la deriva de la interfaz
-    y corregirla.
+    \item \textbf{Ampliar los controles.} El registro en el muslo indicó una deriva de la interfaz
+    mucho menor que la caída en el abdomen. Repetirlo en más participantes y sesiones, y realizarlo en
+    paralelo con las mediciones sobre el abdomen, permitiría cuantificar esa deriva y corregirla en
+    cada registro.
     \item \textbf{Aumentar la sensibilidad al llenado.} Conviene evaluar arreglos con mayor
     separación entre los electrodos de medición, que aumenten la contribución de las estructuras
     profundas, manteniendo una colocación reproducible.
@@ -3586,7 +3635,8 @@ en una base de datos con control de acceso e identificación anónima de los par
 \paragraph{Métricas de evaluación.} Se definieron métricas con criterios de aceptación para el
 desempeño metrológico, la estabilidad, la confiabilidad y la utilidad predictiva del sistema. El
 equipo cumple todos los criterios evaluados en laboratorio, incluida una deriva sobre carga fija unas
-70 veces menor que la pendiente mediana del llenado; los criterios que no se cumplen corresponden a
+70 veces menor que la pendiente mediana del llenado, y la deriva medida sobre el cuerpo, en una zona
+sin influencia de la vejiga, fue unas 20 veces menor y de signo contrario; los criterios que no se cumplen corresponden a
 la reproducibilidad de la señal fisiológica y a su capacidad predictiva.
 
 \paragraph{Estudio experimental y predicción.} La impedancia abdominal descendió durante el llenado

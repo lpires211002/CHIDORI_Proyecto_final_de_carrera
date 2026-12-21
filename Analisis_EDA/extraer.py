@@ -42,6 +42,7 @@ import datetime as dt
 import getpass
 import json
 import sys
+import time
 from collections import defaultdict
 from pathlib import Path
 
@@ -51,7 +52,8 @@ import requests
 import config as C
 
 PAGINA = 1000          # PostgREST corta en 1000 filas e ignora un limit mayor
-TIMEOUT = 60
+TIMEOUT = 120          # segundos por pedido
+ESPERAS = (5, 20, 60)  # reintentos ante un corte de red o un 502/503/504/429 de la base
 
 
 def leer_env(path):
@@ -69,6 +71,9 @@ def leer_env(path):
 
 class ErrorBase(RuntimeError):
     pass
+
+
+FALLO = "FALLÓ la descarga"
 
 
 class Supabase:
@@ -96,10 +101,25 @@ class Supabase:
         return h
 
     def get(self, tabla, params, extra=None):
-        r = self.http.get(f"{self.url}/rest/v1/{tabla}", params=params, headers=self._h(extra), timeout=TIMEOUT)
-        if r.status_code >= 300:
-            raise ErrorBase(f"{tabla}: {r.status_code} {r.text[:300]}")
-        return r
+        """GET con reintentos. Un corte de red o una base saturada (timeout,
+        502/503/504/429) se reintenta con espera creciente; un error de la
+        consulta (incluido el 57014 de la vista) no, porque se repetiría igual."""
+        for intento, espera in enumerate((*ESPERAS, None), 1):
+            try:
+                r = self.http.get(f"{self.url}/rest/v1/{tabla}", params=params,
+                                  headers=self._h(extra), timeout=TIMEOUT)
+            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+                motivo = f"sin respuesta ({type(e).__name__})"
+            else:
+                if r.status_code < 300:
+                    return r
+                if r.status_code not in (429, 502, 503, 504):
+                    raise ErrorBase(f"{tabla}: {r.status_code} {r.text[:300]}")
+                motivo = f"HTTP {r.status_code}"
+            if espera is None:
+                raise ErrorBase(f"{tabla}: {motivo} después de {intento} intentos")
+            print(f"    {tabla}: {motivo}; reintento {intento}/{len(ESPERAS)} en {espera} s", flush=True)
+            time.sleep(espera)
 
     def todo(self, tabla, params):
         """GET paginado por offset. Solo para tablas chicas (sesiones, eventos)."""
@@ -315,9 +335,15 @@ def main():
         if destino.exists() and not a.refrescar:
             n = len(pd.read_csv(destino))
         else:
-            med = pd.DataFrame(sb.mediciones_editadas(e["session_id"], e["version"]),
-                               columns=["idx", "elapsed_time", "impedance", "impedance_raw",
-                                        "voltage_v", "interpolated"])
+            try:
+                med = pd.DataFrame(sb.mediciones_editadas(e["session_id"], e["version"]),
+                                   columns=["idx", "elapsed_time", "impedance", "impedance_raw",
+                                            "voltage_v", "interpolated"])
+            except ErrorBase as err:
+                print(f"  editada {e['session_id'][:8]}: NO SE PUDO BAJAR ({err})")
+                controles_ed.append({"session_id": e["session_id"], "version": e["version"],
+                                     "muestras": 0, "estado": FALLO})
+                continue
             med.to_csv(destino, index=False)
             n = len(med)
         estado = "OK" if n == int(e["n_muestras"]) else f"DIFERENTE (la base dice {e['n_muestras']})"
@@ -332,8 +358,15 @@ def main():
         if destino.exists() and not a.refrescar:
             med = pd.read_csv(destino)
         else:
-            med = pd.DataFrame(sb.mediciones(sid), columns=["id", "elapsed_time", "impedance",
-                                                            "impedance_raw", "voltage_v"])
+            try:
+                med = pd.DataFrame(sb.mediciones(sid), columns=["id", "elapsed_time", "impedance",
+                                                                "impedance_raw", "voltage_v"])
+            except ErrorBase as err:
+                print(f"  [{i:>2}/{len(sesiones)}] {s.get('paciente') or '—':>6} "
+                      f"s{s.get('nro_sesion') or '?'}: NO SE PUDO BAJAR ({err})")
+                controles.append({"session_id": sid, "paciente": s.get("paciente"),
+                                  "nro_sesion": s.get("nro_sesion"), "muestras": 0, "estado": FALLO})
+                continue
             med.drop(columns=["id"]).to_csv(destino, index=False)
         n = len(med)
         esperado = s.get("n_muestras")
@@ -362,6 +395,11 @@ def main():
         "ediciones": len(ediciones or []),
         "controles_editadas": controles_ed,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
+    fallidas = [c for c in controles + controles_ed if c["estado"] == FALLO]
+    if fallidas:
+        print(f"\nFALTAN {len(fallidas)} sesión(es): la base no respondió. Volvé a correr extraer.py:"
+              " baja solo las que faltan (las demás ya quedaron guardadas).")
+        sys.exit(1)
     malas = [c for c in controles if c["estado"] not in ("OK",)]
     print(f"Listo. {len(malas)} sesión(es) sin conteo OK." if malas else "Listo. Conteos OK.")
 

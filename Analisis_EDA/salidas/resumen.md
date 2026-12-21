@@ -1,6 +1,6 @@
 # Chidori · EDA etapa III · inventario
 
-Extracción: 2026-12-20T18:26:35 · 41 sesiones · 10 sujetos · 487525 muestras
+Extracción: 2026-12-21T09:35:33 · 42 sesiones · 10 sujetos · 501230 muestras
 
 **Aptas para el EDA: 31 sesiones de 9 sujetos** (abdomen; los controles en otro sitio van aparte).
 
@@ -10,9 +10,9 @@ Extracción: 2026-12-20T18:26:35 · 41 sesiones · 10 sujetos · 487525 muestras
 
 | motivo | excluye | sesiones |
 |---|---|---|
-| sin_tomas_registradas | aviso | 10 |
+| sin_tomas_registradas | aviso | 11 |
+| app:no_apta | sí | 10 |
 | cal_no_confirmada | aviso | 10 |
-| app:no_apta | sí | 9 |
 | escalones | aviso | 3 |
 | fin_con_artefactos | aviso | 3 |
 | llenado_corto | aviso | 3 |
@@ -38,7 +38,7 @@ Origen probable: `commitSession` sube sesión, mediciones y eventos en pasos sep
 |---|---|---|
 | P-001 | 1 | 0 |
 | P-002 | 5 | 4 |
-| P-003 | 9 | 7 |
+| P-003 | 10 | 7 |
 | P-004 | 7 | 5 |
 | P-005 | 3 | 3 |
 | P-006 | 3 | 2 |
@@ -100,7 +100,7 @@ Mediana de Z0 (Ω) de las sesiones con basal válida (aptas o no). Si la escala 
 | sujeto | placa 1 · R9 2,2k | placa 1 · R9 1,2k | placa 3.1 |
 |---|---|---|---|
 | P-002 | 129,8 | 131,1 | — |
-| P-003 | 154,5 | 148,4 | 161,7 |
+| P-003 | 154,5 | 148,4 | 156,6 |
 | P-004 | 160,6 | 155,0 | 152,3 |
 | P-005 | — | 129,7 | 145,8 |
 | P-006 | — | 141,2 | 140,7 |
