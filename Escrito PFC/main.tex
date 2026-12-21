@@ -130,6 +130,7 @@ monitoreo no invasivo, fuente de Howland, predicción del deseo miccional.
     FN & Falsos negativos \\
     FP & Falsos positivos \\
     FS & Fondo de escala (\textit{Full Scale}) \\
+    HR & Cociente de riesgos (\textit{Hazard Ratio}) \\
     HTTPS & Protocolo seguro de transferencia de hipertexto (\textit{Hypertext Transfer Protocol Secure}) \\
     IC & Intervalo de confianza \\
     ICC & Coeficiente de correlación intraclase (\textit{Intraclass Correlation Coefficient}) \\
@@ -265,6 +266,8 @@ ecuación. Salvo que se indique otra cosa, el tiempo $t$ se mide en minutos desd
     $L$, $m$ & Retardo medio [min] y forma de la gamma del modelo de rezago hídrico \\
     $\alpha_s$, $\gamma_s$, $\gamma$ & Nivel propio de la sesión $s$ [\%] y pendiente de la deriva, propia o común [\%/h] \\
     $\beta_W$ & Coeficiente del agua: cambio de $\Delta Z$ por litro llegado a la vejiga [\%/L] \\
+    $h_i(t)$, $h_0(t)$ & Riesgo instantáneo de alcanzar el deseo miccional en la sesión $i$ y riesgo base del modelo de Cox \\
+    $x_i(t)$, $\beta$ & Covariable de la sesión $i$ en el instante $t$ y su coeficiente en el modelo de Cox \\
     $R^2$ & Coeficiente de determinación \\
     $\rho$ & Coeficiente de correlación de Spearman \\
     $p$, $q_{\mathrm{BH}}$ & Valor $p$ y valor ajustado por Benjamini--Hochberg \\
@@ -2082,6 +2085,39 @@ efecto del agua, con $\beta_W$, expresado como cambio porcentual de la impedanci
 la vejiga, con un intervalo de confianza del 95~\% obtenido por \textit{bootstrap} de participantes en
 el retardo de mejor ajuste de cada variante.
 
+\paragraph{Análisis de supervivencia.}
+Como complemento del modelo de rezago, se planteó la pregunta en términos del momento en que
+aparece el deseo miccional: si el agua ingerida o la caída de la impedancia adelantan ese momento.
+Para ello se utilizó un modelo de riesgos proporcionales de Cox \cite{cox1972regression}, propio del
+análisis de supervivencia, en el que el evento es el deseo miccional y el tiempo se cuenta desde el
+basal. El modelo describe la probabilidad instantánea de que la sesión $i$ alcance el deseo en el
+instante $t$, dado que todavía no lo alcanzó, como
+\begin{equation}
+    h_i(t)=h_0(t)\,e^{\beta\,x_i(t)},
+\end{equation}
+donde $h_0(t)$ es un riesgo base común, que no se especifica, y $x_i(t)$ es la covariable de la
+sesión en ese instante. El cociente de riesgos $\mathrm{HR}=e^{\beta}$ indica cuánto se multiplica la
+probabilidad instantánea de alcanzar el deseo por cada unidad adicional de la covariable: un
+$\mathrm{HR}$ mayor que 1 indica que el deseo llega antes, y un $\mathrm{HR}$ igual a 1, que la covariable
+no influye.
+
+El modelo se estima comparando, en cada instante en que una sesión alcanza el deseo, el valor de la
+covariable de esa sesión con el de las sesiones que en ese mismo instante todavía no lo alcanzaron.
+Como todas las comparaciones se hacen a igual tiempo transcurrido, el efecto de la covariable no se
+confunde con el del tiempo, que era la principal dificultad del modelo de rezago. Las covariables se
+actualizaron minuto a minuto, mediante el formato de intervalos de inicio y fin
+\cite{andersen1982cox}, y se evaluaron por separado, dado el número reducido de eventos:
+\begin{itemize}
+    \item el agua que ya llegó a la vejiga, $W_L(t)$, en unidades de 100~mL y con retardos de 0, 30,
+    60 y 90~min, en las 25 sesiones con tomas registradas;
+    \item la caída de la impedancia desde el basal hasta ese minuto, en puntos porcentuales, en las
+    31 sesiones aptas; como sensibilidad, se repitió el modelo estratificado por participante, es
+    decir, comparando solo sesiones de una misma persona.
+\end{itemize}
+La significación se evaluó con la prueba de razón de verosimilitud, y los intervalos de confianza
+del 95~\% del $\mathrm{HR}$ se obtuvieron por \textit{bootstrap} de participantes, con 300
+remuestreos, para tener en cuenta que las sesiones de una misma persona no son independientes.
+
 \paragraph{Modelos personalizados.}
 Los modelos por participante se evaluaron en los seis participantes con al menos tres sesiones
 aptas (\texttt{P-002}, \texttt{P-003}, \texttt{P-004}, \texttt{P-005}, \texttt{P-007} y
@@ -3097,6 +3133,40 @@ el llenado producido por el agua, y este protocolo no permite distinguirlos; par
 necesitan tomas concentradas en momentos conocidos, que produzcan un término de agua claramente no
 lineal (Anexo~\ref{anexo:eda}, Figuras~\ref{fig:eda_rezago_agua} y~\ref{fig:eda_rezago_ajustes}).
 
+El análisis de supervivencia, que compara las sesiones a igual tiempo transcurrido, conduce a la
+misma conclusión (Tabla~\ref{tab:cox}). Las 31 sesiones aptas terminaron con el deseo miccional, sin
+censura, entre los 9 y los 88~min del basal, con una mediana de 49~min (Anexo~\ref{anexo:eda},
+Figura~\ref{fig:eda_supervivencia}). El agua que ya llegó a la vejiga no adelantó el deseo con
+ninguno de los retardos evaluados: los $\mathrm{HR}$ fueron menores que 1, es decir, en el sentido
+opuesto al esperado, y todos los intervalos incluyen el 1. Esa tendencia probablemente refleja que
+los participantes siguieron bebiendo mientras no tenían ganas, y no que el agua retrase el deseo. La
+caída de la impedancia tuvo el sentido esperado: cada punto porcentual adicional de caída multiplicó
+por 1,22 la probabilidad instantánea de alcanzar el deseo, y por 1,36 al comparar solo sesiones de
+una misma persona, pero ninguno de los dos efectos se distingue de cero. Con 31 eventos de 9
+participantes, el análisis solo tiene potencia para detectar efectos grandes.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Modelos de riesgos proporcionales de Cox para el tiempo hasta el deseo miccional, con
+    covariables actualizadas minuto a minuto. Un $\mathrm{HR}$ mayor que 1 indica que el deseo llega
+    antes. IC~95~\% por \textit{bootstrap} de participantes (300 remuestreos); $p$ de la prueba de
+    razón de verosimilitud.}
+    \label{tab:cox}
+    \small
+    \begin{tabular}{lccccc}
+        \hline
+        \textbf{Covariable} & \textbf{Unidad} & \textbf{Sesiones} & \textbf{HR} & \textbf{IC 95~\%} & $\boldsymbol{p}$ \\
+        \hline
+        Agua llegada, $L=0$~min & 100~mL & 25 & 0,93 & 0,82 -- 1,20 & 0,14 \\
+        Agua llegada, $L=30$~min & 100~mL & 25 & 0,88 & 0,65 -- 1,51 & 0,14 \\
+        Agua llegada, $L=60$~min & 100~mL & 25 & 0,75 & 0,47 -- 4,10 & 0,12 \\
+        Agua llegada, $L=90$~min & 100~mL & 25 & 0,57 & 0,32 -- 19,0 & 0,13 \\
+        Caída de $Z$ & 1~\% & 31 & 1,22 & 0,87 -- 1,81 & 0,17 \\
+        Caída de $Z$, estratificado por participante & 1~\% & 31 & 1,36 & 0,79 -- 2,51 & 0,15 \\
+        \hline
+    \end{tabular}
+\end{table}
+
 \subsubsection{Modelos personalizados}
 \label{sec:res_personalizados}
 
@@ -3153,6 +3223,7 @@ resultados.
         $|\Delta Z|$ mediano en reacomodos ($n=20$) & 0,12~\% \\
         $\mathrm{ICC}(1)$ de la caída / de la pendiente & 0,17 / 0,46 \\
         $R^2$ dentro de la sesión: deriva (c) / deriva y agua (a) & 0,907 / 0,908 \\
+        HR de Cox: caída de $Z$ / agua con $L=30$~min & 1,22 / 0,88 (n.\,s.) \\
         Diferencia toma -- azar entre $+5$ y $+30$~min (84 tomas) & $-0{,}10$ a $+0{,}11~\%$ \\
         MAE del momento de las ganas: reloj personal / mejor umbral & 17,6 / 36,9~min \\
         Participantes en que la caída reduce el error (distinguible de cero) & 4 de 6 (2) \\
@@ -3305,7 +3376,9 @@ se relaciona con el agua ingerida durante el protocolo. En las 25 sesiones con t
 cada sesión explica el 91~\% de la curva, agregar el agua con cualquier retardo no mejora el ajuste,
 en parte porque el término de agua crece casi linealmente con el tiempo,
 las tomas no producen un cambio distinguible de la deriva de fondo y las sesiones sin tomas
-registradas descienden incluso más rápido. Este comportamiento admite dos lecturas. Por un lado, la
+registradas descienden incluso más rápido. El análisis de supervivencia, que evita la confusión con
+el tiempo al comparar las sesiones a igual tiempo transcurrido, tampoco mostró que el agua
+ingerida adelante el deseo miccional. Este comportamiento admite dos lecturas. Por un lado, la
 producción de orina es un proceso continuo, que no depende de manera inmediata de cada toma, por lo
 que un llenado aproximadamente lineal es fisiológicamente esperable en el intervalo de una sesión.
 La velocidad de ese llenado depende, además, del estado de la persona antes de la medición: la
@@ -3384,6 +3457,9 @@ remanente, de 10 a 17~min, junto con una alarma que es algo más precisa que la 
 sensible, indica que el sistema todavía no permite un aviso confiable. Todos los aciertos de la
 alarma se produjeron en llenados de más de 44~min, mientras que las sesiones más cortas terminaron
 sin aviso: en ellas, las ganas llegan antes de que la caída de impedancia alcance a anticiparlas.
+El análisis de supervivencia apunta en la misma dirección: a igual tiempo transcurrido, las sesiones
+con mayor caída tendieron a alcanzar antes el deseo, pero el efecto no se distinguió de cero con 31
+eventos, por lo que una muestra mayor sería necesaria para confirmarlo.
 En términos de la hipótesis de trabajo, la bioimpedancia abdominal refleja el llenado en su
 tendencia, pero con la configuración actual no es suficiente por sí sola para anticipar el deseo
 miccional con la antelación y la confiabilidad que requiere una alarma.
@@ -3635,6 +3711,17 @@ Este anexo reúne figuras complementarias de la Sección~\ref{sec:mediciones_vol
     $L=10$~min, variante (b), y deriva lineal de cada sesión, variante (c), en las ocho sesiones de
     mayor duración con tomas registradas. Las líneas verticales indican las tomas de líquido.}
     \label{fig:eda_rezago_ajustes}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/EDA/18_supervivencia.png}
+    \caption{Análisis de supervivencia sobre las 31 sesiones aptas: (a) curva de Kaplan--Meier de la
+    fracción de sesiones que todavía no alcanzaron el deseo miccional en función del tiempo desde el
+    basal, y (b) caída de la impedancia desde el basal hasta el deseo miccional (punto) en cada
+    sesión, coloreada según la duración del llenado. El deseo aparece con caídas de entre
+    aproximadamente 0 y 7~\%, sin un nivel común.}
+    \label{fig:eda_supervivencia}
 \end{figure}
 
 \begin{figure}[htbp]
