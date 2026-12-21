@@ -14,6 +14,7 @@ d761b5a1-9ca9-4435-9ab0-fc307bc667e5,P-003,2,2026-08-15,,,,,,,,libre,si,llenado_
 04be0411-d102-40d5-ab41-e27c8f3f8a99,P-003,7,2026-11-15,,,,,,,,libre,si,,ganas
 dedda0d1-a155-4414-b714-fa066815543b,P-003,8,2026-08-06,,,,,,,,libre,si,cal_no_confirmada,ganas
 ba8384cf-93bc-46e1-9d89-d5660367856f,P-003,9,2026-12-21,,muslo,,,,,"control de deriva: electrodos en cara anterior del muslo, tramo quieto recortado en la app",libre,si,sin_tomas_registradas,ganas
+aca25a04-394c-4cfa-bb4c-1190a617c4fc,P-003,10,2026-12-21,li2019,,no,configuracion de electrodos de Li et al. (exploratoria),,,replica Fig. electrodos Li 2019; sentado; sin ingesta; termino con ganas,libre,si,sin_tomas_registradas,ganas
 f0827cfe-234e-4d3c-a13f-74073701dff5,P-003,,2026-07-26,,,,,,,,libre,si,sin_tomas_registradas;adc_lineal;cal_no_confirmada,ganas
 79758fbc-a7d0-446c-8385-4123ff55b11c,P-004,1,2026-08-18,,,,,,,,libre,si,escalones;basal_con_artefactos;fin_con_artefactos;sin_tomas_registradas;cal_no_confirmada,ganas
 4d7bfcba-5a1a-417a-bb86-5d54055a7391,P-004,5,2026-09-02,,,,,,,,libre,si,sin_tomas_registradas;cal_no_confirmada,ganas

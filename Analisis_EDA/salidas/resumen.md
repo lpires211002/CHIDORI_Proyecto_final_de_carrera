@@ -1,16 +1,16 @@
 # Chidori · EDA etapa III · inventario
 
-Extracción: 2026-12-21T09:35:33 · 42 sesiones · 10 sujetos · 501230 muestras
+Extracción: 2026-12-21T17:40:34 · 43 sesiones · 10 sujetos · 515865 muestras
 
-**Aptas para el EDA: 31 sesiones de 9 sujetos** (abdomen; los controles en otro sitio van aparte).
+**Aptas para el EDA: 32 sesiones de 9 sujetos** (abdomen; los controles en otro sitio van aparte).
 
-**Escala: calibración por cargas** (recta de banco 7,14 mV/Ω, -47 mV; antes del 27/09 × 1,85 por R9). Caída mediana de las aptas: 2,18 % con esta escala, 1,88 % con la Z de la base (cal 6).
+**Escala: calibración por cargas** (recta de banco 7,14 mV/Ω, -47 mV; antes del 27/09 × 1,85 por R9). Caída mediana de las aptas: 2,36 % con esta escala, 2,01 % con la Z de la base (cal 6).
 
 ## Motivos (una sesión puede tener varios)
 
 | motivo | excluye | sesiones |
 |---|---|---|
-| sin_tomas_registradas | aviso | 11 |
+| sin_tomas_registradas | aviso | 12 |
 | app:no_apta | sí | 10 |
 | cal_no_confirmada | aviso | 10 |
 | escalones | aviso | 3 |
@@ -21,6 +21,7 @@ Extracción: 2026-12-21T09:35:33 · 42 sesiones · 10 sujetos · 501230 muestras
 | posible_prueba | aviso | 1 |
 | sin_basal | sí | 1 |
 | muy_corta | sí | 1 |
+| control_muslo | aviso | 1 |
 | muy_corta_estricta | aviso | 1 |
 | duplicada | sí | 1 |
 
@@ -38,7 +39,7 @@ Origen probable: `commitSession` sube sesión, mediciones y eventos en pasos sep
 |---|---|---|
 | P-001 | 1 | 0 |
 | P-002 | 5 | 4 |
-| P-003 | 10 | 7 |
+| P-003 | 11 | 8 |
 | P-004 | 7 | 5 |
 | P-005 | 3 | 3 |
 | P-006 | 3 | 2 |
@@ -63,6 +64,7 @@ Caída = (Z0 − Zf) / Z0. Z0 = mediana del minuto que empieza a los 10 min (des
 | P-003 | 6 | 30/10 | si | fin_registro | 15 | 100 | 156,6 | 1,5 | 1,7 | 3,1 | 0,15 | -7,02 | 0 % |
 | P-003 | 7 | 15/11 | si | fin_registro | 49 | 600 | 166,9 | 1,0 | 4,3 | 5,3 | 0,38 | -5,46 | 0 % |
 | P-003 | 8 | 06/08 | si | fin_registro | 15 | 300 | 292,7 | 3,0 | 1,1 | 4,1 | 0,10 | -9,82 | 0 % |
+| P-003 | 10 | 21/12 | si | fin_registro | 57 | — | 169,9 | 1,2 | 6,2 | 7,3 | 0,55 | -6,61 | 0 % |
 | P-003 | — | 26/07 | si | fin_registro | 58 | — | 207,2 | 0,9 | 0,8 | 1,6 | 0,07 | -2,12 | 0 % |
 | P-004 | 5 | 02/09 | si | fin_registro | 88 | — | 166,4 | 0,4 | 3,3 | 3,7 | 0,29 | -2,25 | 0 % |
 | P-004 | 9 | 27/09 | si | fin_registro | 78 | 1500 | 155,0 | -0,4 | 2,5 | 2,1 | 0,22 | -2,23 | 1 % |
@@ -87,8 +89,8 @@ Caída = (Z0 − Zf) / Z0. Z0 = mediana del minuto que empieza a los 10 min (des
 
 ## Asentamiento de los primeros minutos
 
-- mediana del asentamiento (0 a 10 min): 1,02 % · sesiones con más de 1 %: 17 de 31
-- sesiones donde cayó más en los primeros 10 min que en todo el resto: 10 de 31
+- mediana del asentamiento (0 a 10 min): 1,02 % · sesiones con más de 1 %: 18 de 32
+- sesiones donde cayó más en los primeros 10 min que en todo el resto: 10 de 32
 - fracción de la caída «desde el inicio» que es asentamiento (mediana): 32 %
 
 Con la basal en el primer minuto, el asentamiento se cuenta como llenado. Para que no pase: esperar la estabilización antes de tocar Iniciar (o dejar que el análisis tome la basal más tarde, como acá).
@@ -100,7 +102,7 @@ Mediana de Z0 (Ω) de las sesiones con basal válida (aptas o no). Si la escala 
 | sujeto | placa 1 · R9 2,2k | placa 1 · R9 1,2k | placa 3.1 |
 |---|---|---|---|
 | P-002 | 129,8 | 131,1 | — |
-| P-003 | 154,5 | 148,4 | 156,6 |
+| P-003 | 154,5 | 148,4 | 161,7 |
 | P-004 | 160,6 | 155,0 | 152,3 |
 | P-005 | — | 129,7 | 145,8 |
 | P-006 | — | 141,2 | 140,7 |
@@ -111,7 +113,7 @@ Escala: recta de banco por cargas; la placa 1 con R9 2,2k además × 1,85. Con l
 
 ## ¿Cae siempre? (prueba de signos)
 
-- por sesión: cae en 30 de 31 · p = 0,0000 (optimista: las sesiones de un mismo sujeto no son independientes)
+- por sesión: cae en 31 de 32 · p = 0,0000 (optimista: las sesiones de un mismo sujeto no son independientes)
 - por sujeto (mediana de sus sesiones): cae en 9 de 9 · p = 0,0039 ← esta es la que se puede citar
 
 ## ¿Umbral universal o personal?
@@ -119,7 +121,7 @@ Escala: recta de banco por cargas; la placa 1 con R9 2,2k además × 1,85. Con l
 | sujeto | n | caída % media | DE | CV | caída dB mediana | hasta ganas (min) | %/h mediana |
 |---|---|---|---|---|---|---|---|
 | P-002 | 4 | 1,0 | 1,1 | 1,13 | 0,06 | 45 | -1,04 |
-| P-003 | 7 | 3,3 | 2,2 | 0,66 | 0,36 | 49 | -7,02 |
+| P-003 | 8 | 3,7 | 2,3 | 0,62 | 0,37 | 51 | -6,81 |
 | P-004 | 5 | 2,6 | 1,2 | 0,45 | 0,28 | 78 | -2,25 |
 | P-005 | 3 | 1,0 | 1,2 | 1,22 | 0,14 | 45 | -1,45 |
 | P-006 | 2 | 2,6 | 1,6 | 0,63 | 0,23 | 39 | -7,49 |
@@ -128,9 +130,9 @@ Escala: recta de banco por cargas; la placa 1 con R9 2,2k además × 1,85. Con l
 | P-009 | 2 | 3,3 | 1,6 | 0,49 | 0,29 | 50 | -3,87 |
 | P-010 | 2 | 0,3 | 0,1 | 0,30 | 0,02 | 50 | 0,13 |
 
-- DE dentro del sujeto (agrupada): 1,55 pp · DE entre sujetos (de las medias): 1,14 pp
-- ICC(1) de la caída %: 0,17 (cerca de 1 = cada persona tiene su caída típica → umbral personal; cerca de 0 = la caída varía igual dentro que entre personas)
-- Hipótesis de la app (ganas a 1,5 dB): mediana de los sujetos 0,23 dB · sesiones por encima de 1,5 dB: 0 de 31
+- DE dentro del sujeto (agrupada): 1,61 pp · DE entre sujetos (de las medias): 1,19 pp
+- ICC(1) de la caída %: 0,21 (cerca de 1 = cada persona tiene su caída típica → umbral personal; cerca de 0 = la caída varía igual dentro que entre personas)
+- Hipótesis de la app (ganas a 1,5 dB): mediana de los sujetos 0,23 dB · sesiones por encima de 1,5 dB: 0 de 32
 
 ## Respuesta a cada toma de agua
 
@@ -144,6 +146,6 @@ Si el exceso es claramente negativo, parte de la caída aparece minutos después
 ## Antes de mirar correlaciones
 
 - Variables del sujeto (sexo, edad, altura, IMC): n efectivo = 9 sujetos. Umbral aproximado de |ρ| para p < 0,05: 0,67.
-- Variables de sesión: n = 31 sesiones, pero agrupadas por sujeto. Umbral aproximado: 0,36 (optimista).
+- Variables de sesión: n = 32 sesiones, pero agrupadas por sujeto. Umbral aproximado: 0,35 (optimista).
 - Con 10 covariables probadas, la chance de al menos un falso positivo es ~40 %.
 - La caída % depende de la ordenada de la recta de calibración: caída = ΔVadc / (Vadc0 + 0,047) con la calibración por cargas (con la cal 6 era ΔVadc / (Vadc0 + 0,260)).

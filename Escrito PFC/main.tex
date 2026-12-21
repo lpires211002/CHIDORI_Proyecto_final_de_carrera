@@ -760,6 +760,7 @@ aplicación en el prototipo requiere evaluar repetibilidad y sensibilidad entre 
 \cite{li2019electrode}.
 
 \subsubsection{Frecuencia de excitación}
+\label{sec:frecuencia_excitacion}
 
 La elección de la frecuencia de excitación surge de los fenómenos descriptos en las subsecciones
 anteriores. A frecuencias bajas, la corriente circula principalmente por el medio extracelular y
@@ -1863,6 +1864,16 @@ pudiera alterar el contacto, como un cambio de postura, un movimiento brusco o u
 despegaba y se volvía a presionar, se registró con la marca de evento especial (\textit{E}) de la
 interfaz, denominada en adelante marca de reacomodo.
 
+\paragraph{Configuración alternativa de los electrodos.}
+Para explorar si un arreglo más separado aumenta la sensibilidad al llenado, se realizó una sesión
+adicional con un participante (\texttt{P-003}) con la configuración de Li et al.
+\cite{li2019electrode}, replicada tal como se muestra en la Figura~\ref{fig:electrodos_li2019}: los
+electrodos de inyección a 3~cm a ambos lados de la línea media, en el punto medio entre el ombligo y
+la sínfisis del pubis, y los de medición sobre los laterales del abdomen, al mismo nivel, a la altura
+de las crestas ilíacas. El participante permaneció sentado, no ingirió líquidos durante la sesión y
+la sesión terminó con el deseo miccional. Se analizó con el mismo procesamiento que el resto, pero no
+forma parte de las 40 sesiones del estudio.
+
 \paragraph{Mediciones repetidas.}
 Cada participante completó varias sesiones siguiendo el mismo protocolo, y en cada registro se dejó
 constancia del número de sesión. Esta información permite distinguir, en el análisis posterior, la
@@ -2948,6 +2959,22 @@ alrededor de 0,1~\%, cerca del 5~\% de la caída mediana a las ganas. El ruido d
     \label{fig:control_muslo}
 \end{figure}
 
+\subsection{Configuración alternativa de los electrodos}
+\label{sec:config_li}
+
+En la sesión con la configuración de Li et al. (Figura~\ref{fig:electrodos_li2019}), la impedancia
+descendió de forma prácticamente lineal desde el basal hasta el deseo miccional ($R^2=0{,}994$), con
+una caída del 5,25~\% en 57,3~min y una pendiente de $-5{,}6\%/\mathrm{h}$, unas 1,9 veces la
+pendiente mediana del grupo. El ruido de corto plazo fue de 0,035~\%. Medida como en el trabajo de
+Li et al., entre la primera y la última medición, la variación fue del 6,2~\%, frente a una mediana
+del 3,4~\% en las 31 sesiones aptas con el arreglo compacto y del 4,5~\% en las sesiones de
+\texttt{P-003}. La pendiente se encuentra, sin embargo, dentro del rango de las sesiones del mismo
+participante con el arreglo compacto, de $-2{,}1$ a $-9{,}8\%/\mathrm{h}$, por lo que con una única
+sesión no es posible afirmar que esta configuración aumente la sensibilidad al llenado. En cualquier
+caso, la variación quedó muy por debajo de la informada por Li et al. con esa misma configuración, de
+$27{,}5\pm14{,}7~\%$ en promedio y de al menos 14,3~\% en cada uno de sus ocho voluntarios
+\cite{li2019electrode}.
+
 \subsection{Comparación con el prototipo anterior}
 \label{sec:comparacion_prototipo}
 
@@ -3423,9 +3450,10 @@ principalmente del cuerpo y del contacto.
 La impedancia descendió entre el basal y el deseo miccional en todos los participantes, lo que
 coincide con lo esperado por el aumento de un volumen de orina, más conductor que los tejidos
 circundantes, en el trayecto de la corriente (Sección~\ref{sec:bioz_llenado}). Sin embargo, la
-magnitud del cambio fue pequeña: la caída mediana fue del 2,18~\%, mientras que Li et al.
-informaron una variación relativa media de la tensión del 27,5~\% con su configuración más sensible
-\cite{li2019electrode}. Una explicación posible es la geometría del arreglo. En el trabajo de Li et
+magnitud del cambio fue pequeña. Medida como en el trabajo de Li et al., entre la primera y la
+última medición, la variación mediana fue del 3,4~\%, mientras que ellos informaron una variación
+relativa media de la tensión del 27,5~\% con su configuración más sensible y de al menos 14,3~\% en
+cada voluntario \cite{li2019electrode}. Una primera explicación posible es la geometría del arreglo. En el trabajo de Li et
 al., los electrodos de medición se ubican sobre los laterales del abdomen, mientras que en este
 trabajo los cuatro electrodos se dispusieron en un arreglo compacto, con 1,5~cm entre bordes. En un
 arreglo tetrapolar, la profundidad de la región que aporta a la medición aumenta con la separación
@@ -3433,6 +3461,27 @@ entre electrodos \cite{grimnes2015bioimpedance}, por lo que una separación pequ
 sensibilidad en la piel, el tejido adiposo y el músculo, y reduce la contribución de la vejiga. La
 separación fija favoreció la reproducibilidad y la colocación por el propio participante, pero
 probablemente a costa de la sensibilidad al llenado.
+
+La geometría no alcanza, sin embargo, para explicar toda la diferencia. Con la configuración de Li et
+al. replicada en una sesión, la variación fue del 6,2~\%, mayor que con el arreglo compacto pero unas
+cuatro veces menor que la media que ellos informaron (Sección~\ref{sec:config_li}). Las condiciones
+experimentales de ambos trabajos difieren en varios aspectos que favorecen un cambio mayor en el suyo.
+Sus voluntarios ingirieron 1000~mL de agua destilada antes de comenzar y permanecieron acostados y
+sin moverse durante toda la medición, mientras que aquí los participantes estuvieron sentados, con
+hidratación libre, y en la sesión con su configuración no ingirieron líquidos, de modo que el volumen
+que llegó a la vejiga durante el registro fue probablemente mucho menor. Además, su índice compara la
+primera con la última medición, tomadas cada 5~min, sin excluir el asentamiento inicial del contacto.
+
+Es posible también que el equipo desarrollado sea, por diseño, menos sensible al llenado. Li et al.
+excitaron a 10~kHz, mientras que aquí se utilizó una frecuencia de 50~kHz. A frecuencias menores, la
+corriente circula principalmente por el espacio extracelular, de modo que el contraste entre la orina,
+muy conductora, y los tejidos que la rodean es mayor; a 50~kHz, parte de la corriente atraviesa las
+membranas celulares, la impedancia de los tejidos disminuye y ese contraste se reduce
+\cite{grimnes2015bioimpedance}. La frecuencia se eligió para reducir la influencia de la interfaz
+electrodo--piel y controlar los efectos parásitos (Sección~\ref{sec:frecuencia_excitacion}), pero esa
+elección puede haber reducido también la variación asociada al llenado. Con un único registro en
+otra configuración y una sola frecuencia, no es posible separar el aporte de cada uno de estos
+factores.
 
 El resultado que más condiciona la interpretación es que el descenso es prácticamente lineal y no
 se relaciona con el agua ingerida durante el protocolo. En las 25 sesiones con tomas registradas, una recta propia de
@@ -3583,7 +3632,12 @@ A partir de estos resultados se proponen varias líneas de trabajo:
     cada registro.
     \item \textbf{Aumentar la sensibilidad al llenado.} Conviene evaluar arreglos con mayor
     separación entre los electrodos de medición, que aumenten la contribución de las estructuras
-    profundas, manteniendo una colocación reproducible.
+    profundas, manteniendo una colocación reproducible. La sesión con la configuración de Li et al.
+    alienta esta línea; alternar ambas configuraciones en los mismos participantes, con varias
+    sesiones de cada una, permitiría cuantificar la ganancia. Del mismo modo, conviene evaluar
+    frecuencias de excitación menores o una medición en varias frecuencias, y repetir el protocolo
+    de Li et al., con una carga de agua previa y el participante acostado, para determinar cuánto de
+    la diferencia con la literatura corresponde al equipo y cuánto al protocolo.
     \item \textbf{Contar con una referencia del volumen.} Sesiones con ingesta controlada y registro
     del volumen orinado, o con estimación ecográfica del volumen vesical, permitirían relacionar la
     impedancia con el volumen y no solo con una sensación subjetiva.
