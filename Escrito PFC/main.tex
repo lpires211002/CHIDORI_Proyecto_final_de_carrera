@@ -15,6 +15,7 @@
 \usepackage[backend=bibtex,style=ieee]{biblatex}
 \usepackage{float}
 \usepackage{longtable}
+\usepackage{multirow}
 \usepackage{amsmath}
 \usepackage{tikz}
 \usepackage{placeins}
@@ -266,8 +267,9 @@ ecuación. Salvo que se indique otra cosa, el tiempo $t$ se mide en minutos desd
     $L$, $m$ & Retardo medio [min] y forma de la gamma del modelo de rezago hídrico \\
     $\alpha_s$, $\gamma_s$, $\gamma$ & Nivel propio de la sesión $s$ [\%] y pendiente de la deriva, propia o común [\%/h] \\
     $\beta_W$ & Coeficiente del agua: cambio de $\Delta Z$ por litro llegado a la vejiga [\%/L] \\
-    $h_i(t)$, $h_0(t)$ & Riesgo instantáneo de alcanzar el deseo miccional en la sesión $i$ y riesgo base del modelo de Cox \\
-    $x_i(t)$, $\beta$ & Covariable de la sesión $i$ en el instante $t$ y su coeficiente en el modelo de Cox \\
+    $h_i(t)$, $h_0(t)$ & Riesgo instantáneo (tasa) de alcanzar el deseo miccional en la sesión $i$ y riesgo base del modelo de Cox \\
+    $\mathrm{HR}$ & Cociente de riesgos del modelo de Cox, $e^{\beta_x}$ \\
+    $x_i(t)$, $\beta_x$ & Covariable de la sesión $i$ en el instante $t$ y su coeficiente en el modelo de Cox \\
     $R^2$ & Coeficiente de determinación \\
     $\rho$ & Coeficiente de correlación de Spearman \\
     $p$, $q_{\mathrm{BH}}$ & Valor $p$ y valor ajustado por Benjamini--Hochberg \\
@@ -2002,7 +2004,9 @@ es decir, la variación de $\Delta Z$, en puntos porcentuales, respecto de su ni
 toma, para que la referencia no dependa del ruido de una sola muestra; el tramo entre $-5$ y
 $-2$~min muestra la tendencia previa. La misma respuesta se calculó en 30 instantes al azar de las
 mismas sesiones, de modo que la deriva de fondo afectara por igual a ambas
-comparaciones. Las respuestas se promediaron primero dentro de cada sesión y luego entre sesiones,
+comparaciones. Esta comparación es solo descriptiva: los instantes al azar pertenecen a sesiones que
+también tuvieron tomas, por lo que no aísla el efecto de cada una. El efecto de la ingesta se evaluó
+con el análisis de supervivencia descripto más adelante. Las respuestas se promediaron primero dentro de cada sesión y luego entre sesiones,
 y sus intervalos de confianza del 95~\% se obtuvieron por \textit{bootstrap} de sesiones. El efecto de las marcas de reacomodo se cuantificó como la diferencia entre la
 mediana de $\Delta Z$ en $[+1,+3]$~min y en $[-3,-1]$~min respecto de la marca.
 
@@ -2090,14 +2094,14 @@ Como complemento del modelo de rezago, se planteó la pregunta en términos del 
 aparece el deseo miccional: si el agua ingerida o la caída de la impedancia adelantan ese momento.
 Para ello se utilizó un modelo de riesgos proporcionales de Cox \cite{cox1972regression}, propio del
 análisis de supervivencia, en el que el evento es el deseo miccional y el tiempo se cuenta desde el
-basal. El modelo describe la probabilidad instantánea de que la sesión $i$ alcance el deseo en el
-instante $t$, dado que todavía no lo alcanzó, como
+basal. El modelo describe el riesgo instantáneo, es decir, la tasa a la que la sesión $i$ alcanza el deseo
+en el instante $t$, dado que todavía no lo alcanzó, como
 \begin{equation}
-    h_i(t)=h_0(t)\,e^{\beta\,x_i(t)},
+    h_i(t)=h_0(t)\,e^{\beta_x\,x_i(t)},
 \end{equation}
 donde $h_0(t)$ es un riesgo base común, que no se especifica, y $x_i(t)$ es la covariable de la
-sesión en ese instante. El cociente de riesgos $\mathrm{HR}=e^{\beta}$ indica cuánto se multiplica la
-probabilidad instantánea de alcanzar el deseo por cada unidad adicional de la covariable: un
+sesión en ese instante. El cociente de riesgos $\mathrm{HR}=e^{\beta_x}$ indica cuánto se multiplica el
+riesgo instantáneo de alcanzar el deseo por cada unidad adicional de la covariable: un
 $\mathrm{HR}$ mayor que 1 indica que el deseo llega antes, y un $\mathrm{HR}$ igual a 1, que la covariable
 no influye.
 
@@ -2106,17 +2110,22 @@ covariable de esa sesión con el de las sesiones que en ese mismo instante todav
 Como todas las comparaciones se hacen a igual tiempo transcurrido, el efecto de la covariable no se
 confunde con el del tiempo, que era la principal dificultad del modelo de rezago. Las covariables se
 actualizaron minuto a minuto, mediante el formato de intervalos de inicio y fin
-\cite{andersen1982cox}, y se evaluaron por separado, dado el número reducido de eventos:
+\cite{andersen1982cox}, y se evaluaron primero por separado, dado el número reducido de eventos:
 \begin{itemize}
     \item el agua que ya llegó a la vejiga, $W_L(t)$, en unidades de 100~mL y con retardos de 0, 30,
     60 y 90~min, en las 25 sesiones con tomas registradas;
     \item la caída de la impedancia desde el basal hasta ese minuto, en puntos porcentuales, en las
     31 sesiones aptas; como sensibilidad, se repitió el modelo estratificado por participante, es
-    decir, comparando solo sesiones de una misma persona.
+    decir, comparando solo sesiones de una misma persona;
+    \item ambas juntas, la caída y el agua con un retardo de 30~min, en las 25 sesiones con tomas,
+    para evaluar si alguna conserva un efecto propio al condicionar por la otra.
 \end{itemize}
-La significación se evaluó con la prueba de razón de verosimilitud, y los intervalos de confianza
-del 95~\% del $\mathrm{HR}$ se obtuvieron por \textit{bootstrap} de participantes, con 300
-remuestreos, para tener en cuenta que las sesiones de una misma persona no son independientes.
+Los intervalos de confianza del 95~\% del $\mathrm{HR}$ se obtuvieron por \textit{bootstrap} de
+participantes, con 300 remuestreos, para tener en cuenta que las sesiones de una misma persona no son
+independientes, y son la medida de incertidumbre de referencia. Como complemento se informa el valor
+$p$ de la prueba de razón de verosimilitud, que trata a las sesiones como independientes y es, por lo
+tanto, optimista. El supuesto de riesgos proporcionales se verificó con la correlación entre los
+residuos de Schoenfeld y el tiempo del evento \cite{grambsch1994proportional}.
 
 \paragraph{Modelos personalizados.}
 Los modelos por participante se evaluaron en los seis participantes con al menos tres sesiones
@@ -3069,7 +3078,9 @@ Ni las tomas de líquido ni los reacomodos producen cambios comparables a la ca�
 $+30$~min después de las 84 tomas registradas en 24 sesiones, la diferencia entre la respuesta a las
 tomas y la de instantes elegidos al azar varió entre $-0{,}10$ y $+0{,}11~\%$, con intervalos de
 confianza del 95~\% que incluyen el cero, salvo brevemente cerca de los $+12$~min, con un aumento
-compatible con el azar (Figura~\ref{fig:eda_respuesta_tomas}). Las 20 marcas de reacomodo
+compatible con el azar (Figura~\ref{fig:eda_respuesta_tomas}). Como los instantes al azar también
+están rodeados de otras tomas, esta comparación es solo descriptiva; el efecto de la ingesta se
+analiza con el modelo de supervivencia al final de esta sección. Las 20 marcas de reacomodo
 produjeron un $|\Delta Z|$ mediano de 0,12~\%, y solo 2 superaron el 0,5~\% (Anexo~\ref{anexo:eda},
 Figura~\ref{fig:eda_marcas}). El efecto del vaciamiento no pudo evaluarse, ya que solo tres sesiones
 conservaron registro después de la marca \textit{M} (Anexo~\ref{anexo:participantes}).
@@ -3133,36 +3144,44 @@ el llenado producido por el agua, y este protocolo no permite distinguirlos; par
 necesitan tomas concentradas en momentos conocidos, que produzcan un término de agua claramente no
 lineal (Anexo~\ref{anexo:eda}, Figuras~\ref{fig:eda_rezago_agua} y~\ref{fig:eda_rezago_ajustes}).
 
-El análisis de supervivencia, que compara las sesiones a igual tiempo transcurrido, conduce a la
-misma conclusión (Tabla~\ref{tab:cox}). Las 31 sesiones aptas terminaron con el deseo miccional, sin
+El análisis de supervivencia, que compara las sesiones a igual tiempo transcurrido y evita así la
+confusión con el tiempo, tampoco encontró un efecto del agua (Tabla~\ref{tab:cox}). Las 31 sesiones aptas terminaron con el deseo miccional, sin
 censura, entre los 9 y los 88~min del basal, con una mediana de 49~min (Anexo~\ref{anexo:eda},
 Figura~\ref{fig:eda_supervivencia}). El agua que ya llegó a la vejiga no adelantó el deseo con
 ninguno de los retardos evaluados: los $\mathrm{HR}$ fueron menores que 1, es decir, en el sentido
 opuesto al esperado, y todos los intervalos incluyen el 1. Esa tendencia probablemente refleja que
 los participantes siguieron bebiendo mientras no tenían ganas, y no que el agua retrase el deseo. La
 caída de la impedancia tuvo el sentido esperado: cada punto porcentual adicional de caída multiplicó
-por 1,22 la probabilidad instantánea de alcanzar el deseo, y por 1,36 al comparar solo sesiones de
-una misma persona, pero ninguno de los dos efectos se distingue de cero. Con 31 eventos de 9
-participantes, el análisis solo tiene potencia para detectar efectos grandes.
+por 1,24 el riesgo instantáneo de alcanzar el deseo, y por 1,48 al comparar solo sesiones de una
+misma persona, pero ninguno de los dos $\mathrm{HR}$ se distingue de 1. Al incluir la caída y el agua
+en un mismo modelo, ninguna conserva un efecto propio (caída: 1,04; agua: 0,88), por lo que con estos
+datos no es posible atribuir el adelanto del deseo a una de las dos. En ningún modelo se rechazó el
+supuesto de riesgos proporcionales ($p\ge0{,}28$). Con 31 eventos de 9 participantes, el análisis
+solo tiene potencia para detectar efectos grandes.
 
 \begin{table}[htbp]
     \centering
     \caption{Modelos de riesgos proporcionales de Cox para el tiempo hasta el deseo miccional, con
     covariables actualizadas minuto a minuto. Un $\mathrm{HR}$ mayor que 1 indica que el deseo llega
     antes. IC~95~\% por \textit{bootstrap} de participantes (300 remuestreos); $p$ de la prueba de
-    razón de verosimilitud.}
+    razón de verosimilitud, que trata a las sesiones como independientes (en el modelo conjunto, para
+    ambas covariables a la vez).}
     \label{tab:cox}
     \small
     \begin{tabular}{lccccc}
         \hline
         \textbf{Covariable} & \textbf{Unidad} & \textbf{Sesiones} & \textbf{HR} & \textbf{IC 95~\%} & $\boldsymbol{p}$ \\
         \hline
-        Agua llegada, $L=0$~min & 100~mL & 25 & 0,93 & 0,82 -- 1,20 & 0,14 \\
-        Agua llegada, $L=30$~min & 100~mL & 25 & 0,88 & 0,65 -- 1,51 & 0,14 \\
-        Agua llegada, $L=60$~min & 100~mL & 25 & 0,75 & 0,47 -- 4,10 & 0,12 \\
-        Agua llegada, $L=90$~min & 100~mL & 25 & 0,57 & 0,32 -- 19,0 & 0,13 \\
-        Caída de $Z$ & 1~\% & 31 & 1,22 & 0,87 -- 1,81 & 0,17 \\
-        Caída de $Z$, estratificado por participante & 1~\% & 31 & 1,36 & 0,79 -- 2,51 & 0,15 \\
+        Agua llegada, $L=0$~min & 100~mL & 25 & 0,92 & 0,79 -- 1,13 & 0,11 \\
+        Agua llegada, $L=30$~min & 100~mL & 25 & 0,87 & 0,62 -- 1,42 & 0,15 \\
+        Agua llegada, $L=60$~min & 100~mL & 25 & 0,74 & 0,39 -- 3,33 & 0,13 \\
+        Agua llegada, $L=90$~min & 100~mL & 25 & 0,56 & 0,23 -- 11,6 & 0,13 \\
+        Caída de $Z$ & 1~\% & 31 & 1,24 & 0,89 -- 1,82 & 0,12 \\
+        Caída de $Z$, estratificado por participante & 1~\% & 31 & 1,48 & 0,84 -- 3,40 & 0,07 \\
+        \hline
+        \multicolumn{6}{l}{\textit{Modelo conjunto}} \\
+        \quad Caída de $Z$ & 1~\% & 25 & 1,04 & 0,69 -- 2,04 & \multirow{2}{*}{0,35} \\
+        \quad Agua llegada, $L=30$~min & 100~mL & 25 & 0,88 & 0,64 -- 1,95 & \\
         \hline
     \end{tabular}
 \end{table}
@@ -3223,7 +3242,7 @@ resultados.
         $|\Delta Z|$ mediano en reacomodos ($n=20$) & 0,12~\% \\
         $\mathrm{ICC}(1)$ de la caída / de la pendiente & 0,17 / 0,46 \\
         $R^2$ dentro de la sesión: deriva (c) / deriva y agua (a) & 0,907 / 0,908 \\
-        HR de Cox: caída de $Z$ / agua con $L=30$~min & 1,22 / 0,88 (n.\,s.) \\
+        HR de Cox: caída de $Z$ / agua con $L=30$~min & 1,24 / 0,87 (n.\,s.) \\
         Diferencia toma -- azar entre $+5$ y $+30$~min (84 tomas) & $-0{,}10$ a $+0{,}11~\%$ \\
         MAE del momento de las ganas: reloj personal / mejor umbral & 17,6 / 36,9~min \\
         Participantes en que la caída reduce el error (distinguible de cero) & 4 de 6 (2) \\
